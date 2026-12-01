@@ -51,7 +51,7 @@ When a pointer has rotted, fix it in the same change that noticed it and say whe
 
 Each file carries a header: "This memory is N days old. Memories are point-in-time observations, not live state, claims about code behavior or file:line citations may be outdated. Verify against current code before asserting as fact."
 
-**Staleness handling.** If a memory file makes a code claim (filename, line number, function signature) that the plan depends on, verify it against the current codebase BEFORE the plan commits to that claim. Memory is the source of truth for INTENT and DECISIONS; current code is the source of truth for SHAPE and LOCATION.
+**Staleness handling.** If a memory file makes a code claim (filename, line number, function signature) that the plan depends on, verify it against the current codebase BEFORE the plan commits to that claim. Memory is the source of truth for INTENT and DECISIONS; current code is the source of truth for SHAPE and LOCATION. A decision that is also tracked elsewhere (a task, a ticket, a pull request) is a snapshot in memory: read the tracker's latest state or comment before treating the decision as current, because it may have moved after the note was written (a note saying a service was being terminated stayed in memory after the decision to keep it had been recorded in the task).
 
 ### Class 3. Project conventions (project + module AGENTS files)
 
