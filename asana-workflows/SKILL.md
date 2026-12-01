@@ -2,7 +2,7 @@
 name: asana-workflows
 description: Use when the user wants to do something concrete with Asana, whether via the wired MCPs or the REST API. Triggers include "what's on my Asana", "my Asana tasks", "create an Asana task for", "update that Asana task", "Asana project", "Asana portfolio", "Asana goal", "Asana allocation", "Asana workspace report", "Asana cross-team", "Asana dependency", "set up Asana project", "draft an Asana project". Does NOT fire on vague "what's my workload" without an Asana hook, or on idle "should we use Asana" architecture chatter (defer to plan-time-tooling). Two Asana MCPs are wired (lighter preview surface and enterprise full surface); this skill carries the routing table that maps each use case to the right MCP. An estate may pin the Asana access path instead (direct REST under a named token identity, connectors forbidden, for identity control and auditability); check for that rule first, it overrides the routing table. For working against the Asana REST API directly (a script, a service, a CI job, or an estate whose access rule mandates it), a bundled full REST reference lives in references/asana-rest-api.md (endpoint index for every operation, schemas with exact enums, team-sharing via POST /memberships, the private_to_team privacy trap, refresh recipe); consult it for direct-REST work and refresh it on use when older than its 30-day TTL.
 metadata:
-  version: 1.3.0
+  version: 1.3.1
 ---
 
 # Asana Workflows
@@ -200,8 +200,8 @@ or move, because each passes silently:
 - **Prepend a dated update block to a description:** read `html_notes`, assert it is non-empty and does not already contain the block, put the block inside
   `<body>` ahead of the old text (keep the old text), PUT `html_notes`, then read back the length and an anchor from the old text. Use only supported tags and
   newlines; a `<table>` cannot share a body with `<p>` or `<br/>`.
-- **Printing Asana text on Windows can crash:** a name with an accent or an emoji raised `UnicodeEncodeError` under the default console code page; set
-  `PYTHONIOENCODING=utf-8` or print ASCII-replaced text.
+- **Printing Asana text on Windows can crash:** a name with an accent or an emoji raised `UnicodeEncodeError` under the default console code page; start the script as
+  `python -X utf8 -I` (`PYTHONIOENCODING` is ignored under `-I`) or print ASCII-replaced text.
 
 ## Cross-references
 
