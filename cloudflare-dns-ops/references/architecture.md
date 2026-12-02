@@ -46,6 +46,8 @@ Any DNS-only A or AAAA record that returns the real origin IP can be used to byp
 
 Change the NS records at the domain registrar to Cloudflare's assigned nameservers. Cloudflare becomes the primary authoritative source for the zone. Supports all Cloudflare features. Recommended for new deployments.
 
+A new zone is assigned its OWN nameserver pair, which can differ from the account's other zones. Compare the pair shown for the new zone with the registrar's current delegation before waiting for activation; waiting on the wrong pair never ends. A delegation to Cloudflare with no zone behind it (for example after a zone was deleted) answers SERVFAIL (DNS-over-HTTPS `Status` 2), not NXDOMAIN, so SERVFAIL on a name you expect to exist points at a missing zone as well as a DNSSEC fault.
+
 Quick-scan import automatically detects existing DNS records during setup; review the imported set before activating to remove stale or incorrect records.
 
 ### CNAME / partial setup (Business / Enterprise)
@@ -158,6 +160,14 @@ Failover at the DNS layer (low-TTL approach) is an alternative: set DNS-only A r
 
 Page rules and redirect rules (Cloudflare Rules) apply only to proxied records. A DNS-only record bypasses Cloudflare entirely; no page rule, WAF rule, or redirect rule fires for traffic reaching the origin directly. When diagnosing a redirect or rule that "isn't firing", verify that the relevant hostname is proxied (orange cloud), not DNS-only.
 
+### Redirect-only domains
+
+A domain that only redirects can be an apex A record to a redirector host with the proxy on, plus a Redirect Rule. A static target URL drops the path; use the dynamic form (an expression such as `concat("https://www.example.com", http.request.uri.path)`, with the query string kept) to preserve path and query. Use DNS-only instead when the origin must answer a Let's Encrypt HTTP-01 challenge directly, because a proxied name is answered by Cloudflare, not the origin. A multi-name Let's Encrypt certificate fails to renew for ALL names when any one name stops validating, so remove a retiring domain from the certificate before it lapses (see `lets-encrypt`).
+
+### Microsoft 365 and Domain Connect
+
+With the zone on Cloudflare, the Microsoft 365 domain page says "Managed at Cloudflare". The wizard can verify the domain and add the DKIM CNAMEs without an `MS=` TXT record. Its "Fix DNS records" button may rewrite MX and SPF, which breaks a domain fronted by a mail gateway: Exchange expects an MX at `<domain>.mail.protection.outlook.com`, so a gateway-fronted domain shows amber "Possible service issues" by design. Do not press the button there.
+
 ## API v4 REST reference
 
 Base URL: `https://api.cloudflare.com/client/v4/`
@@ -189,6 +199,8 @@ curl -X PATCH \
 curl -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   "https://api.cloudflare.com/client/v4/zones/{zone_id}/secondary_dns/incoming"
 ```
+
+Read endpoints that behave unexpectedly (detail and a backup pattern in `backup-and-export.md`): `GET /zones/{id}/pagerules` returns HTTP 400 for an account-owned token; the redirect-rules phase entrypoint returns 404 when the zone has none (that means none); the registrar list, `GET /accounts/{account_id}/registrar/domains`, covers only domains Cloudflare is the registrar for.
 
 Resources relevant to DNS: `zones`, `dns_records`, `dnssec`, `secondary_dns/incoming`, `secondary_dns/outgoing`, `load_balancers`.
 
@@ -263,5 +275,8 @@ Common failure modes:
 | Mail not delivered; MX record proxied | Orange cloud on MX target hostname | Switch MX target to DNS-only (grey cloud) |
 | Redirect rule not firing | Target hostname is DNS-only | Enable proxy (orange cloud) on the hostname |
 | Custom TTL not taking effect | Record is proxied | Proxied records always return TTL 300; switch to DNS-only to honour custom TTL |
+| Zone added but stays pending | Registrar delegation differs from the nameserver pair assigned to THIS zone | Compare the zone's pair with the registrar's delegation, not with another zone's |
+| SERVFAIL (DoH `Status` 2) on a delegated name, no DNSSEC in use | Delegation to Cloudflare but no zone behind it | List zones in the account; re-add the zone |
+| Backup store grows a new copy every run | BIND export SOA serial and `;; Exported:` time differ each export | Normalise both lines; run twice live and diff |
 | Secondary zone transfer failing | TSIG key mismatch or firewall blocking Cloudflare transfer IPs | Verify TSIG on both sides; allow Cloudflare transfer IP ranges in primary ACL |
 | REFUSED from Cloudflare nameservers after secondary DNSSEC migration | Pre-signed mode still active on primary | Disable pre-signed DNSSEC on primary after enabling Cloudflare-managed DNSSEC |

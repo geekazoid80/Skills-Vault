@@ -1,9 +1,9 @@
 ---
 name: cloudflare-dns-ops
-description: "Use for Cloudflare DNS implementation, configuration, and operations: proxied (orange cloud) vs DNS-only (grey cloud) record modes, Anycast authoritative service, one-click DNSSEC with auto-managed keys, CNAME flattening at apex, Foundation DNS (Enterprise dedicated nameservers, three-group anycast, per-account DNSSEC rotation), secondary DNS (incoming/outgoing AXFR/IXFR), 1.1.1.1 public resolver (DoH/DoT/DoQ), DNS Firewall, page rules and redirect interaction with DNS, API v4 REST and Terraform management, Load Balancing health checks, DNS analytics via the Cloudflare DNS Analytics MCP server. References: architecture.md, analytics.md. Triggers include \"Cloudflare DNS\", \"proxied record\", \"orange cloud\", \"grey cloud\", \"DNS-only\", \"CNAME flattening\", \"Cloudflare DNSSEC\", \"Foundation DNS\", \"Cloudflare secondary DNS\", \"1.1.1.1\", \"Cloudflare DNS analytics\", \"Cloudflare API token\", \"Cloudflare zone\", \"cloudflare_record\", \"cloudflare provider\", \"DNS Firewall Cloudflare\", \"Cloudflare Load Balancing\", \"Cloudflare proxy mode\", \"Cloudflare zone transfer\", \"TSIG Cloudflare\", \"Cloudflare nameservers\", \"Cloudflare Anycast\", \"Cloudflare resolver\". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops."
+description: "Use for Cloudflare DNS implementation, configuration, and operations: proxied (orange cloud) vs DNS-only (grey cloud) record modes, Anycast authoritative service, one-click DNSSEC with auto-managed keys, CNAME flattening at apex, Foundation DNS (Enterprise dedicated nameservers, three-group anycast, per-account DNSSEC rotation), secondary DNS (incoming/outgoing AXFR/IXFR), 1.1.1.1 public resolver (DoH/DoT/DoQ), DNS Firewall, page rules and redirect interaction with DNS, API v4 REST and Terraform management, Load Balancing health checks, DNS analytics via the Cloudflare DNS Analytics MCP server. References: architecture.md, analytics.md, backup-and-export.md. Triggers include \"Cloudflare DNS\", \"Cloudflare DNS backup\", \"zone export\", \"Cloudflare registrar\", \"proxied record\", \"orange cloud\", \"grey cloud\", \"DNS-only\", \"CNAME flattening\", \"Cloudflare DNSSEC\", \"Foundation DNS\", \"Cloudflare secondary DNS\", \"1.1.1.1\", \"Cloudflare DNS analytics\", \"Cloudflare API token\", \"Cloudflare zone\", \"cloudflare_record\", \"cloudflare provider\", \"DNS Firewall Cloudflare\", \"Cloudflare Load Balancing\", \"Cloudflare proxy mode\", \"Cloudflare zone transfer\", \"TSIG Cloudflare\", \"Cloudflare nameservers\", \"Cloudflare Anycast\", \"Cloudflare resolver\". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Cloudflare DNS ops
@@ -40,6 +40,7 @@ The single most important Cloudflare DNS concept is the proxy toggle: every A, A
 |---|---|---|
 | Architecture and configuration | Anycast network, proxied vs DNS-only in depth, zone setup options (full/CNAME/secondary), CNAME flattening, DNSSEC (one-click, multi-signer RFC 8901, Foundation DNS per-account keys), Foundation DNS feature set, 1.1.1.1 resolver (standard and Families, encrypted transports), DNS Firewall, secondary DNS (AXFR/IXFR/TSIG, propagation SLAs), Load Balancing and health checks, page rules and redirect interaction, API v4 REST reference, Terraform provider resources, troubleshooting commands | `references/architecture.md` |
 | DNS analytics | Zone and record listing, DNS query analytics, performance metrics, trend analysis via the Cloudflare DNS Analytics MCP server; tool reference (list_zones, get_zone, list_dns_records, get_dns_analytics, get_dns_performance, get_dns_trends); prerequisite environment variables; secrets-hygiene callout | `references/analytics.md` |
+| Backup and export | Read endpoints that mislead (page rules, redirect entrypoint, registrar list), BIND export instability, read-only change-only backup pattern | `references/backup-and-export.md` |
 
 ## Proxied vs DNS-only (the first classification)
 
@@ -83,6 +84,13 @@ Key implications:
 - **Multi-signer DNSSEC cleanup omitted.** After converting from pre-signed DNSSEC to Cloudflare-managed DNSSEC, leaving pre-signed mode active on the primary causes REFUSED responses from Cloudflare nameservers. Disable pre-signed mode on the primary after migration.
 - **Expecting custom TTL on proxied records.** The platform overrides TTL to 300 for all proxied records. If downstream caches or monitoring depend on a specific TTL, switch to DNS-only or accept the 300 s floor.
 - **API token scope too broad.** Cloudflare API tokens are scoped by zone and permission. Use Zone:Read for analytics; Zone:DNS:Edit for record management; never use a global API key in automation.
+- **Page rules read as zero.** `GET /zones/{id}/pagerules` returns HTTP 400 "Page Rules endpoint does not support account owned tokens" for an account-owned token. Report "not readable", never zero.
+- **Redirect entrypoint 404 read as a fault.** `GET /zones/{id}/rulesets/phases/http_request_dynamic_redirect/entrypoint` returns 404 "could not find entrypoint ruleset" when the zone has no redirect rules. That means none.
+- **Registrar list read as the zone list.** Cloudflare is the registrar only for TLDs it carries; a zone can sit in the account while the registration is elsewhere. Check those by RDAP or by hand.
+- **Waiting on the wrong nameservers.** A new zone gets its own pair, which can differ from the account's other zones. Compare with the registrar's delegation first. A delegation with no zone behind it answers SERVFAIL (DoH `Status` 2), not NXDOMAIN.
+- **Change-only backup that never settles.** The BIND export changes the SOA serial and the `;; Exported:` time every export. Normalise both and prove it by exporting twice live and diffing.
+- **"Fix DNS records" on a gateway-fronted domain.** Microsoft 365 may rewrite MX and SPF and send mail around the gateway. The amber "Possible service issues" there is by design.
+- **Retiring a domain still named on a shared certificate.** A multi-name Let's Encrypt renewal fails for all names when one stops validating. Remove the name first.
 
 ## Bottom line
 
