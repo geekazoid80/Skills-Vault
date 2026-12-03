@@ -1,6 +1,8 @@
 ---
 name: powershell-module-compat
-description: "Use before installing, importing, or running any PowerShell module for an M365 / Entra / Exchange Online / Microsoft Graph / Power Platform / Azure operation, especially on pwsh 7 (PowerShell Core) on macOS or Linux (the NUC). Fires on symptoms - \"The term '<cmdlet>' is not recognized\" after a successful Import-Module; a module that imports with an \"unapproved verbs\" warning but whose cmdlets are then missing; Add-PowerAppsAccount / Test-PowerAppsAccount / New-PowerAppManagementApp not found; an M365 module that \"installs fine but does nothing\"; Desktop-vs-Core or Windows-PowerShell-5.1-vs-pwsh-7 edition mismatch. NOT for guaranteed Windows PowerShell 5.1 environments, NOT for non-PowerShell tooling. Covers the pre-flight check (PSVersion + $IsWindows + CompatiblePSEditions + Get-Command the SPECIFIC cmdlet after import) and the three escape hatches (Windows PowerShell 5.1, the REST API with an az-cli / MSAL / cert-JWT token, or a cross-platform module), plus the known M365 traps (Power Platform admin modules, EXO cert-file-vs-thumbprint, Graph X509Certificate2). ALSO covers the adjacent bash-vs-pwsh shell-syntax trap - pasting unix command syntax into a PowerShell prompt - symptoms \"Missing property name after reference operator\", \"The term '-H' is not recognized\", \"could not be loaded ... Import-Module 'TOKEN=...'\", a multi-line curl / scp / ssh failing on the second line, a bash $(...) / VAR= assignment / backslash line-continuation / export / heredoc rejected at a PS> prompt; fix by running unix commands in zsh/bash or translating REST calls to Invoke-RestMethod -Headers @{}. ALSO covers the SharePoint-admin-from-Linux escape - the Windows-only SharePoint Online Management Shell (Set-SPOUser -IsSiteCollectionAdmin) does not run on pwsh 7, and PnP.PowerShell admin cmdlets (Set-PnPTenantSite -Owners, Add-PnPSiteCollectionAdmin) return 'unauthorized' on Linux even with a correct SharePoint-audience token and full admin roles (pnp/powershell #889, systemic since 2024-05-09), so both route to CLI for Microsoft 365 (@pnp/cli-microsoft365, a Node.js tool, m365 spo site admin add/remove --asAdmin). ALSO covers the single-item-collection-return trap - a function that builds a List/array and returns it with a bare `return $list` unwraps to a bare scalar at the caller when the collection holds exactly one element (0 or 2+ elements return the real collection type), so `$result.Count` still reads 1 but a later range-index slice (`$result[0..0]`) on the collapsed scalar silently returns empty with no error; fix with the unary comma operator, `return ,$list`. ALSO covers three more pwsh 7 traps seen with Microsoft.Graph.Authentication: 'Argument types do not match' from @($list) on a List made with New-Object; a phantom nested element after @(Func ...) where Func does `return ,$array`; a write loop that carried on past a failure because an HTTP status was regex-parsed out of an exception message (a throttled Invoke-MgGraphRequest, 'retry after 404 seconds' read as a 404). Also covers testing a real .ps1 by shadowing a cmdlet with a same-named function, where the fake must fail the way the real module fails."
+description: "Use before installing, importing, or running any PowerShell module for an M365 / Entra / Exchange Online / Microsoft Graph / Power Platform / Azure operation, especially on pwsh 7 (PowerShell Core) on macOS or Linux (the NUC). Fires on symptoms - \"The term '<cmdlet>' is not recognized\" after a successful Import-Module; a module that imports with an \"unapproved verbs\" warning but whose cmdlets are then missing; Add-PowerAppsAccount / Test-PowerAppsAccount / New-PowerAppManagementApp not found; an M365 module that \"installs fine but does nothing\"; Desktop-vs-Core or Windows-PowerShell-5.1-vs-pwsh-7 edition mismatch. NOT for guaranteed Windows PowerShell 5.1 environments, NOT for non-PowerShell tooling. Covers the pre-flight check (PSVersion + $IsWindows + CompatiblePSEditions + Get-Command the SPECIFIC cmdlet after import) and the three escape hatches (Windows PowerShell 5.1, the REST API with an az-cli / MSAL / cert-JWT token, or a cross-platform module), plus the known M365 traps (Power Platform admin modules, EXO cert-file-vs-thumbprint, Graph X509Certificate2). ALSO covers the adjacent bash-vs-pwsh shell-syntax trap - pasting unix command syntax into a PowerShell prompt - symptoms \"Missing property name after reference operator\", \"The term '-H' is not recognized\", \"could not be loaded ... Import-Module 'TOKEN=...'\", a multi-line curl / scp / ssh failing on the second line, a bash $(...) / VAR= assignment / backslash line-continuation / export / heredoc rejected at a PS> prompt; fix by running unix commands in zsh/bash or translating REST calls to Invoke-RestMethod -Headers @{}. ALSO covers the SharePoint-admin-from-Linux escape - the Windows-only SharePoint Online Management Shell (Set-SPOUser -IsSiteCollectionAdmin) does not run on pwsh 7, and PnP.PowerShell admin cmdlets (Set-PnPTenantSite -Owners, Add-PnPSiteCollectionAdmin) return 'unauthorized' on Linux even with a correct SharePoint-audience token and full admin roles (pnp/powershell #889, systemic since 2024-05-09), so both route to CLI for Microsoft 365 (@pnp/cli-microsoft365, a Node.js tool, m365 spo site admin add/remove --asAdmin). ALSO covers the single-item-collection-return trap - a function that builds a List/array and returns it with a bare `return $list` unwraps to a bare scalar at the caller when the collection holds exactly one element (0 or 2+ elements return the real collection type), so `$result.Count` still reads 1 but a later range-index slice (`$result[0..0]`) on the collapsed scalar silently returns empty with no error; fix with the unary comma operator, `return ,$list`. ALSO covers three more pwsh 7 traps seen with Microsoft.Graph.Authentication: 'Argument types do not match' from @($list) on a List made with New-Object; a phantom nested element after @(Func ...) where Func does `return ,$array`; a write loop that carried on past a failure because an HTTP status was regex-parsed out of an exception message (a throttled Invoke-MgGraphRequest, 'retry after 404 seconds' read as a 404). Also covers testing a real .ps1 by shadowing a cmdlet with a same-named function, where the fake must fail the way the real module fails. ALSO covers a Windows-module and session-hygiene set - symptoms \"Connect-AipService is not recognized\" on macOS (the AIPService module is a Windows module), \"running scripts is disabled on this system\" on a module's .psm1 during Import-Module, \"The located assembly's manifest definition does not match the assembly reference\" (0x80131040, Microsoft.Identity.Client.dll) when AIPService and ExchangeOnlineManagement share a session, a try/catch that reports \"status unknown\" because the script assigned to a read-only variable such as $pid (SessionStateUnauthorizedAccessException), `@($null).Count` reading 1, Test-IRMConfiguration returning no output at all, a pasted \"URL from the clipboard\" that is really the last command copied, and \"timeout: command not found\" on macOS."
+metadata:
+  version: 1.1.0
 ---
 
 # PowerShell module compatibility pre-flight
@@ -53,6 +55,9 @@ Get-Command <the-exact-cmdlet-you-need>   # THE test: does it actually exist her
 | Signing a cert-JWT client assertion by hand (app-only token minting, any M365/Power Platform REST) | `$cert.GetRSAPrivateKey()` throws "does not contain a method named 'GetRSAPrivateKey'": it is an **extension method** (`RSACertificateExtensions`), which pwsh will not dispatch as an instance call. Silent-failure risk: if the signing sits inside a `try/catch`, the token mint fails and the whole surface returns empty with no error | Call the **static** form: `[System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)`, then `.SignData(bytes, [HashAlgorithmName]::SHA256, [RSASignaturePadding]::Pkcs1)`. (`$cert.GetCertHash()` IS a real instance method and works.) |
 | `MicrosoftTeams` module, `Connect-MicrosoftTeams` on macOS / Linux (pwsh 7) | Module installs and imports fine (Core build, e.g. 7.9.0), then `Connect-MicrosoftTeams` throws `Unable to load shared library 'kernel32.dll' or one of its dependencies` at connect time: the connect path P/Invokes a Windows-only system library for its token cache / auth broker, so `Install-Module` succeeding proves nothing and the whole `Get-Cs*` federation / external-access / policy surface is unreachable. Seen on 7.9.0; a version regression, not a one-off | For a one-off read, skip PowerShell: the **Teams admin centre GUI** holds the same values (External collaboration -> External access -> **Organization settings** tab = the tenant `Get-CsTenantFederationConfiguration` values like `AllowTeamsConsumer`; the **Policies** tab = the per-user `Get-CsExternalAccessPolicy` set). For scripting: try `Connect-MicrosoftTeams -UseDeviceAuthentication` (device-code flow can avoid the broker); else run from Windows PowerShell 5.1; else pin a known cross-platform module version |
 | SharePoint Online site administration on Linux (add / list / remove a site-collection admin, set a site LockState) | The SharePoint Online Management Shell (`Set-SPOUser -IsSiteCollectionAdmin`) is **Windows-only** and will not run on pwsh 7, and PnP.PowerShell's admin cmdlets (`Set-PnPTenantSite -Owners`, `Add-PnPSiteCollectionAdmin`) return `unauthorized` on Linux **even with a correct SharePoint-audience token and every admin role present**: a confirmed PnP bug (pnp/powershell #889 / discussion #3897, systemic since 2024-05-09), not a permission gap on your side. Reinstalling or re-consenting does not help | **CLI for Microsoft 365** (`@pnp/cli-microsoft365`), a **Node.js** tool (not a PowerShell module), which is unaffected and cross-platform: `npm i -g @pnp/cli-microsoft365`, `m365 login --authType deviceCode`, then `m365 spo site admin add --siteUrl <url> --userName <upn> --asAdmin` (and `list` / `remove`). `--asAdmin` uses the admin-centre path, which breaks the need-access-to-grant-access loop. Runs at a bash/zsh prompt, not `PS>` |
+| `AIPService` (`Connect-AipService`, Azure Information Protection / rights-management onboarding) on macOS PowerShell | `The term 'Connect-AipService' is not recognized`. Microsoft documents the module for Windows PowerShell 5.1 and PowerShell 7.4 or later (7 support arrived in module 3.1.0.0), and its install guidance only ever mentions Windows; nothing documents macOS or Linux, so there is no Core build for that platform to find. Source: Microsoft Learn, AIPService module overview and the AIPService install prerequisites page, read 2026-12-03 | Run it from a Windows host: `Install-Module -Name AIPService` in the host that will use it (Windows PowerShell 5.1 and PowerShell 7 keep separate per-user module folders, so install it in each one you use). Do not retry `Install-Module` on the Mac; route the task to a Windows host |
+| `AIPService` and `ExchangeOnlineManagement` imported in the same session | `The located assembly's manifest definition does not match the assembly reference` (HRESULT 0x80131040) naming `Microsoft.Identity.Client.dll`. The likely cause is two different builds of the authentication library (a .NET process loads only one build of a given assembly), so whichever module loads second fails. Observed; the mechanism is inferred | One module per window. Connect to the first, finish, then do the second in a fresh window. To carry a value across (an ID, a URL, a setting you read), write it to a temp file, read it in the other window, and delete the file straight afterwards. Not the clipboard (see the clipboard trap below), and not a temp file for a secret |
+| `Test-IRMConfiguration` on the REST-backed `ExchangeOnlineManagement` module (observed on 3.10.x) | With `-Verbose *>&1` the call came back HTTP 200 and **printed nothing at all**: no `PASS`, no `FAIL`, no result object. An empty result reads as "no problem" and is not one | Treat empty output as **NOT a pass**. Verify against the real configuration instead: read it with `Get-IRMConfiguration`, then prove the behaviour end to end (send a protected test message and open it as the intended recipient). Re-run without the stream redirection to see whether the result object returns |
 
 ## Shell syntax: you are in pwsh, not bash
 
@@ -129,10 +134,17 @@ Probed on pwsh 7.x on macOS and the Linux NUC with `Microsoft.Graph.Authenticati
 test or a failed live run in a write surface; the symptoms are what to recognise.
 
 1. **Variable names are case-insensitive, so `$pid` is the read-only automatic `$PID`.** `$pid = ...` throws
-   "Cannot overwrite variable PID because it is read-only or constant", and a script that sets
-   `$ErrorActionPreference = 'Stop'` fails closed at the first assignment. Use `$pid_` or a descriptive name; a
-   static test over every `.ps1` for assignments to the read-only automatics (`$PID`, `$HOME`, `$Host`, `$PSItem`,
-   `$Matches`, `$Error`, `$args`, `$input`, `$true`, `$false`, `$null`) catches the class.
+   `SessionStateUnauthorizedAccessException`, "Cannot overwrite variable PID because it is read-only or constant",
+   and a script that sets `$ErrorActionPreference = 'Stop'` fails closed at the first assignment. A cmdlet
+   whose `try/catch` maps every exception to one outcome hides it: the symptom is an unhelpful "status unknown"
+   or "could not determine" from a line that has nothing to do with the status. Print
+   `$_.Exception.GetType().Name` in the catch before suspecting the data. Use `$pid_` or a descriptive name.
+   Assignment throws for these (probed on pwsh 7.6.3 with `Set-Variable`): `$PID`, `$HOME`, `$PSHOME`, `$Host`,
+   `$Error`, `$true`, `$false`, `$PSVersionTable`, `$IsWindows`, `$PSCulture`, `$PSUICulture`, `$PSEdition`,
+   `$ExecutionContext`, `$ShellId`. These accept the assignment and silently clobber the automatic, which is a
+   different hazard: `$args`, `$input`, `$Matches`, `$PSItem`, `$PWD`, `$StackTrace`. A static test over every
+   `.ps1` for assignments to either list catches the class; re-probe on your own version, since Windows
+   PowerShell 5.1 differs (no `$IsWindows`).
 2. **`[Runtime.InteropServices.Marshal]::PtrToStringAuto` on Linux reads a UTF-16 BSTR as ONE character.**
    A password read with `Read-Host -AsSecureString` then `SecureStringToBSTR` and `PtrToStringAuto` came back as
    a single character on the NUC. Use `PtrToStringBSTR` (and `ZeroFreeBSTR` in a `finally`).
@@ -148,6 +160,36 @@ test or a failed live run in a write surface; the symptoms are what to recognise
    `SoftwareOath`, `X509Certificate`); the registration campaign is on the top-level policy under
    `registrationEnforcement`. And a read script must print only what it read: a constant slipped into the output
    reads as a finding.
+
+## Four session-hygiene traps (2026-12)
+
+Each was met while fixing a Microsoft rights-management setup across a Mac and a locked-down Windows PC.
+
+1. **A gallery module fails to import with "running scripts is disabled on this system".** On a locked-down
+   Windows PC the error names one of the module's `.psm1` files and is shown only with
+   `Import-Module <name> -Verbose`; a plain import may just say the module failed. Check
+   `Get-ExecutionPolicy -List` first to see which scope wins. The safe, temporary fix is per window:
+   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`, which lapses when the window closes and
+   changes nothing machine-wide. If Group Policy sets the policy (`MachinePolicy` or `UserPolicy` in that list),
+   the change is overridden or refused: do not fight it. Use PowerShell 7 instead (the route that worked when
+   this was met; install the module there too, as it has its own module folder, and check
+   `Get-ExecutionPolicy -List` there since a policy can apply to both) or a host that is not locked down.
+2. **`@($null).Count` is `1`.** PowerShell wraps `$null` into a one-element array, so "Count is 1" does not
+   prove a property or a query result holds a value. This is the same family as the single-item unwrap above:
+   a count that reads plausibly while the data is absent. Filter nulls first, then count:
+   `@($x | Where-Object { $null -ne $_ }).Count` (0 for a lone `$null`; probed on pwsh 7.6.3). Report
+   "has a value" from the filtered count or from the value itself, never from the raw `.Count`.
+3. **A "paste the URL from the clipboard" step pastes the wrong thing.** Copying a command out of a chat or web
+   page overwrites the clipboard, so a later step that expects the URL (or ID, or value) you copied earlier
+   silently pastes the command text instead, and the failure surfaces somewhere unrelated. Hand a value across
+   by a temp file (and delete it afterwards) or have the user read it back; never rely on the clipboard
+   surviving a step that includes copying anything else. A secret goes through a protected store, not a temp
+   file or the clipboard.
+4. **macOS has no `timeout` command** (`timeout: command not found`; GNU coreutils installs it as `gtimeout`).
+   Do not add a dependency just to bound a long job. Probed on macOS with the stock tools: either
+   `perl -e 'alarm 120; exec @ARGV' <command> <args>` (the alarm survives the `exec`; the job dies with exit
+   142, SIGALRM) or a `python3 -I` wrapper around `subprocess.run(..., timeout=120)`. For a job that must
+   outlive the call, use the harness's background mode instead of a bare `&`.
 
 ## Testing a real .ps1 against a fake: shadow the cmdlet
 
@@ -188,6 +230,16 @@ sign-in.
   stops the loop.
 - A test fake for `Invoke-MgGraphRequest` (or any Graph cmdlet) that throws plain exceptions: it cannot
   reach the error path the real module takes.
+- `Connect-AipService` "not recognized" on a Mac: the module is a Windows module. Move to a Windows host; do
+  not retry the install.
+- Loading `AIPService` and `ExchangeOnlineManagement` into one window, or stopping at a
+  `Microsoft.Identity.Client.dll` "manifest definition does not match" error instead of using a second window.
+- Reading `.Count` of 1 as "the property has a value" without filtering `$null` first.
+- Assigning to `$pid`, `$HOME`, `$Host`, `$Error` or another read-only automatic, then reading a vague
+  "status unknown" from a `try/catch` that swallowed the exception type.
+- A compliance or configuration test cmdlet (`Test-IRMConfiguration`) that returns nothing, read as a pass.
+- A step that says "paste from the clipboard" after the user has copied anything else in between.
+- `timeout ...` in a command meant for macOS.
 
 ## Bottom line
 
