@@ -1,8 +1,8 @@
 ---
 name: powershell-module-compat
-description: "Use before installing, importing, or running any PowerShell module for an M365 / Entra / Exchange Online / Microsoft Graph / Power Platform / Azure operation, especially on pwsh 7 (PowerShell Core) on macOS or Linux (the NUC). Fires on symptoms - \"The term '<cmdlet>' is not recognized\" after a successful Import-Module; a module that imports with an \"unapproved verbs\" warning but whose cmdlets are then missing; Add-PowerAppsAccount / Test-PowerAppsAccount / New-PowerAppManagementApp not found; an M365 module that \"installs fine but does nothing\"; Desktop-vs-Core or Windows-PowerShell-5.1-vs-pwsh-7 edition mismatch. NOT for guaranteed Windows PowerShell 5.1 environments, NOT for non-PowerShell tooling. Covers the pre-flight check (PSVersion + $IsWindows + CompatiblePSEditions + Get-Command the SPECIFIC cmdlet after import) and the three escape hatches (Windows PowerShell 5.1, the REST API with an az-cli / MSAL / cert-JWT token, or a cross-platform module), plus the known M365 traps (Power Platform admin modules, EXO cert-file-vs-thumbprint, Graph X509Certificate2). ALSO covers the adjacent bash-vs-pwsh shell-syntax trap - pasting unix command syntax into a PowerShell prompt - symptoms \"Missing property name after reference operator\", \"The term '-H' is not recognized\", \"could not be loaded ... Import-Module 'TOKEN=...'\", a multi-line curl / scp / ssh failing on the second line, a bash $(...) / VAR= assignment / backslash line-continuation / export / heredoc rejected at a PS> prompt; fix by running unix commands in zsh/bash or translating REST calls to Invoke-RestMethod -Headers @{}. ALSO covers the SharePoint-admin-from-Linux escape - the Windows-only SharePoint Online Management Shell (Set-SPOUser -IsSiteCollectionAdmin) does not run on pwsh 7, and PnP.PowerShell admin cmdlets (Set-PnPTenantSite -Owners, Add-PnPSiteCollectionAdmin) return 'unauthorized' on Linux even with a correct SharePoint-audience token and full admin roles (pnp/powershell #889, systemic since 2024-05-09), so both route to CLI for Microsoft 365 (@pnp/cli-microsoft365, a Node.js tool, m365 spo site admin add/remove --asAdmin). ALSO covers the single-item-collection-return trap - a function that builds a List/array and returns it with a bare `return $list` unwraps to a bare scalar at the caller when the collection holds exactly one element (0 or 2+ elements return the real collection type), so `$result.Count` still reads 1 but a later range-index slice (`$result[0..0]`) on the collapsed scalar silently returns empty with no error; fix with the unary comma operator, `return ,$list`. ALSO covers three more pwsh 7 traps seen with Microsoft.Graph.Authentication: 'Argument types do not match' from @($list) on a List made with New-Object; a phantom nested element after @(Func ...) where Func does `return ,$array`; a write loop that carried on past a failure because an HTTP status was regex-parsed out of an exception message (a throttled Invoke-MgGraphRequest, 'retry after 404 seconds' read as a 404). Also covers testing a real .ps1 by shadowing a cmdlet with a same-named function, where the fake must fail the way the real module fails. ALSO covers a Windows-module and session-hygiene set - symptoms \"Connect-AipService is not recognized\" on macOS (the AIPService module is a Windows module), \"running scripts is disabled on this system\" on a module's .psm1 during Import-Module, \"The located assembly's manifest definition does not match the assembly reference\" (0x80131040, Microsoft.Identity.Client.dll) when AIPService and ExchangeOnlineManagement share a session, a try/catch that reports \"status unknown\" because the script assigned to a read-only variable such as $pid (SessionStateUnauthorizedAccessException), `@($null).Count` reading 1, Test-IRMConfiguration returning no output at all, a pasted \"URL from the clipboard\" that is really the last command copied, and \"timeout: command not found\" on macOS."
+description: "Use before installing, importing, or running any PowerShell module for an M365 / Entra / Exchange Online / Microsoft Graph / Power Platform / Azure operation, especially on pwsh 7 (PowerShell Core) on macOS or Linux (the NUC). Fires on symptoms - \"The term '<cmdlet>' is not recognized\" after a successful Import-Module; a module that imports with an \"unapproved verbs\" warning but whose cmdlets are then missing; Add-PowerAppsAccount / Test-PowerAppsAccount / New-PowerAppManagementApp not found; an M365 module that \"installs fine but does nothing\"; Desktop-vs-Core or Windows-PowerShell-5.1-vs-pwsh-7 edition mismatch. NOT for guaranteed Windows PowerShell 5.1 environments, NOT for non-PowerShell tooling. Covers the pre-flight check (PSVersion + $IsWindows + CompatiblePSEditions + Get-Command the SPECIFIC cmdlet after import) and the three escape hatches (Windows PowerShell 5.1, the REST API with an az-cli / MSAL / cert-JWT token, or a cross-platform module), plus the known M365 traps (Power Platform admin modules, EXO cert-file-vs-thumbprint, Graph X509Certificate2). ALSO covers the adjacent bash-vs-pwsh shell-syntax trap - pasting unix command syntax into a PowerShell prompt - symptoms \"Missing property name after reference operator\", \"The term '-H' is not recognized\", \"could not be loaded ... Import-Module 'TOKEN=...'\", a multi-line curl / scp / ssh failing on the second line, a bash $(...) / VAR= assignment / backslash line-continuation / export / heredoc rejected at a PS> prompt; fix by running unix commands in zsh/bash or translating REST calls to Invoke-RestMethod -Headers @{}. ALSO covers the SharePoint-admin-from-Linux escape - the Windows-only SharePoint Online Management Shell (Set-SPOUser -IsSiteCollectionAdmin) does not run on pwsh 7, and PnP.PowerShell admin cmdlets (Set-PnPTenantSite -Owners, Add-PnPSiteCollectionAdmin) return 'unauthorized' on Linux even with a correct SharePoint-audience token and full admin roles (pnp/powershell #889, systemic since 2024-05-09), so both route to CLI for Microsoft 365 (@pnp/cli-microsoft365, a Node.js tool, m365 spo site admin add/remove --asAdmin). ALSO covers the single-item-collection-return trap - a function that builds a List/array and returns it with a bare `return $list` unwraps to a bare scalar at the caller when the collection holds exactly one element (0 or 2+ elements return the real collection type), so `$result.Count` still reads 1 but a later range-index slice (`$result[0..0]`) on the collapsed scalar silently returns empty with no error; fix with the unary comma operator, `return ,$list`. ALSO covers three more pwsh 7 traps seen with Microsoft.Graph.Authentication: 'Argument types do not match' from @($list) on a List made with New-Object; a phantom nested element after @(Func ...) where Func does `return ,$array`; a write loop that carried on past a failure because an HTTP status was regex-parsed out of an exception message (a throttled Invoke-MgGraphRequest, 'retry after 404 seconds' read as a 404). Also covers testing a real .ps1 by shadowing a cmdlet with a same-named function, where the fake must fail the way the real module fails. ALSO covers a Windows-module and session-hygiene set - symptoms \"Connect-AipService is not recognized\" on macOS (the AIPService module is a Windows module), \"running scripts is disabled on this system\" on a module's .psm1 during Import-Module, \"The located assembly's manifest definition does not match the assembly reference\" (0x80131040, Microsoft.Identity.Client.dll) when AIPService and ExchangeOnlineManagement share a session, a try/catch that reports \"status unknown\" because the script assigned to a read-only variable such as $pid (SessionStateUnauthorizedAccessException), `@($null).Count` reading 1, Test-IRMConfiguration returning no output at all, a pasted \"URL from the clipboard\" that is really the last command copied, and \"timeout: command not found\" on macOS. ALSO covers reading and pasting traps - Format-List printing one character per line or Format-Table cutting values with an ellipsis in a narrow pane (write to a file with Out-String -Width 250), a command pasted from a chat that carries a look-alike character such as the full-width at sign U+FF20, `set -- $var` leaving zsh arguments unsplit, and an empty Format-List read as proof the command ran."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # PowerShell module compatibility pre-flight
@@ -191,6 +191,37 @@ Each was met while fixing a Microsoft rights-management setup across a Mac and a
    142, SIGALRM) or a `python3 -I` wrapper around `subprocess.run(..., timeout=120)`. For a job that must
    outlive the call, use the harness's background mode instead of a bare `&`.
 
+## Four reading-the-output and pasting traps (2026-12)
+
+Probed on pwsh 7.6.3 on macOS with the stock zsh. The read-only `$pid` trap is already covered above (five more
+traps, item 1); it is not repeated here.
+
+1. **A narrow terminal pane mangles `Format-List` and `Format-Table`.** At a narrow width `Format-List` wraps a
+   value one character per line, and `Format-Table` shrinks columns, wraps the header (`Descriptio` / `n`) and
+   cuts values with an ellipsis (`a fairly …`). Both are display only; the data is intact, but you cannot read
+   a value or copy it. Render to a file at a fixed width and read the file instead of the pane:
+   `$x | Format-List | Out-String -Width 250 | Set-Content <file>`. For anything a script will parse, skip
+   `Format-*` (it emits formatting objects, not data) and use `Select-Object` with `ConvertTo-Json` or
+   `Export-Csv`.
+2. **A command copied from a chat can carry a look-alike character.** A full-width at sign (U+FF20, `＠`)
+   in `$o = ＠()` looks like the array operator, and pwsh reports a parse error pointing at the closing
+   bracket ("An expression was expected after '('"), not at the real culprit. Smart quotes and non-breaking
+   spaces do the same. Before debugging the syntax, scan the pasted text for non-ASCII:
+   `Select-String -Path <file> -Pattern '[^\x00-\x7F]'` (prints the line; map the character with
+   `'U+{0:X4}' -f [int]$char`). Retype the character, or paste through a plain-text editor first.
+3. **zsh does not word-split an unquoted variable, so `set -- $spec` silently leaves the arguments unsplit.**
+   macOS's default shell is zsh, and a loop written for bash (`for spec in a:b c:d; do set -- $spec ...`, or
+   `IFS=:; set -- $spec`) gets ONE argument, `a:b`, so later `$1` and `$2` read the wrong thing or empty, with
+   no error. Probed: bash with `IFS=:` gives 2 arguments, zsh gives 1, and zsh gives 2 only with
+   `setopt sh_word_split`. Split by parameter expansion instead, which behaves the same in both shells:
+   `name=${spec%%:*}` and `value=${spec##*:}`. Print `$#` or the pieces once before trusting a loop.
+4. **An empty `Format-List` is not proof that the command ran.** `$null | Format-List`, and a filter that matched
+   nothing, print nothing and raise no error, exactly as a successful query with a clean result would. A
+   misspelt cmdlet name inside `-ErrorAction SilentlyContinue` or a `try/catch` looks the same. Before reading
+   silence as "nothing to report", check the command exists (`Get-Command <cmdlet>`) and read the real
+   configuration or object another way (a count, `Get-Member`, the setting itself). Same family as an empty
+   `Test-IRMConfiguration` above: absence of output is not a result.
+
 ## Testing a real .ps1 against a fake: shadow the cmdlet
 
 A function shadows a cmdlet of the same name, so a test can run the REAL script against an in-memory fake
@@ -240,6 +271,13 @@ sign-in.
 - A compliance or configuration test cmdlet (`Test-IRMConfiguration`) that returns nothing, read as a pass.
 - A step that says "paste from the clipboard" after the user has copied anything else in between.
 - `timeout ...` in a command meant for macOS.
+- Reading a value off a narrow pane (`Format-List` one character per line, a table cut with an ellipsis)
+  instead of writing it to a file with `Out-String -Width 250`.
+- A parse error on a line that looks right, from a command pasted out of a chat: scan it for non-ASCII
+  look-alikes (U+FF20, smart quotes) before touching the syntax.
+- `set -- $var` or `IFS=: read` logic written for bash and run under zsh without checking `$#`.
+- Silence from `Format-List` or a filtered query read as "nothing found" without `Get-Command` and a second
+  read of the real setting.
 
 ## Bottom line
 
