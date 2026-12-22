@@ -1,8 +1,8 @@
 ---
 name: macos-office-docs
-description: "Use when turning a .pptx or .docx into a PDF to look at on a Mac (visual QA of a deck or document using Microsoft PowerPoint or Word driven by AppleScript or osascript, no LibreOffice), or when changing an EXISTING .docx or .pptx in place while keeping its formatting (rename, literal text substitution, add a table row or section, harmonise wording). Symptoms and trigger phrases include osascript exits 0 but no PDF appears, 'AppleEvent timed out (-1712)', the Office sandbox refusing /private/tmp, python-pptx save drops parts or media, 'edit the deck without regenerating it', a Box Drive file that is read-only, Word reverting my edit or spawning a conflict copy, textutil to read a docx, editing a docx the author may be saving at the same time, Word renaming embedded images on save, replacing text that is split across runs, changing one cell of an xlsx without a library save, splicing generated sections into a template docx, pandoc reference-doc output carrying the template's images and comments, a Quick Look thumbnail showing only page one, a new docx built on a house template's styles and header and footer without python-docx, Word 'open' returning no document or 'save as' failing with 'missing value' (-1708) even on a known-good file. NOT for generating a new deck or document from nothing (no house template to reuse), NOT for headless or Linux rendering, NOT for Google Docs or Slides."
+description: "Use when turning a .pptx or .docx into a PDF to look at on a Mac (visual QA of a deck or document using Microsoft PowerPoint or Word driven by AppleScript or osascript, no LibreOffice), or when changing an EXISTING .docx or .pptx in place while keeping its formatting (rename, literal text substitution, add a table row or section, harmonise wording). Symptoms and trigger phrases include osascript exits 0 but no PDF appears, 'AppleEvent timed out (-1712)', the Office sandbox refusing /private/tmp, python-pptx save drops parts or media, 'edit the deck without regenerating it', a Box Drive file that is read-only, Word reverting my edit or spawning a conflict copy, textutil to read a docx, editing a docx the author may be saving at the same time, Word renaming embedded images on save, replacing text that is split across runs, changing one cell of an xlsx without a library save, splicing generated sections into a template docx, pandoc reference-doc output carrying the template's images and comments, a Quick Look thumbnail showing only page one, a new docx built on a house template's styles and header and footer without python-docx, Word 'open' returning no document or 'save as' failing with 'missing value' (-1708) even on a known-good file. Also on Windows: a Word file that saves as encrypted or a PDF export that shows only a Microsoft Information Protection notice (default sensitivity label), and Word COM edits that land text inside a table cell. NOT for generating a new deck or document from nothing (no house template to reuse), NOT for headless or Linux rendering, NOT for Google Docs or Slides."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # macOS Office Docs
@@ -147,6 +147,17 @@ Use this when the content is new (every section, not a splice into existing ones
 ### House style: scanning for em dashes
 
 If the house style bans em dashes, scan for U+2014 with a literal glyph match or a Python codepoint check (`chr(0x2014) in line`), never a PCRE byte-escape such as `\xe2\x80\x94`. Some `grep` builds (ugrep) silently fail to match a byte-escape and the scan false-passes. Replace a `Label`, dash, `value` pairing with a colon and prose em dashes with a comma or semicolon. On terse slides a plain-hyphen range such as `3-5 yrs` is fine.
+
+## Sensitivity labels, and Word COM on Windows
+
+Learnt 2026-12-22 with Microsoft Word for Microsoft 365 driven from PowerShell 7 on Windows 11; not checked on a Mac.
+
+- **A default sensitivity label can apply to any file Word saves.** The saved `.docx` is then encrypted (first bytes `D0 CF 11 E0`, not `PK`), so zip and XML tools cannot read it, and a PDF export is rights-protected (renderers show one notice page). A file built from a labelled reference document inherits that label. Do not strip the label to get round this. Say which label the file carries and let its owner choose.
+- **Layout check without a readable export:** make an unlabelled copy of the package with every letter and digit in `w:t` masked (so no content is in it), open it in Word with the window visible in Print Layout, and write each page from `ActiveWindow.Panes(1).Pages(i).EnhMetaFileBits` through `System.Drawing` to PNG. Word may still label the copy on save, so open it read-only and capture without saving.
+- **`InsertParagraphAfter` on the paragraph just before a table:** `.Next()` can return the table's first cell, so the new text lands inside the table. Append to the existing paragraph, or check `Range.Information(12)` (inside a table) before writing.
+- **Adding a column:** `Table.Columns.Add(<column to insert before>)` works on a uniform table; set every column width afterwards.
+- **Compare the page count before and after a COM edit.** A jump of several pages is how a narrow or swollen cell shows up when you cannot see the page.
+- A Word COM script can outlast a two-minute tool limit. Give it a long timeout, and do not start a second copy while one runs.
 
 ## Red flags
 
