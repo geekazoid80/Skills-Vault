@@ -165,6 +165,7 @@ _Generated from the Asana OpenAPI spec (openapi 3.0.0, info.version 1.0). Source
 **Base URL:** `https://app.asana.com/api/1.0`  
 **Auth:** `Authorization: Bearer <PAT>` (personal access token) or OAuth2. **Pagination:** `limit` + `offset` (offset is an opaque token from `next_page`). **Sparse fields:** `opt_fields=a,b.c`. **Rate limits:** HTTP 429 with `Retry-After`.
 
+**Table column widths (verified live 2026-12-22).** A cell with no width is stored as `<td width="120" data-cell-widths="120">`, so a table with a sentence column renders cramped. Set both attributes on every cell of every row, for example `<td width="660" data-cell-widths="660">`. Widths are fixed pixels, not a share of the window; a total near 750 is a reasonable target for a task description. Read `html_notes` back to confirm the values were kept, and say you have not seen it rendered unless someone has.
 
 ## Endpoint index (all operations)
 
