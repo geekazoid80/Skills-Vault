@@ -1,9 +1,9 @@
 ---
 name: aws-networking-audit
-description: "Use when auditing or reviewing AWS VPC networking: Security Group and NACL rules, 0.0.0.0/0, SSH or RDP open to the internet, VPC Flow Log rejects, Transit Gateway or TGW routing, peering, VPC endpoints, PrivateLink, route tables and black holes, NAT or Internet Gateway exposure, subnet or CIDR planning, unused EIPs, and PCI, HIPAA, CIS or NIST network controls. Read-only: diagnose first, never run state-changing commands. Not for CloudFront, WAF, ALB content routing or Route 53."
+description: "Use when checking or reviewing an AWS network, read-only: Security Group or NACL rules open to the internet (0.0.0.0/0 inbound, SSH, RDP), why traffic is rejected or black-holed, VPC Flow Logs, route tables, Transit Gateway, peering, VPC endpoints, PrivateLink, NAT or Internet Gateway exposure, CIDR planning, unused EIPs, PCI, HIPAA, CIS or NIST controls. Never change state. Not for CloudFront, WAF, ALB routing or Route 53. Azure and GCP have sibling audit skills."
 license: Apache-2.0
 metadata:
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # AWS VPC networking audit

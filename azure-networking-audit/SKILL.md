@@ -1,9 +1,9 @@
 ---
 name: azure-networking-audit
-description: "Use when auditing or reviewing Azure VNet networking: NSG rules, effective security rules, 0.0.0.0/0 inbound, SSH/RDP from internet, Azure Firewall policy or DNAT, ExpressRoute, VPN Gateway, VNet peering, UDR or effective routes, asymmetric routing, forced tunnelling, subnet exhaustion, private endpoints, hub-spoke, CIS or PCI passes. Read-only az commands, no state changes. Not for Front Door, Azure WAF, Application Gateway path rules or Azure DNS. Siblings: `aws-networking-audit`, `gcp-networking-audit`; design goes to `cloud-network-design`."
+description: "Use when checking or reviewing an Azure network, read-only: VNet address space and overlap, peering, hub and spoke, NSG and effective rules, anything open to the internet (RDP, SSH, 0.0.0.0/0), Azure Firewall or DNAT, VPN Gateway, ExpressRoute, routes (UDR, asymmetric, forced tunnelling), subnet exhaustion, private endpoints, CIS or PCI checks. Not for Front Door, WAF, Application Gateway or Azure DNS. AWS and GCP have sibling audit skills."
 license: Apache-2.0
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Azure VNet networking audit

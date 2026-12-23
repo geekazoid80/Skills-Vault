@@ -1,8 +1,8 @@
 ---
 name: macos-office-docs
-description: "Use when rendering .pptx or .docx to PDF on a Mac with PowerPoint or Word via osascript, or editing an EXISTING .docx, .pptx or xlsx cell in place keeping formatting: no PDF appears, AppleEvent timed out (-1712), save as 'missing value' (-1708), python-pptx drops media, read-only Box Drive file, Word conflict copy, text split across runs, building on a house template. Also Windows: Word saves encrypted, PDF shows only a Microsoft Information Protection notice, COM edits land in a table cell. Not for new decks without a template, Linux rendering or Google Docs."
+description: "Use when reading, converting or editing a Word, PowerPoint or Excel file (.docx, .pptx, .xlsx) on a Mac or Windows PC without breaking its formatting: textutil, render to PDF with osascript, change text or a cell in an existing file, house template. Symptoms: no PDF appears, AppleEvent timed out (-1712), missing value (-1708), python-pptx drops media, Box Drive read-only or conflict copy, file saves encrypted, Information Protection notice in the PDF. Not for a new deck from nothing, Linux rendering or Google Docs."
 metadata:
-  version: 1.4.0
+  version: 1.4.1
 ---
 
 # macOS Office Docs
