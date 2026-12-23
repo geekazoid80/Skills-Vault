@@ -2,7 +2,7 @@
 name: author-hook
 description: Use when authoring or maintaining a Claude Code hook (event-driven automation that runs on PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact, or Notification events). Triggers include "create a hook", "add a PreToolUse / PostToolUse / Stop hook", "validate tool use", "block dangerous commands", "load context on session start", "automate this on every Y", "set up event-driven automation", "use ${CLAUDE_PLUGIN_ROOT}". Distinguishes prompt-based hooks (LLM-driven; recommended for context-aware decisions) from command hooks (bash-driven; for fast deterministic checks). Covers all 9 event types, the plugin-vs-settings hooks.json format distinction, the input / output JSON contracts (stdin / hookSpecificOutput), exit codes (0 success, 2 blocking error), the matcher field, the $CLAUDE_ENV_FILE persistence trick for SessionStart, and the hookify lightweight rule format. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev/skills/hook-development plus anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules.
 metadata:
-  version: 1.2.2
+  version: 1.3.0
 ---
 
 # Author Hook
@@ -36,16 +36,16 @@ Do NOT use this skill for:
 ```json
 {
   "type": "prompt",
-  "prompt": "Evaluate if this tool use is appropriate given the project context. Check: system paths, credentials, path traversal, sensitive content. Return permissionDecision allow / deny / ask.",
+  "prompt": "Is this tool call safe? Check system paths, credentials and path traversal. Input: $ARGUMENTS",
   "timeout": 30
 }
 ```
 
-Supported events: `Stop`, `SubagentStop`, `UserPromptSubmit`, `PreToolUse`.
+Supported events (13): `PermissionDenied`, `PermissionRequest`, `PostToolBatch`, `PostToolUse`, `PostToolUseFailure`, `PreToolUse`, `Stop`, `SubagentStop`, `TaskCompleted`, `TaskCreated`, `TeammateIdle`, `UserPromptExpansion` and `UserPromptSubmit`. `SessionStart`, `Setup`, `SessionEnd`, `Notification`, `PreCompact` and others do not support them.
 
 **Default timeout: 30 seconds.**
 
-The prompt string interpolates the stdin payload through shell-style variables, which is how the hook actually sees the thing it is judging: `$TOOL_INPUT`, `$TOOL_RESULT`, `$USER_PROMPT`. Without one of these the prompt has no view of the tool call at all.
+`$ARGUMENTS` in the prompt is replaced by the hook input JSON (if you leave it out, the JSON is appended). The model replies `{"ok": true}` or `{"ok": false, "reason": "..."}`. An `ok` reply does not grant permission.
 
 Strengths:
 
@@ -64,7 +64,7 @@ Strengths:
 }
 ```
 
-**Default timeout: 60 seconds.**
+**Default timeout: 600 seconds** (some events are shorter).
 
 Use for:
 
@@ -102,20 +102,22 @@ The `description` field is optional; the `hooks` field is the required wrapper c
 
 ```json
 {
-  "PreToolUse": [
-    {
-      "matcher": "Write",
-      "hooks": [...]
-    }
-  ]
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/validate.sh" }]
+      }
+    ]
+  }
 }
 ```
 
-No wrapper; events directly at the top level.
+Events sit under a top-level `"hooks"` key, the same shape as a plugin's `hooks/hooks.json` (which may also carry a `description`). Only an inline `hooks` object inside `plugin.json` omits the wrapper. Cross-reference: `author-plugin` covers the plugin-side packaging; `update-config` covers the user-settings side.
 
-**The two formats are NOT interchangeable.** A plugin hooks.json pasted into user settings will not work; the wrapper distinction matters. Cross-reference: `author-plugin` covers the plugin-side packaging; `update-config` covers the user-settings side.
+## Common hook events
 
-## The 9 hook events
+There are many more, including `PostToolUseFailure`, `PermissionRequest` and `PostCompact`. Check the hooks reference.
 
 ### PreToolUse
 
@@ -126,14 +128,16 @@ Output (event-specific):
 ```json
 {
   "hookSpecificOutput": {
-    "permissionDecision": "allow|deny|ask",
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "allow|deny|ask|defer",
+    "permissionDecisionReason": "Why",
     "updatedInput": {"field": "modified_value"}
   },
-  "systemMessage": "Explanation Claude sees"
+  "systemMessage": "Warning shown to the user"
 }
 ```
 
-`updatedInput` lets the hook rewrite the tool's parameters before the tool runs (e.g. add a `--safe` flag, redirect a file path).
+`permissionDecisionReason` reaches Claude on `deny`. `defer` works only in non-interactive (`-p`) mode. `allow` does not override deny or ask rules. `updatedInput` replaces the whole input object, so include the unchanged fields; it lets the hook rewrite the tool's parameters before the tool runs (e.g. add a `--safe` flag, redirect a file path).
 
 ### PostToolUse
 
@@ -151,13 +155,13 @@ Runs when the main agent considers stopping (after the user's task appears done)
 
 ```json
 {
-  "decision": "approve|block",
-  "reason": "Tests pass and build succeeded",
+  "decision": "block",
+  "reason": "Tests have not been run",
   "systemMessage": "Additional context for Claude"
 }
 ```
 
-`block` keeps the conversation going; the `reason` tells Claude what's still missing.
+`block` is the only value; to let Claude stop, leave `decision` out. The `reason` tells Claude what is still missing. Claude Code overrides a Stop hook after it blocks eight times in a row (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises it), so it is not a hard gate.
 
 ### SubagentStop
 
@@ -235,11 +239,11 @@ Hooks receive JSON via stdin with common fields:
 
 Plus event-specific fields:
 
-- `PreToolUse` / `PostToolUse`: `tool_name`, `tool_input`, `tool_result`.
-- `UserPromptSubmit`: `user_prompt`.
-- `Stop` / `SubagentStop`: `reason`.
+- `PreToolUse`: `tool_name`, `tool_input`. `PostToolUse` adds `tool_response`.
+- `UserPromptSubmit`: `prompt`.
+- `Stop` / `SubagentStop`: check the hooks reference for the current fields.
 
-Command hooks read these fields out of the stdin JSON. Prompt hooks reach them through the interpolation variables instead (`$TOOL_INPUT`, `$TOOL_RESULT`, `$USER_PROMPT`).
+Command hooks read these fields from stdin JSON. Prompt hooks receive the same JSON through `$ARGUMENTS`.
 
 ## Available environment variables
 
@@ -249,10 +253,10 @@ Command hooks have four harness-provided env vars available alongside stdin JSON
 |---|---|---|
 | `$CLAUDE_PROJECT_DIR` | Always | The project root (the user's working directory at session start). Anchor for any hook that operates on user files. |
 | `$CLAUDE_PLUGIN_ROOT` | Always (plugin hooks) | The plugin's installed directory. Use for any path referencing files the plugin ships (`${CLAUDE_PLUGIN_ROOT}/scripts/validate.sh`). |
-| `$CLAUDE_ENV_FILE` | SessionStart only | Path to a writable env file. Lines appended here become exported environment variables for the rest of the session (see SessionStart event above). |
+| `$CLAUDE_ENV_FILE` | `SessionStart`, `Setup`, `CwdChanged`, `FileChanged` | Path to a writable env file. Lines appended here become environment variables for later commands. Not available to hooks that run in PowerShell, including by default on Windows without Git Bash. |
 | `$CLAUDE_CODE_REMOTE` | When running in a remote context | Discriminates local Claude Code sessions from remote ones (cloud runners, CI). Use to gate hooks that should only fire locally. |
 
-Prompt-based hooks see the same vars through their stdin envelope rather than as shell env.
+
 
 ## The matcher field
 
@@ -274,7 +278,7 @@ Without a `matcher`, the hook fires for every event of that type.
 Two operational realities that bite first-time hook authors:
 
 - **Parallel execution.** All matching hooks for a single event run in parallel with non-deterministic ordering and no inter-hook visibility. Hooks must be designed for independence; do NOT assume one hook's output is visible to another, and do NOT chain state across multiple hooks for the same event. If you need sequential phases, fold them into a single hook command that internally orders the steps.
-- **Loaded at session start only.** Hooks are read from `hooks.json` (or the equivalent settings location) when the session starts. Editing `hooks.json` mid-session is a silent no-op; the user must restart the session. To verify which hooks are actually loaded in the current session, the user can run `/hooks` (the harness built-in).
+- **Reloading.** Edits to hooks in settings files are normally picked up without a restart (restart if they are not). For plugin hooks, run `/reload-plugins`. Check what is loaded with `/hooks`.
 - **Plugin hooks merge with the user's own.** A plugin's hooks do not replace anything in `~/.claude/settings.json`; both sets register and run in parallel for the same event.
 
 **When a hook never fires, check loading before logic.** The failure modes are quiet by design:
@@ -296,7 +300,7 @@ echo '{"tool_name": "Write", "tool_input": {"file_path": "/test"}}' \
 
 ### Conditionally-active hooks
 
-Because hooks cannot be hot-swapped, the way to make one toggleable is a guard at the top of the script, not an edit to `hooks.json`. Two idioms:
+To switch a hook on and off without editing its configuration, put a guard at the top of the script. Two idioms:
 
 ```bash
 # Flag file
@@ -310,7 +314,7 @@ ENABLED=$(jq -r '.strictMode // false' "$CLAUDE_PROJECT_DIR/.claude/plugin-confi
 [ "$ENABLED" = "true" ] || exit 0
 ```
 
-Both exit 0 (success, no action) when disabled, so the hook stays registered and costs nothing. This is the standard answer to "how do I turn this hook off without restarting the session".
+Both exit 0 (success, no action) when disabled, so the hook stays registered and costs nothing. This is the standard answer to "how do I turn this hook off for now".
 
 ## Hookify rules (lightweight pattern rules)
 
@@ -347,9 +351,11 @@ What each `event` value actually covers, and which fields it exposes to `conditi
 |---|---|---|
 | `bash` | the Bash tool | `command` |
 | `file` | Edit, Write **and** MultiEdit | `file_path`, `new_text`, `old_text`, `content` |
-| `prompt` | user submits a prompt | `user_prompt` |
+| `prompt` | user submits a prompt | does not match, see below |
 | `stop` | agent wants to stop | (no payload fields) |
 | `all` | all events | as per the firing event |
+
+**Known gaps in the shipped plugin** (from reading `core/rule_engine.py`, not run). `event: prompt` rules do not match, because the engine reads `user_prompt` and Claude Code sends `prompt`. A `stop` rule with a plain `pattern` does not match either; use `conditions` with `field: transcript`. Regex matching ignores case. A `warn` message is shown to the user, not to Claude. Test every rule once.
 
 **YAML escaping trap.** An unquoted pattern works as written; a quoted one needs doubled backslashes. `pattern: \s` and `pattern: "\\s"` are both correct, but `pattern: "\s"` silently fails to match. Prefer unquoted patterns.
 
@@ -374,14 +380,14 @@ You are adding an API key to a .env file. Ensure this file is in .gitignore. Per
 
 All conditions must match for the rule to trigger. Operators: `regex_match`, `contains`, `equals`, `not_contains`, `starts_with`, `ends_with`.
 
-**Hookify rules reload dynamically.** This is the single biggest practical difference from `hooks.json`, which loads at session start only. A hookify rule is read on the next tool use, so you can write it, trigger it, refine it, and re-trigger it inside one session. Disabling is `enabled: false` (temporary) or deleting the file (permanent); neither needs a restart.
+**Hookify rules reload on the next tool use.** A rule is read each time, so you can write it, trigger it, refine it, and re-trigger it inside one session. Disabling is `enabled: false` (temporary) or deleting the file (permanent); neither needs a restart.
 
 Use hookify when:
 
 - The rule is a simple pattern match without LLM reasoning.
 - You want to keep the rule next to the codebase rather than packaged in a plugin.
 - You want a quick toggle (`enabled: false`) without touching the plugin.
-- You are still iterating on the rule and do not want a session restart per edit.
+- You are still iterating on the rule.
 
 Use full hooks.json when:
 
@@ -404,7 +410,7 @@ Use full hooks.json when:
 
 - Plugin hooks.json missing the `{"hooks": {...}}` wrapper (silently does nothing).
 - Hook command using cwd-relative or absolute path instead of `${CLAUDE_PLUGIN_ROOT}/...`.
-- Prompt-based hook firing on `PostToolUse` (not in the supported events; only Stop, SubagentStop, UserPromptSubmit, PreToolUse support prompt type).
+- Prompt-based hook on an event that does not support it, such as `SessionStart` or `Setup`.
 - Stop hook returns `decision: block` without a `reason` field (Claude doesn't know what's missing; loops).
 - SessionStart hook writing to a file other than `$CLAUDE_ENV_FILE` for env-var persistence (the env vars don't survive the session start).
 - Using a hook to enforce a rule that should be a skill (skills load on triggers and inform; hooks fire on events and gate).
@@ -416,10 +422,10 @@ Use full hooks.json when:
 - The user asks "from now on, do X every time" and the response is to add memory or a skill (memory and skills do not fire harness-side; only a hook does).
 - A hook command in `bash` that starts with `set -e` followed by `set +e` for the whole rest of the script.
 - A prompt-based hook with no `timeout` field (default may be too short or too long).
-- A PreToolUse hook returning `permissionDecision: deny` without an explanation in `systemMessage` (Claude doesn't learn).
+- A PreToolUse hook returning `permissionDecision: deny` without a `permissionDecisionReason` (Claude does not learn why).
 - Hookify rule with very broad pattern (`event: all` + `pattern: .*`) and `action: block` (deadlocks the session).
 - A hook that reads `tool_input` containing potential secrets and logs it without redaction.
 
 ## Bottom line
 
-Prompt-based for context; command for deterministic. Plugin format wraps in `{"hooks": {...}}`; settings format does not. Stop / SubagentStop need `reason` when blocking. SessionStart persists via `$CLAUDE_ENV_FILE`. The matcher narrows; the wildcard broadens. Hookify is the lightweight markdown alternative for simple patterns.
+Prompt-based for context; command for deterministic. Both plugin and settings files wrap events in `{"hooks": {...}}`. Stop / SubagentStop need `reason` when blocking. SessionStart persists via `$CLAUDE_ENV_FILE`. The matcher narrows; the wildcard broadens. Hookify is the lightweight markdown alternative for simple patterns.
