@@ -2,7 +2,7 @@
 name: testing-anti-patterns
 description: "Use when writing or reviewing tests, adding mocks, refactoring test code, deciding whether a test is worth writing, or about to add a test-only method to a production class. Triggers include \"review this test\", \"mock this\", \"why is my test flaky\", \"test pitfalls\", \"mocking strategy\", \"should I mock\", \"this test feels wrong\", \"integration vs unit\", \"test setup is huge\", \"test breaks when I refactor\", \"is this test worth writing\", \"change detector\", \"the test passes but the bug shipped\", \"does this test actually catch anything\", \"how do I test a script\", \"how do I test a prompt or a skill\", \"mutation testing\". Covers five iron laws against: testing mock behaviour, test-only methods in production, mocking without understanding dependencies, incomplete mocks, and tests-as-afterthought; plus the design-time gate (name the break a test catches, no change detectors, behaviour not source text, your code not the framework) and the mutation check. Cross-references tdd (TDD prevents these anti-patterns; if you find yourself testing mock behaviour, you violated TDD; tdd also owns the tautological-test rule). Localised version of obra/superpowers/test-driven-development/writing-good-tests.md (upstream renamed the source from testing-anti-patterns.md in v6.2.0)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Testing Anti-Patterns
@@ -378,6 +378,15 @@ Run this before you call a test file finished. Mentally mutate the production co
 A mutation that nothing catches marks that behaviour as unprotected, or marks the test that claims to cover it as tautological. Either way the suite is reporting confidence it has not earned.
 
 This is the cheapest way to find a change detector after the fact: a change detector survives every mutation on this list, because none of them is an intentional decision.
+
+## Changing a rule that already runs
+
+A rule that already runs against real records (a name match, a filter, a validator, a hold) has two populations: what it rejects today and what it accepts. A change asked for because of false rejections is easy to test only against the rejected ones, and that says nothing about what it now breaks.
+
+- **Run the old rule and the new one over every record** and count both directions, read-only, before merging. Report "passes before, passes after, newly rejected".
+- **Give fixtures distinct values for distinct fields.** A fixture whose short name and full name are the same string cannot tell which one the code compared.
+
+Origin, 2026-12-23: a name comparison was switched from one field to another and checked against the rows it had been rejecting. Across all 75 rows the rejections went from 13 to 62. Every test passed, because each fixture person had one name.
 
 ## Quick Reference
 
