@@ -2,7 +2,7 @@
 name: author-plugin
 description: Use when authoring or maintaining a Claude Code plugin (the directory bundle that ships skills + commands + agents + hooks + MCP servers + settings as one installable unit). Triggers include "create a Claude Code plugin", "scaffold a plugin", "set up plugin.json", "add a slash command to a plugin", "add a custom agent to a plugin", "wire an MCP server into a plugin", "use ${CLAUDE_PLUGIN_ROOT}", "publish a plugin to a marketplace", "convert these scripts into a plugin", "structure a plugin for distribution". NOT for authoring a single skill on its own (use author-skill); NOT for hook authoring (use author-hook). Covers plugin directory layout, plugin.json manifest, the .claude-plugin/marketplace.json marketplace manifest and /plugin install, component organisation (commands / agents / skills / hooks / .mcp.json / scripts), the ${CLAUDE_PLUGIN_ROOT} portable-path reference, plugin-vs-settings hooks.json format distinction, command frontmatter and namespacing, inline bash execution in commands, agent frontmatter, MCP integration and transport types. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev (plugin-structure + plugin-settings + command-development + agent-development + mcp-integration folded into one skill).
 metadata:
-  version: 1.2.1
+  version: 1.3.0
 ---
 
 # Author Plugin
@@ -388,6 +388,8 @@ Use it in:
 - MCP server configurations (`.mcp.json` `args` field).
 - Command and agent prompts that reference bundled assets.
 - Skill content that references bundled scripts or references.
+
+Do not write state under `${CLAUDE_PLUGIN_ROOT}`, because that path changes when the plugin updates. Use `${CLAUDE_PLUGIN_DATA}` for installed dependencies, generated files and caches. It survives updates and is shared across projects. By default it is deleted when the last installation is removed, so it is not a place for anything you cannot rebuild.
 
 ## Plugin marketplaces
 
