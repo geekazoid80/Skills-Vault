@@ -143,6 +143,21 @@ This costs more than an ordinary polling bug because of where it sits. A poll lo
 decision, so its answer is consumed immediately, by someone who asked precisely because they did not want
 to check by hand.
 
+## A gate that cannot read its input must fail
+
+A check that compares something against a remote value (latest tag, policy version, allow list) is a gate. If it warns and exits 0 when the read fails, it is green while checking nothing, and it can stay that way for months.
+
+- **Look for `set +e`, `|| true`, `2>&1` into a variable, and "skipping" warnings** around the read. The default `bash -e` shell would have stopped the job; these remove that protection.
+- **Fail on each way of not knowing:** secret empty, call failed, result empty or the wrong shape.
+- **`GITHUB_TOKEN` cannot read another private repository.** The answer is a 404, as if it did not exist. Use a fine-grained token with `Contents: Read` on that one repo, stored as a secret, with its expiry tracked.
+- **Dependabot runs get no Actions secrets.** Decide what the gate does for `github.actor == 'dependabot[bot]'` and say it in a `::notice::`, or every dependency PR goes red.
+- **See it go red before trusting it.** Open a throwaway draft PR with the input broken (no secret, stale value), confirm the job fails, then close it. Green on the happy path proves nothing about the gate.
+- **A copied template drifts.** Before fixing one copy, find the others, and check the template itself: the copy's fault may not be the template's.
+
+## `gh pr merge --auto` is not "merge when green"
+
+`--auto` waits only for checks that branch protection **requires**. With none required it merges at once, with CI still running. Where that is possible, do not use it: read the runs for the exact head SHA, require `completed/success`, then merge with `--match-head-commit <sha>`.
+
 ## Cross-references
 
 - `bash-defensive`, every shell step inside a workflow is a bash script. Strict-mode (`set -Eeuo pipefail`) catches CI failures that would otherwise be silent partial successes. The **octal trap** specifically: `printf %d` with a zero-padded string input (`printf "v%03d" "039"` → `printf: 039: invalid octal number`) is a recurring bash gotcha that surfaces as a CI failure but is a bash issue. Cast first: `$((10#$X))`.

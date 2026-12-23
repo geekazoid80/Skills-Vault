@@ -253,6 +253,14 @@ write the closing message from memory without reaching for a tool again.
 
    Deleting the files first with `rm`, `git clean`, `git stash` or `git restore` so that removal succeeds is the same loss as `--force`. "Clean up" does not cover files the user has not seen. No answer means leave the worktree and list the files.
 
+## Removal that half-fails under a file sync (Windows, OneDrive)
+
+Inside a synced folder, `git worktree remove` can fail with `Permission denied` or `Result too large`. Seen both ways: the folder stays but Git has already dropped it from `git worktree list`, and stale `.git/worktrees/<name>` entries keep printing `failed to delete` on later commands.
+
+- Check both `git worktree list` and the folder. One does not tell you about the other.
+- Do not reach for `--force`, and be careful with recursive delete: a `node_modules` tree can hold junctions that point outside the worktree.
+- Report the leftover path to the owner of the machine. The lasting fix is to keep clones out of synced folders.
+
 ## Quick reference
 
 | Situation | Action |
