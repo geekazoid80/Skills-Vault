@@ -2,7 +2,7 @@
 name: using-git-worktrees
 description: "Use when starting isolated work, choosing which tree to edit, or removing a worktree: git worktree add, edited the main clone by mistake, \"pull --ff-only aborting\", \"would be overwritten by merge\", worktree remove refused, leftover worktrees, park vs archive, \"archive this\" loops, or build fails only in a worktree (\"Tsconfig not found\"). Archiving does not remove the worktree; clear only your own, never with --force. Not for disk placement (use `repo-safe-locations`), peer coordination (use `multi-agent-repo-coordination`) or sweeping others' leftovers."
 metadata:
-  version: 1.7.0
+  version: 1.8.0
 ---
 
 # Using Git Worktrees
@@ -243,6 +243,13 @@ write the closing message from memory without reaching for a tool again.
    that exists nowhere else, and it is the last line of defence. Read what it names and resolve it, which is
    a decision for the human per `completion-gate` Layer 4 Step 5, or leave the worktree in place and say so.
    Never `--force` past it on your own initiative.
+
+   **One refusal is different: "failed to delete ... Permission denied" on a folder a sync client or scanner
+   holds open.** That comes after the dirty check has passed, so it is a file lock and not the guard. The
+   worktree can drop out of `git worktree list` while its folder and its `.git/worktrees/<name>` entry stay.
+   Check `git -C <worktree> status --porcelain --ignored -uall` while the tree still exists, then delete the
+   folder and that one entry, run `git worktree prune`, and confirm by listing the directory, not only the
+   worktree list. Locked entries that are not yours stay where they are.
 
    Deleting the files first with `rm`, `git clean`, `git stash` or `git restore` so that removal succeeds is the same loss as `--force`. "Clean up" does not cover files the user has not seen. No answer means leave the worktree and list the files.
 
