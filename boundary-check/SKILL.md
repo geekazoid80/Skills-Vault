@@ -580,6 +580,12 @@ path in the hand-off, or remove it as described below immediately before the arc
 order has not been measured, so check `git worktree list` where you can). Never remove it instead of
 archiving.
 
+**Check for nested sessions before archiving a parent.** Sessions indented under this one in the sidebar were
+started by it. By the archive tool's own description (not tested), archiving the parent also archives side
+sessions that share its worktree or have finished (idle, no open pull request of their own). Ask which should
+live on and have them detached first: the detach tool only reaches sessions the calling session started, or
+itself, so for the rest the user right-clicks and chooses "Detach to top level".
+
 ### When `archive_session` refuses citing "live work", diagnose before waiting
 
 The tool's refusal message names four possible causes in one sentence ("an agent run, a Remote Control
