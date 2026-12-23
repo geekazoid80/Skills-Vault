@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to optimise content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimisation,' 'generative engine optimisation,' 'LLM optimisation,' 'AI Overviews,' 'optimise for ChatGPT,' 'optimise for Perplexity,' 'AI citations,' 'AI visibility,' 'zero-click search,' 'how do I show up in AI answers,' 'LLM mentions,' or 'optimise for Claude / Gemini.' Use this whenever someone wants their content to be cited or surfaced by AI assistants and AI search engines. For traditional technical and on-page SEO audits, see seo-audit. For structured data implementation, see schema-markup."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # AI SEO
@@ -107,7 +107,7 @@ For each priority page, verify:
 | Statistics with sources cited? | |
 | Comparison tables for "[X] vs [Y]" queries? | |
 | FAQ section with natural-language questions? | |
-| Schema markup (FAQ, HowTo, Article, Product)? | |
+| Schema markup (Article, Product, Organisation)? | |
 | Expert attribution (author name, credentials)? | |
 | Recently updated (within 6 months)? | |
 | Heading structure matches query patterns? | |
@@ -117,13 +117,12 @@ For each priority page, verify:
 
 Verify your robots.txt allows AI crawlers. Each AI platform has its own bot, and blocking it means that platform can't cite you:
 
-- **GPTBot** and **ChatGPT-User**: OpenAI (ChatGPT)
-- **PerplexityBot**: Perplexity
-- **ClaudeBot** and **anthropic-ai**: Anthropic (Claude)
-- **Google-Extended**: Google Gemini and AI Overviews
-- **Bingbot**: Microsoft Copilot (via Bing)
+- **Search:** OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot, Bingbot
+- **User-requested fetch:** ChatGPT-User, Claude-User, Perplexity-User (these may not follow robots.txt)
+- **Training:** GPTBot, ClaudeBot
+- **Google-Extended:** covers some Gemini training and grounding. It does not affect Search inclusion or ranking. AI Overviews are controlled separately, in Google Search Console.
 
-Check your robots.txt for `Disallow` rules targeting any of these. If you find them blocked, you have a business decision to make: blocking prevents AI training on your content but also prevents citation. One middle ground is blocking training-only crawlers (like **CCBot** from Common Crawl) while allowing the search bots listed above.
+Check your robots.txt for `Disallow` rules targeting any of these. Blocking a training bot is a separate choice from blocking a search bot: you can block training (including **CCBot** from Common Crawl) and still allow the search bots.
 
 ---
 
@@ -163,27 +162,29 @@ AI systems prefer sources they can trust. Build citation-worthiness.
 
 **The Princeton GEO research** (KDD 2024, studied across Perplexity.ai) ranked 9 optimisation methods:
 
-| Method | Visibility Boost | How to Apply |
-|--------|:---------------:|--------------|
-| **Cite sources** | +40% | Add authoritative references with links |
-| **Add statistics** | +37% | Include specific numbers with sources |
-| **Add quotations** | +30% | Expert quotes with name and title |
-| **Authoritative tone** | +25% | Write with demonstrated expertise |
-| **Improve clarity** | +20% | Simplify complex concepts |
+Figures are position-adjusted word count against an unoptimised baseline (Table 1 of the paper).
+
+| Method | Visibility change | How to apply |
+|--------|:-----------------:|--------------|
+| **Add quotations** | +43% | Expert quotes with name and title |
+| **Add statistics** | +33% | Include specific numbers with sources |
+| **Fluency optimisation** | +29% | Improve readability and flow |
+| **Cite sources** | +28% | Add authoritative references with links |
 | **Technical terms** | +18% | Use domain-specific terminology |
-| **Unique vocabulary** | +15% | Increase word diversity |
-| **Fluency optimisation** | +15-30% | Improve readability and flow |
-| Keyword stuffing | **-10%** | **Actively hurts AI visibility** |
+| **Easy to understand** | +14% | Simplify complex concepts |
+| **Authoritative tone** | +12% | Write with demonstrated expertise |
+| **Unique vocabulary** | +6% | Increase word diversity |
+| Keyword stuffing | **-9%** | **Hurts AI visibility** |
 
-**Best combination:** Fluency + Statistics = maximum boost. Low-ranking sites benefit even more, up to 115% visibility increase with citations.
+Citing sources lifted the 5th-ranked site by 115% and cut the top-ranked site by 30%, so the effect depends on where you start.
 
-**Statistics and data** (+37-40% citation boost)
+**Statistics and data**
 - Include specific numbers with sources
 - Cite original research, not summaries of research
 - Add dates to all statistics
 - Original data beats aggregated data
 
-**Expert attribution** (+25-30% citation boost)
+**Expert attribution**
 - Named authors with credentials
 - Expert quotes with titles and organisations
 - "According to [Source]" framing for claims
@@ -191,8 +192,7 @@ AI systems prefer sources they can trust. Build citation-worthiness.
 
 **Freshness signals**
 - "Last updated: [date]" prominently displayed
-- Regular content refreshes (quarterly minimum for competitive topics)
-- Current year references and recent statistics
+- Update facts when they change. Change "Last updated" and `dateModified` only after substantive edits
 - Remove or update outdated information
 
 **E-E-A-T alignment**
@@ -281,7 +281,7 @@ Structured data helps AI systems understand your content. Key schemas:
 | Reviews | `Review`, `AggregateRating` | Trust signals |
 | Organization | `Organization` | Entity recognition |
 
-Content with proper schema shows 30-40% higher AI visibility. For implementation, use the `schema-markup` skill.
+Structured data is not required for AI search, and no fixed citation lift is established. Google no longer shows FAQ or HowTo rich results, so do not add either expecting them. For implementation, use the `schema-markup` skill.
 
 ---
 
@@ -383,7 +383,6 @@ Monthly manual check:
 **Optimise:**
 - Step-by-step format with numbered lists
 - Code examples where relevant
-- HowTo schema markup
 - Screenshots with descriptive alt text
 - Clear prerequisites and expected outcomes
 
@@ -398,7 +397,7 @@ Monthly manual check:
 - **Gating all content**: AI can't access gated content. Keep your most authoritative content open
 - **Ignoring third-party presence**: you may get more AI citations from a Wikipedia mention than from your own blog
 - **No structured data**: schema markup gives AI systems structured context about your content
-- **Keyword stuffing**: unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility by 10% (Princeton GEO study)
+- **Keyword stuffing**: unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility, by about 9% (Princeton GEO study)
 - **Hiding pricing behind "contact sales" or JS-rendered pages**: AI agents evaluating your product on behalf of buyers can't parse what they can't read. Add a `/pricing.md` file
 - **Blocking AI bots**: if GPTBot, PerplexityBot, or ClaudeBot are blocked in robots.txt, those platforms can't cite you
 - **Generic content without data**: "we're the best" won't get cited. "Our customers see 3x improvement in [metric]" will
@@ -433,13 +432,13 @@ Vendor-neutral baseline; pick what fits the team. Common pairings:
 ## Cross-references
 
 - `seo-audit`: traditional technical and on-page SEO audits; AI SEO sits on top of traditional SEO, not in place of it.
-- `schema-markup`: structured data implementation; +30-40% AI visibility lift per the research.
+- `schema-markup`: structured data implementation.
 - `content-strategy`: planning what content to create; AI SEO informs which content types and structures to prioritise.
 - `competitor-alternatives`: comparison pages are the single most-cited content type (~33% share); the format matters.
 - `competitor-profiling`: gap analysis against competitors who are cited and you aren't; profiling surfaces the citation deltas.
 - `programmatic-seo`: templated AI-citable pages at scale (comparison, glossary, definition pages benefit from AI SEO structure).
 - `copywriting`: writing content that's both human-readable and AI-extractable; the "lead with the direct answer" rule lives in copywriting craft.
 - `copy-editing`: refreshing existing pages with stale data; freshness signals are a load-bearing AI ranking factor.
-- `cite-sources`: the citation discipline that underpins the Authority pillar (+40% visibility per Princeton GEO research); claims without attribution don't get cited.
+- `cite-sources`: the citation discipline that underpins the Authority pillar (+28% visibility in the Princeton GEO research); claims without attribution don't get cited.
 - `customer-research`: the FAQ section pulls directly from voice-of-customer data; the more your headings match natural-language query patterns, the more AI cites you.
 - `humanise-comms`: voice discipline; AI also penalises copy that "reads like it was written by an algorithm".

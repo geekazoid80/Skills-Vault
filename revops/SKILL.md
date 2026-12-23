@@ -2,7 +2,7 @@
 name: revops
 description: "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline stages,' 'deal desk,' 'CRM automation,' 'marketing-to-sales handoff,' 'data hygiene,' 'leads aren't getting to sales,' 'pipeline management,' 'lead qualification,' or 'when should marketing hand off to sales.' Use this for anything involving the systems and processes that connect marketing to revenue. For cold outreach emails, see cold-email. For email drip campaigns, see email-sequence. For pricing decisions, see pricing-strategy."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # RevOps
@@ -173,7 +173,7 @@ Build routing rules that prioritise speed. Alert reps immediately. Escalate if S
 | Stage conversion rates | Where deals die |
 | Average time in stage | Where deals stall |
 | Pipeline velocity | Revenue per day through the funnel |
-| Coverage ratio | Pipeline value vs. quota (target 3-4x) |
+| Coverage ratio | Pipeline value vs. remaining quota. Needed coverage is about 1 / win rate (by value, for that stage), not a flat 3-4x |
 | Win rate by source | Which channels produce real revenue |
 
 ---

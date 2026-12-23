@@ -2,7 +2,7 @@
 name: email-sequence
 description: When the user wants to create or optimise an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails," "welcome sequence," "re-engagement emails," "email automation," "lifecycle emails," "trigger-based emails," "email funnel," "email workflow," "what emails should I send," "welcome series," or "email cadence." Use this for any multi-email automated flow. For cold outreach emails, see cold-email. For in-app onboarding, see onboarding-cro.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Email Sequence Design
@@ -124,6 +124,8 @@ Key emails:
 5. Overcome objection (day 7-8)
 6. Core feature highlight (day 9-11)
 7. Conversion (day 12-14)
+
+Use only quotes, counts, logos and results the user supplied. Otherwise write a marked placeholder such as `[customer quote]` and say what to collect.
 
 ### Lead Nurture Sequence (Pre-Sale)
 **Length**: 6-8 emails over 2-3 weeks

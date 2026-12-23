@@ -2,7 +2,7 @@
 name: schema-markup
 description: When the user wants to add, fix, or optimise schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema," "review schema," "breadcrumb schema," "Google rich results," "knowledge panel," "star ratings in search," or "add structured data." Use this whenever someone wants their pages to show enhanced results in Google. For broader SEO issues, see seo-audit. For AI search optimisation, see ai-seo.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Schema Markup
@@ -171,8 +171,8 @@ You can combine multiple schema types on one page using `@graph`:
 ## Cross-references
 
 - `seo-audit`: schema implementation status is one of the audit checks; schema-markup fixes what seo-audit surfaces.
-- `ai-seo`: structured data lifts AI citation rate by 30-40% (per the AI search research); FAQ, HowTo, Article, Product schema are particularly load-bearing for AI extraction.
+- `ai-seo`: structured data is not required for AI search and no fixed citation lift is established. Google no longer shows FAQ or HowTo rich results, so do not add either expecting them.
 - `programmatic-seo`: templated schema at scale; programmatic-SEO pages need schema per page-type (BreadcrumbList, Product, FAQPage typically).
-- `competitor-alternatives`: comparison pages benefit from FAQPage schema for "What is the best alternative to [X]?" queries; product schema for the tools being compared.
+- `competitor-alternatives`: product schema for the tools being compared.
 - `content-strategy`: schema-type selection follows content-type decisions; pillar guides, comparison articles, glossary entries each map to a different schema.
 - `humanise-comms`: documentation prose around schema (technical notes, implementation guides for non-developer readers) follows vault voice discipline.
