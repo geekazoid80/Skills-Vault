@@ -2,7 +2,7 @@
 name: postgres-egress-optimizer
 description: Use when diagnosing or fixing excessive Postgres egress (network data transfer from database to application). Triggers include "the database bill is high", "unexpected data transfer costs", "network transfer charges", "egress spikes", "why is the bill so high", "database costs jumped", "SELECT * optimisation", "query overfetching", "reduce database costs", "the API is slow because of the database", or any review of query patterns for cost / efficiency. Walks the four-step loop (diagnose with pg_stat_statements; analyse the codebase; fix the five anti-patterns; verify). Vendor-agnostic; the patterns apply to any Postgres deployment regardless of who hosts it (RDS, Supabase, Neon, Crunchy, Aiven, Azure, GCP, bare). Customised vendor-neutral version of neondatabase/agent-skills/neon-postgres-egress-optimizer.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Postgres Egress Optimiser
@@ -57,6 +57,8 @@ SELECT 1 FROM pg_stat_statements LIMIT 1;
 
 If it errors, create the extension:
 
+**Ask the user before creating it:** installing an extension changes the database.
+
 ```sql
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 ```
@@ -65,7 +67,7 @@ Most managed Postgres services ship it preconfigured but require this `CREATE EX
 
 ### Handle empty stats
 
-`pg_stat_statements` accumulates from the database's last reset. If stats are empty (a fresh start, a manual reset, or a Neon compute that scaled to zero and just resumed), let the application run under representative traffic for at least an hour, then come back. Or run the queries below now if you have stats from a production database accessible.
+`pg_stat_statements` accumulates from the database's last reset. If stats are empty (a fresh start, a manual reset, or a Neon compute that scaled to zero and just resumed), ask before resetting anything, then let the application run under representative traffic for at least an hour, then come back. Or run the queries below now if you have stats from a production database accessible.
 
 If no production stats are available, skip Step 1 and proceed to Step 2 (codebase analysis); code-level patterns are often enough to find the worst offenders.
 
@@ -174,7 +176,7 @@ When adding pagination, check whether consuming clients support paginated respon
 
 **Problem:** a query is called thousands of times per day but returns data that rarely changes (configuration tables, role definitions, feature flags, category lists). Every call transfers the same rows. Visible only from `pg_stat_statements`; the code itself looks normal.
 
-**Fix:** add a caching layer between the application and the database (Redis, in-process cache with TTL, CDN edge). Configure a cache invalidation when the data does change.
+**Fix:** add a caching layer between the application and the database, reusing a cache the application already has (Redis, in-process cache with TTL, CDN edge). Configure a cache invalidation when the data does change.
 
 ### Anti-pattern 4: Application-side aggregation
 
@@ -221,7 +223,7 @@ After applying fixes:
 
 1. **Run existing tests** to confirm nothing broke.
 2. **Check API responses** to make sure the data shape didn't change in a way clients depend on. Column-selection and pagination changes can break consumers that assumed full rows or full result sets.
-3. **Measure the improvement.** If `pg_stat_statements` is available, reset it (`SELECT pg_stat_statements_reset();`), let representative traffic run, re-run the diagnostic queries, compare before and after.
+3. **Measure the improvement.** If `pg_stat_statements` is available, ask before resetting it (`SELECT pg_stat_statements_reset();`; it discards statistics others may be using), let representative traffic run, re-run the diagnostic queries, compare before and after.
 
 Use `completion-gate` Layer 3 for the "fix worked" claim. Do not declare done without the after-measurement.
 
