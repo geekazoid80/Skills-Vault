@@ -1,9 +1,9 @@
 ---
 name: network-log-analysis
-description: "Use when investigating raw network syslog with no SIEM (rsyslog, syslog-ng, /var/log/network, console logs, SNMP trap receiver): grep, zgrep or awk, forensic timelines, merging device logs, RFC 3164 or 5424 severity and facility, Cisco IOS, IOS-XE, NX-OS, IOS-XR, JunOS or Arista EOS messages, interface flaps, OSPF to BGP cascades, auth failure clusters, config changes outside maintenance windows. Not for SIEM environments such as Splunk, ELK, QRadar or Graylog (use `siem-log-analysis`)."
+description: "Use when digging through router, switch or firewall syslog by hand, with no SIEM: what happened on the network and when, lining up timestamps from several devices (epoch conversion, time sorting), grep or awk over /var/log/network, interface flaps, OSPF or BGP drops, login failures, out-of-window config changes, Cisco, Junos or Arista message formats, severity and facility. Not for Splunk, ELK, QRadar or Graylog (use `siem-log-analysis`)."
 license: Apache-2.0
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Network Log Analysis

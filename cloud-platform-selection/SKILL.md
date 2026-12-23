@@ -1,9 +1,9 @@
 ---
 name: cloud-platform-selection
-description: "Use when choosing or comparing clouds or setting vendor-neutral cloud strategy: \"AWS vs Azure vs GCP\", \"which cloud\", multi-cloud, lock-in, cross-cloud service equivalents, cloud migration and the 7 Rs, FinOps, tagging, chargeback vs showback, unit economics, egress cost, Well-Architected, landing zones, DR tiers. Not for vendor implementation depth (use `aws-cloud-ops`, `azure-cloud-ops` or `gcp-cloud-ops`)."
+description: "Use when comparing AWS, Azure and GCP or deciding cloud strategy and spend, even if no provider is named yet: which cloud, service equivalents, multi-cloud, lock-in, migration (the 7 Rs), FinOps, committed use discounts and reserved capacity choices, chargeback, egress cost, landing zones, DR tiers. Not for building or running one provider (use `aws-cloud-ops`, `azure-cloud-ops` or `gcp-cloud-ops`)."
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Cloud Platform Selection
