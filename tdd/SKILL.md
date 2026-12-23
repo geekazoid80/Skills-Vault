@@ -2,7 +2,7 @@
 name: tdd
 description: Use when implementing any new feature, fixing any bug, or making any behaviour change in production code, BEFORE writing the implementation. Triggers include "implement X", "fix the Y bug", "add a Z method", "refactor A to do B", "build feature C", "red-green-refactor", "test-first", "write tests for", "TDD this", "integration test for", "make this testable". NOT for throwaway prototypes, generated code, or pure config edits (ask the user). Defers to the project's own test stack and conventions (Vitest/pytest/Go testing/etc., ephemeral-DB scaffolds documented in the project's AGENTS.md). Cross-references completion-gate (TDD fires BEFORE writing; completion-gate fires AT or AFTER claiming done) and subagent-delegation (when delegating implementation to a sub-agent, brief them with the TDD discipline upfront). Localised version that folds obra/superpowers/test-driven-development (philosophy plus rationalisation prevention) and mattpocock/skills/engineering/tdd (tactical workflow plus anti-pattern guidance).
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Test-Driven Development
@@ -300,6 +300,8 @@ Do NOT mock:
 - Your own classes and modules.
 - Internal collaborators within the same module.
 - Anything you control and can exercise directly.
+
+**Watch for mock drift.** A boundary mock must not return, raise or write anything the real dependency never would, or the test passes against behaviour that does not exist. Take its behaviour from an independent source: a recorded response, the dependency's documentation or types, or a contract test.
 
 ### Designing for mockability
 

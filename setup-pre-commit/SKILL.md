@@ -1,8 +1,8 @@
 ---
 name: setup-pre-commit
-description: "Use when adding or hardening git pre-commit hooks on a repository so that staged-file format / lint and full-repo typecheck / test gate every commit. Triggers include \"set up pre-commit\", \"add commit hooks\", \"gate commits with formatting and tests\", \"husky\", \"lint-staged\", \"pre-commit framework\", \"format and lint before commit\", \"set up pre-commit-config.yaml\", \"add prettier hook\", \"add ruff hook\", \"add ansible-lint hook\", \"wire shellcheck into pre-commit\", \"stop bad commits landing\". Stack-neutral: detects JS/TS, Python, Ansible, shell, or markdown-only repos and lays down the appropriate recipe (Husky + lint-staged for JS/TS; the Yelp `pre-commit` framework for everything else). NOT for Claude Code session hooks (see `author-hook`, which covers `.claude/settings.json` hook events; entirely different concept despite the shared word). Localised consolidation lifted from `mattpocock/skills/misc/setup-pre-commit` (JS/TS recipe) and broadened with Python / Ansible / shell / markdown recipes authored from each tool's public docs."
+description: "Use when adding or hardening git pre-commit hooks on a repository so that staged-file format / lint and full-repo typecheck / test gate every commit. Triggers include \"set up pre-commit\", \"add commit hooks\", \"gate commits with formatting and tests\", \"husky\", \"lint-staged\", \"pre-commit framework\", \"format and lint before commit\", \"set up pre-commit-config.yaml\", \"add prettier hook\", \"add ruff hook\", \"add ansible-lint hook\", \"wire shellcheck into pre-commit\", \"stop bad commits landing\". Stack-neutral: detects JS/TS, Python, Ansible, shell, or markdown-only repos and lays down the appropriate recipe (Husky + lint-staged for JS/TS; the Yelp `pre-commit` framework for everything else). NOT for Claude Code session hooks (see `author-hook`, which covers `.claude/settings.json` hook events; entirely different concept despite the shared word). JS/TS recipe originally lifted from `mattpocock/skills` (`setup-pre-commit`, removed upstream on 2026-12-14), broadened with Python / Ansible / shell / markdown recipes authored from each tool's public docs."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Setup Pre-Commit
@@ -62,11 +62,15 @@ Do NOT use this skill for:
 
 Five steps, regardless of stack:
 
+**Before changing anything**, run `git status --porcelain`. If anything is already staged, or a file the recipe will write or change already has uncommitted or untracked content, stop and ask. Keep a list of every file the recipe creates or changes.
+
+**The `cat >` blocks below replace the whole file.** If the target already exists, do not run that block: merge the new entries into the existing file. In a multi-stack repo, merge every recipe's hooks into one `.pre-commit-config.yaml`.
+
 1. **Staged-file step.** Format only the files about to be committed. JS/TS uses `lint-staged`; everything else uses `pre-commit` framework hooks that natively operate on staged files.
 2. **Full-repo step.** Run typecheck + test on the whole repo. Slower; still well under CI time because no fresh checkout / install.
 3. **Idempotent install.** When the user re-runs the setup (or another contributor clones the repo and the hooks need re-installing), the install does the right thing: skips files that already exist, refuses to overwrite custom config without confirmation, exits cleanly when re-run.
-4. **Verify step.** After installation, smoke-test the hook locally: stage a known-good file and run the hook by hand (e.g. `npx lint-staged` or `pre-commit run --all-files`). Confirms the install actually works before the first commit goes through it.
-5. **Commit step.** Make the setup commit itself go through the new hook. Live fire confirms the hook is wired correctly; a green commit is the strongest signal everything works.
+4. **Verify step.** Stage only the files on your list with `git add -- <file> ...`, confirm with `git diff --cached --name-only`, then run `npx lint-staged` or `pre-commit run`. Do not use `--all-files`: fixing hooks would rewrite unrelated work.
+5. **Commit step.** If a hook changed a listed file, stage it again by name. Commit only when the staged names match your list, never with `git add .`, `git add -A` or `git commit -a`. The setup commit goes through the new hook, so a green commit confirms the wiring.
 
 ## Stack detection
 
@@ -134,7 +138,7 @@ pre-commit install
 
 ## Recipe: JS/TS
 
-For repos with a `package.json` and one of the JS/TS lockfiles. Lifted from `mattpocock/skills/misc/setup-pre-commit` and voice-cleaned.
+For repos with a `package.json` and one of the JS/TS lockfiles. Originally lifted from `mattpocock/skills` and voice-cleaned; upstream removed its copy on 2026-12-14, so this recipe is maintained here.
 
 ### Detect package manager
 
@@ -201,11 +205,11 @@ Only create if no Prettier config exists (check for `.prettierrc`, `.prettierrc.
 - `.lintstagedrc` exists.
 - `prepare` script in `package.json` is `"husky"`.
 - Prettier config exists.
-- `npx lint-staged` runs cleanly against current staged files.
+- `npx lint-staged` runs cleanly with only this recipe's files staged.
 
 ### Commit
 
-Stage all changed / created files and commit with: `chore: add pre-commit hooks (husky + lint-staged + prettier)`. The setup commit runs through the new hook; a green commit is the smoke test.
+Stage by name only the files this recipe created or changed, for example `git add -- package.json package-lock.json .husky/pre-commit .lintstagedrc .prettierrc` (leave out any you did not touch, and use your package manager's lockfile). Check `git diff --cached --name-only`, then commit with `chore: add pre-commit hooks (husky + lint-staged + prettier)`. Leave all other work alone.
 
 ### Per-tool docs
 
@@ -352,7 +356,7 @@ pre-commit install
 - `secrets-hygiene`: a future addendum may add `detect-secrets` or `gitleaks` to the pre-commit pipeline; flagged here as warm pointer. For now, secret-scanning belongs in CI rather than at commit-time (false-positive cost is too high to gate every commit on it).
 - `tdd`: pre-commit is the discipline that catches what TDD missed; both gate the same surface from different angles.
 - `using-git-worktrees`: pre-commit installs into the main repo's `.git/hooks/`, not per-worktree. The hook fires from every worktree of the same repo automatically.
-- `forward-compatible-schemas`: when pinning tool versions in `.pre-commit-config.yaml`, pin the major version (e.g. `rev: v0.6.9` for ruff 0.x) to avoid surprise breakage from upstream; refresh during the next mattpocock audit pass.
+- `forward-compatible-schemas`: when pinning tool versions in `.pre-commit-config.yaml`, pin the major version (e.g. `rev: v0.6.9` for ruff 0.x) to avoid surprise breakage from upstream; refresh during a later monthly vault audit.
 
 ## Common mistakes
 
