@@ -2,7 +2,7 @@
 name: setup-pre-commit
 description: "Use when adding or hardening git pre-commit hooks on a repository so that staged-file format / lint and full-repo typecheck / test gate every commit. Triggers include \"set up pre-commit\", \"add commit hooks\", \"gate commits with formatting and tests\", \"husky\", \"lint-staged\", \"pre-commit framework\", \"format and lint before commit\", \"set up pre-commit-config.yaml\", \"add prettier hook\", \"add ruff hook\", \"add ansible-lint hook\", \"wire shellcheck into pre-commit\", \"stop bad commits landing\". Stack-neutral: detects JS/TS, Python, Ansible, shell, or markdown-only repos and lays down the appropriate recipe (Husky + lint-staged for JS/TS; the Yelp `pre-commit` framework for everything else). NOT for Claude Code session hooks (see `author-hook`, which covers `.claude/settings.json` hook events; entirely different concept despite the shared word). JS/TS recipe originally lifted from `mattpocock/skills` (`setup-pre-commit`, removed upstream on 2026-12-14), broadened with Python / Ansible / shell / markdown recipes authored from each tool's public docs."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Setup Pre-Commit
@@ -150,6 +150,8 @@ Check for `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn)
 # Install as devDependencies
 npm install --save-dev husky lint-staged prettier
 
+# `husky init` REPLACES an existing .husky/pre-commit (tested with husky 9.1.7).
+# If one exists, copy its content first and merge it back afterwards.
 # Initialise Husky (creates .husky/ and adds prepare: "husky" to package.json)
 npx husky init
 ```
@@ -174,12 +176,12 @@ If the repo has no `typecheck` or `test` script in `package.json`, omit those li
 }
 ```
 
-For repos with eslint installed, add the eslint command for `.js,.jsx,.ts,.tsx`:
+For repos with eslint installed, use this instead. The two patterns do not overlap, so two tools never write the same file at once:
 
 ```json
 {
-  "*": "prettier --ignore-unknown --write",
-  "*.{js,jsx,ts,tsx}": "eslint --fix"
+  "!(*.{js,jsx,ts,tsx})": "prettier --ignore-unknown --write",
+  "*.{js,jsx,ts,tsx}": ["eslint --fix", "prettier --write"]
 }
 ```
 
@@ -355,8 +357,8 @@ pre-commit install
 - `bash-defensive`: pre-commit hook scripts themselves should follow `set -Eeuo pipefail` discipline; the shell recipe enforces it via shellcheck.
 - `secrets-hygiene`: a future addendum may add `detect-secrets` or `gitleaks` to the pre-commit pipeline; flagged here as warm pointer. For now, secret-scanning belongs in CI rather than at commit-time (false-positive cost is too high to gate every commit on it).
 - `tdd`: pre-commit is the discipline that catches what TDD missed; both gate the same surface from different angles.
-- `using-git-worktrees`: pre-commit installs into the main repo's `.git/hooks/`, not per-worktree. The hook fires from every worktree of the same repo automatically.
-- `forward-compatible-schemas`: when pinning tool versions in `.pre-commit-config.yaml`, pin the major version (e.g. `rev: v0.6.9` for ruff 0.x) to avoid surprise breakage from upstream; refresh during a later monthly vault audit.
+- `using-git-worktrees`: the `pre-commit` framework installs into the shared `.git/hooks/`, so it fires from every worktree. Husky does not: a new worktree lacks the ignored `.husky/_` until you run the package install there, so hooks are skipped silently (tested with husky 9.1.7).
+- `forward-compatible-schemas`: when pinning tool versions in `.pre-commit-config.yaml`, pin an exact tag (e.g. `rev: v0.6.9`) and raise it on purpose; refresh during a later monthly vault audit.
 
 ## Common mistakes
 
