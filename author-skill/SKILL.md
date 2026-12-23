@@ -2,7 +2,7 @@
 name: author-skill
 description: Use when the user wants to write a new self-authored skill from scratch, formalise a recurring instruction into a skill, or convert observed friction (the user repeating themselves across sessions) into a skill. Trigger phrases include "I want a skill for X", "let's turn this into a skill", "this should be a skill", "you keep forgetting Y", "make Z a skill". Scaffolds the interview for trigger surface, rules, examples, and red flags. Drafts the SKILL.md, iterates with the user, writes the file plus the .sources entry, and registers the new skill in the vault. Includes the Claude Search Optimisation discipline (description-must-not-summarise-workflow rule, keyword coverage, descriptive naming, token-efficiency targets), the anti-pattern catalogue (narrative-example, multi-language-dilution, code-in-flowcharts, generic-labels), the progressive-disclosure three-level loading model (metadata in context always, SKILL.md body on trigger, bundled resources as needed), and the bundled-resources structure (scripts / references / examples / assets per skill subdirectory). Folded selectively from obra/superpowers/skills/writing-skills and anthropics/claude-code/plugin-dev/skills/skill-development.
 metadata:
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # Author Skill
@@ -270,7 +270,7 @@ Symptoms beat language-specific wording. "Race condition" beats "setTimeout"; "f
 
 Skills that load every session (always-on, frequently-loaded) cost tokens in EVERY conversation.
 
-By default Claude Code cuts `description` plus `when_to_use` at 1,536 characters in the skill listing (configurable with `skillListingMaxDescChars`), so anything later cannot trigger the skill. Keep it under 1,024 (the agentskills.io limit) and put the key triggers first. After compaction only the first 5,000 tokens of each invoked skill return, within a shared budget of 25,000, so put the binding rules early and move detail to `references/`.
+By default Claude Code cuts `description` plus `when_to_use` at 1,536 characters in the skill listing (configurable with `skillListingMaxDescChars`), so anything later cannot trigger the skill. Keep it at 600 characters or less (vault standard, SC 2026-12-23; the agentskills.io limit of 1,024 is the outer bound). Put the product and symptoms first, because a full listing cuts descriptions short. After compaction only the first 5,000 tokens of each invoked skill return, within a shared budget of 25,000, so put the binding rules early and move detail to `references/`.
 
 Move heavy reference to separate files. Cross-reference instead of repeating. Compress examples ruthlessly (one excellent example beats five mediocre ones).
 
