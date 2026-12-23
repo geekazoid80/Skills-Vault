@@ -2,7 +2,7 @@
 name: pyats-network-automation
 description: Use for any Cisco pyATS / Genie network-automation work. Triggers include "pyats", "genie", "easypy", "aetest", "testbed yaml", "Cisco network test framework", "device connection pooling", "fleet health check", "baseline capture", "configuration drift detection", "parallel device operations", "change-then-verify automation", "rollback to baseline", "pcall", "pyats job", "structured CLI parsing", "show command parser", "ServiceNow change gating", "GAIT audit trails", "NetBox inventory integration", "pyats learn config / interface / ospf / bgp", "pyats diff before / after", "genie parser command catalogue", "34 learnable features list", "AEtest verdicts errored vs failed", "CPU top processes Cisco", "memory consumers Cisco IOS-XE", "named log pattern catalogue", "fleet size scaling tiers", "emergency change carve-out". Cisco-dominant scope; tied to Genie structured parsers (Cisco IOS / IOS-XE / NX-OS / IOS-XR plus partial Junos / Linux). NOT NAPALM, NOT Netmiko, NOT Nornir (those are separate ecosystems; for cross-vendor automation beyond pyATS-supported platforms, the multi-vendor-network-ops umbrella stays the entry point and a Netmiko / NAPALM / Nornir skill would be a future addition). Eight sections cover framework fundamentals, Genie parsing, dynamic test generation, configuration management with rollback, health monitoring with thresholds, fleet orchestration with pCall concurrency, integration hooks (ServiceNow, GAIT, NetBox), and Cisco-specific templates. Diagnose-first; testbed YAML credentials must come from secrets-hygiene patterns (vault, env, secret store) not plaintext. Consolidated 5-to-1 fold of automateyournetwork/netclaw's pyats-network + pyats-dynamic-test + pyats-health-check + pyats-parallel-ops + pyats-config-mgmt (all Apache-2.0).
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # pyATS Network Automation
@@ -213,6 +213,8 @@ Five-stage workflow:
 4. **Post-check**: re-run the baseline-capture commands; diff against the **expected** state, not the original baseline. A successful change typically changes some state.
 5. **Rollback**: if any post-check fails, run the rollback script (which may be a `configure replace` to the baseline, or a manual reverse diff). Retry until the device matches the original baseline; escalate if rollback itself fails.
 
+A timeout or dropped session during a write does not prove the write failed. Read the device state before any retry or rollback, and do not repeat an action whose outcome is unknown.
+
 This is the operational equivalent of `completion-gate` Layer 3: no claim of "change applied" without fresh post-check evidence in this turn. If the change touches multiple devices, treat the cluster as a single unit; partial success is failure until the cluster is consistent.
 
 ## Health monitoring (8-step workflow)
@@ -286,7 +288,7 @@ Discipline:
 
 These are tooling-specific; this section captures the discipline, not the wire-level API call.
 
-- **ServiceNow change gating**: every state-changing pyATS run records the change ticket number in the testbed metadata; pre-deploy step queries ServiceNow for ticket state; if not Approved + In Window, abort. Post-deploy step appends a comment with the test report archive URL. Emergency-change carve-out: for network outages or active security incidents, the approval gate is bypassed BUT the change-request is still created up front with category `Emergency`, a human is notified before the change runs, and the CR must be retroactively approved within 24 hours; missing the 24-hour window breaks the audit trail and weakens the change-management process for everyone.
+- **ServiceNow change gating**: every state-changing pyATS run records the change ticket number in the testbed metadata; pre-deploy step queries ServiceNow for ticket state; if not Approved + In Window, abort. Post-deploy step appends a comment with the test report archive URL. **Emergency-change carve-out:** the approval gate may be bypassed only when all three are true: (1) an outage, security incident or actively exploited vulnerability is affecting production now; (2) the operator knows and has confirmed the urgency in this conversation; (3) the fix is the smallest set of configuration changes that clears it, and each can be rolled back. If any is false, follow the standard change workflow. Otherwise notify a human before the change runs, create the change request with category `Emergency`, record the evidence for each condition, and obtain retrospective approval within 24 hours.
 - **GAIT audit trails**: every device interaction logs `(device, command, output, timestamp_utc, user, change_ticket)` to the GAIT audit store. `secrets-hygiene` requires that command output is redacted before logging when it contains credentials.
 - **NetBox source-of-truth**: the testbed YAML can be auto-generated from NetBox at the start of a run, ensuring the device inventory matches the live source-of-truth. Drift between testbed and NetBox is a warning; missing-from-testbed but present-in-NetBox is critical.
 
