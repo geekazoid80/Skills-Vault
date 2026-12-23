@@ -2,7 +2,7 @@
 name: subagent-delegation
 description: "Use when about to delegate non-trivial work to a sub-agent (Explore, general-purpose, or any specialist) OR write any hand-off that briefs another session/agent (spawn_task chip, throwaway-session prompt, TaskCreate brief, scheduled/cron agent, PR body handing off work). Covers Pattern A \"thin master, heavy sub-agents\": when to stay inline vs. delegate, the standing-instructions + memory precondition every hand-off brief must open with (the receiving session reads CLAUDE.md + global memory + project memory + repo AGENTS.md from disk for itself; the prose is never the control; multi-PAT keychain token / pull --ff-only / secrets hygiene are the canonical misses), the fence-plus-disposition rule for a brief that forbids touching a line the change must reconcile with (reconcile anyway / do half and escalate to a named place / stop and ask), the canonical-path-pinning preamble for every brief that does file I/O, the adjacent-pattern scan instruction for cross-cutting briefs, the master-side blast-radius grep before pushing a contract change, the AskUserQuestion gate when adjacent findings come back (bundle / follow-up PR / accept the gap), the AskUserQuestion gate for generalisable patterns (extract now / follow-up PR / defer with TODO / accept duplication), and the leaf rule (sub-agents do not spawn sub-sub-agents). Also covers the plan-execution loop for subagent-driven development (fresh subagent per task, two-stage review, implementer status model, model selection per task complexity, and the BOUNDED FIX LOOP: five rounds per task, resume the original implementer for rounds 1-3 then a fresh one a model tier up for 4-5, scoped re-review verdicting each finding ADDRESSED or NOT ADDRESSED, and the breaker that adjudicates open findings on the record at the cap instead of looping forever); folded from obra/superpowers/skills/subagent-driven-development. Fires on \"the review keeps finding things\", \"how many times do I re-dispatch\", \"this task is stuck in review\", \"fix loop\", \"re-review\", \"the implementer cannot fix it\", \"when do I stop retrying a subagent\". Parallel-Dispatch (independent problems) pattern for fanning out 2+ unrelated investigations or fixes concurrently; folded from obra/superpowers/skills/dispatching-parallel-agents. Parallel-Design Sub-Agents pattern (\"Design It Twice\") for exploring alternative interfaces. Specialist review dispatches catalogue (GHA security review with five-element finding contract; folded from getsentry/skills/gha-security-review)."
 metadata:
-  version: 1.11.0
+  version: 1.12.0
 ---
 
 # Sub-agent Delegation
@@ -223,9 +223,11 @@ The reviewer checks a batched diff file by file: against the brief's file list, 
 
 ### Per-task workflow
 
+Before dispatching Task 1, check `git branch --show-current`. On `main` or `master`, create a branch or worktree first. "Implement the plan" is not consent to commit on main.
+
 For each task in the plan, run this loop:
 
-1. **Dispatch implementer subagent** with the task's full text and surrounding context. Brief includes the standing-instructions + memory precondition (per the section above), the canonical-path-pinning preamble, the file paths, the acceptance criteria, the verification commands, the adjacent-pattern scan instruction if cross-cutting, and the no-subagents contract stated in the brief itself (per "Sub-agents Are Leaves": the implementer never dispatches subagents, not a helper and never a reviewer; review arrives from master after the report). A worker-spawned reviewer only duplicates the task review master runs anyway, a full extra seat per task, so it is a defect to flag, not free assurance.
+1. **Dispatch implementer subagent** with the task's full text and surrounding context. Brief includes the standing-instructions + memory precondition (per the section above), the canonical-path-pinning preamble, the file paths, the acceptance criteria, the verification commands, the adjacent-pattern scan instruction if cross-cutting, the plan's Global Constraints verbatim, and the no-subagents contract stated in the brief itself (per "Sub-agents Are Leaves": the implementer never dispatches subagents, not a helper and never a reviewer; review arrives from master after the report). A worker-spawned reviewer only duplicates the task review master runs anyway, a full extra seat per task, so it is a defect to flag, not free assurance.
 2. **Implementer asks clarifying questions?** Answer clearly, re-dispatch.
 3. **Implementer implements, tests, self-reviews, commits.** Returns one of four statuses (see "Implementer status model" below).
 4. **Spec-compliance review:** dispatch a spec reviewer subagent. Brief: "does the implementation match the task spec? Flag any over-build (extra features) or under-build (missing requirements)." If issues: enter the fix loop below.
@@ -339,6 +341,8 @@ Track progress in something durable, not only in the in-session task list. In th
 - **Append a line per fix round**, not just per task: `Task <N>: fix round <R>/5 (<X> addressed, <Y> open: <finding one-liners>; commits <a7>..<b7>)`. Without it, a resume after compaction cannot tell "task complete" from "task mid-loop at round 4", and the round counter that bounds the loop is exactly the state that does not survive the cut.
 - Record every deferred minor, every parked ruling, and any BLOCKED adjudication as its own line. These are what the final review triages against.
 - After a compaction, trust the ledger and `git log` over your own recollection. The commits exist in git even when your context no longer remembers creating them.
+
+Before the final review, run every check in the plan's closing sections. No task brief carries them.
 
 ### Roll up the rulings at finish
 

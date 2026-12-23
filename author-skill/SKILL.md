@@ -2,7 +2,7 @@
 name: author-skill
 description: Use when the user wants to write a new self-authored skill from scratch, formalise a recurring instruction into a skill, or convert observed friction (the user repeating themselves across sessions) into a skill. Trigger phrases include "I want a skill for X", "let's turn this into a skill", "this should be a skill", "you keep forgetting Y", "make Z a skill". Scaffolds the interview for trigger surface, rules, examples, and red flags. Drafts the SKILL.md, iterates with the user, writes the file plus the .sources entry, and registers the new skill in the vault. Includes the Claude Search Optimisation discipline (description-must-not-summarise-workflow rule, keyword coverage, descriptive naming, token-efficiency targets), the anti-pattern catalogue (narrative-example, multi-language-dilution, code-in-flowcharts, generic-labels), the progressive-disclosure three-level loading model (metadata in context always, SKILL.md body on trigger, bundled resources as needed), and the bundled-resources structure (scripts / references / examples / assets per skill subdirectory). Folded selectively from obra/superpowers/skills/writing-skills and anthropics/claude-code/plugin-dev/skills/skill-development.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Author Skill
@@ -183,7 +183,7 @@ After the interview:
 - Markdown body with `#` for the title, `##` for sections.
 - Tables and bullet lists where they help. No corporate padding.
 - 50-250 lines for most skills (some carry-the-vocabulary skills like `greedy-with-constraints` and `subagent-delegation` exceed this; that is by intent).
-- By word count, the equivalent target is 1,500 to 2,000 words for the body, under 3,000 in most cases, and 5,000 as a hard ceiling. Reference files carry no such limit and routinely run 2,000 to 5,000+ words each.
+- By word count, the equivalent target is 1,500 to 2,000 words for the body, under 3,000 in most cases. After compaction only the first 5,000 tokens of a skill return (see Rule 3). Reference files carry no such limit and routinely run 2,000 to 5,000+ words each.
 
 When the body pushes past those numbers, the fix is to move a long section into `references/` rather than to trim the rules. A skill of 1,800 words plus `patterns.md` (2,500) and `advanced.md` (3,700) reads far better than a single 8,000-word file, because only the first is paid for on every trigger.
 
@@ -192,7 +192,7 @@ When the body pushes past those numbers, the fix is to move a long section into 
 Folded selectively from anthropics/claude-code/plugin-dev/skill-development. Skills use a three-level loading system the harness manages automatically:
 
 1. **Metadata (name + description):** always in context for every loaded skill (~100 words per skill). This is what Claude reads to decide whether to load the body.
-2. **SKILL.md body:** loaded when the skill triggers (1,500 to 2,000 words ideal, under 3,000 preferred, 5,000 hard maximum; aim much lower for frequently-loaded skills per the token-efficiency rule above).
+2. **SKILL.md body:** loaded when the skill triggers (1,500 to 2,000 words ideal, under 3,000 preferred, only the first 5,000 tokens survive compaction; aim much lower for frequently-loaded skills per the token-efficiency rule above).
 3. **Bundled resources (scripts, references, assets):** loaded as needed, not eagerly. Scripts can be EXECUTED without ever entering the context window.
 
 Design skills to push detail down the levels:
@@ -268,11 +268,9 @@ Symptoms beat language-specific wording. "Race condition" beats "setTimeout"; "f
 
 ### Rule 3: Token efficiency for the description body
 
-Skills that load every session (always-on, frequently-loaded) cost tokens in EVERY conversation. Target word counts:
+Skills that load every session (always-on, frequently-loaded) cost tokens in EVERY conversation.
 
-- Always-on or getting-started skills: under 150 words in the description body.
-- Frequently-loaded skills: under 200 words.
-- Other skills: under 500 words.
+By default Claude Code cuts `description` plus `when_to_use` at 1,536 characters in the skill listing (configurable with `skillListingMaxDescChars`), so anything later cannot trigger the skill. Keep it under 1,024 (the agentskills.io limit) and put the key triggers first. After compaction only the first 5,000 tokens of each invoked skill return, within a shared budget of 25,000, so put the binding rules early and move detail to `references/`.
 
 Move heavy reference to separate files. Cross-reference instead of repeating. Compress examples ruthlessly (one excellent example beats five mediocre ones).
 
