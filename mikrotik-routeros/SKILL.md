@@ -3,7 +3,7 @@ name: mikrotik-routeros
 description: "Use for any MikroTik RouterOS v7.x operation, audit, change review, or design pass on hardware (RouterBOARD, CCR, CRS) or virtual (CHR, x86 or aarch64). Triggers include \"routeros\", \"mikrotik\", \"/ip/\", \"/interface/\", \"/firewall filter\", \"/firewall nat\", \"/firewall mangle\", \"/ip address-list\", \"/ip dhcp-server\", \"/ip hotspot\", \"/container\", \"/app\", \"winbox\", \"MNDP\", \"MikroTik neighbour discovery\", \"TZSP\", \"tool sniffer\", \"routeros REST API\", \"/console/inspect\", \"OpenAPI from /console/inspect\", \"wg-genkey on RouterOS\", \"RouterOS as WireGuard endpoint\", \"PPPoE concentrator\", \"RouterOS BGP / OSPF config\", \"MikroTik firewall rule comment idempotency\", \"etherboot\", \"netinstall-cli\", \"configure script vs mode script\", \"RouterOS package upgrade\", \"apply-changes vs reboot\", \"CHR boot order\", \"CHR aarch64 / arm64\", \"MikroTik API client\", \"mikrotik_api Python\", \"RouterOS REST schema\", \"MikroTik Capsman\", \"VLAN bridging on RouterOS\", \"RouterOS scripting\", \"scheduler\", \"RouterOS backup vs export\", \"device-mode reset\", \"device-mode rose\", \"REST PUT vs POST on RouterOS\", \"DANGEROUS_PATHS RouterOS inspect\", \"MAC-Telnet\", \"mac-telnet\", \":parse IL\", \"print as-value\", \"RouterOS scripting traps\", \"quickchr\". Covers RouterOS v7.x only (not v6 except where called out), v7.21+ for /app YAML, v7.22+ for custom YAML apps, v7.23+ for the RouterOS-native port format and devices/expose/secrets/attach, v7.4+ for the WireGuard interface, v7.18+ for `/system/package/apply-changes`, kernel containers via /container (device-mode required). Eight sections: scope; fundamentals; firewall + idempotent scripting; state queries + REST + API; container + /app; specialised services (hotspot, sniffer, MNDP, netinstall); CHR / lab; patterns + troubleshooting. Diagnose-first; read-only `print` / `print where` queries before any state-changing command. Maps onto multi-vendor-network-ops' nine-element response contract for production-impacting changes. Consolidated fold of tikoci/routeros-skills (14 SKILL.md files: routeros-app-yaml, routeros-command-tree, routeros-container, routeros-firewall, routeros-fundamentals, routeros-hotspot, routeros-mndp, routeros-netinstall, routeros-qemu-chr, routeros-sniffer, plus routeros-syntax-inspection, routeros-scripting, routeros-mac-telnet, routeros-quickchr folded in the 2026-07-30 monthly-audit pass; Apache-2.0) plus drodecker/openclaw-mikrotik-routeros-skill/mikrotik-api (MIT)."
 license: Apache-2.0
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # MikroTik RouterOS (v7.x) operations
@@ -531,9 +531,9 @@ Images imported locally (not pulled from a registry) must:
 
 ### REST API gotchas for `/container`
 
-- `.running` is a STRING (`"true"` / `"false"`), NOT a boolean. Parsing as bool fails or yields the wrong type in strict TypeScript / Pydantic.
-- There is NO `.stopped` field. To detect stopped state: `.status == "stopped"` (also a string).
-- `DELETE /rest/container/<id>` while the container is stopping returns HTTP 400. Must poll `.status == "stopped"` first, then DELETE.
+- State flags include `stopped`, `running`, `healthy` and `unhealthy`. Over REST on 7.25.3 (upstream lab result, not confirmed in the manual), a set flag is the string `"true"` and an unset flag is absent, so never wait for `running == "false"`.
+- A container with a health check shows healthy or unhealthy instead of running.
+- Poll until stopped before `DELETE` (deleting while it is stopping returns HTTP 400), and check the DELETE response.
 
 ### Architecture mapping (RouterOS arch -> OCI platform)
 
@@ -587,22 +587,16 @@ The local-body claim "no `host:container` shorthand" was wrong; OLD style DID su
 
 ### Placeholders
 
-Five built-in placeholders, used in `ports`, `env`, and `volumes` values:
-
-| Placeholder | Resolves to |
-|---|---|
-| `[accessIP]` | The IP a client uses to reach the router (typically the router's LAN IP). |
-| `[accessPort]` | First port mapped (for single-port apps). |
-| `[accessPort2]` | Second port mapped (for apps with two faces, e.g. web + admin). |
-| `[containerIP]` | The container's internal VETH IP. |
-| `[routerIP]` | The router's bridge IP on the container network. |
+Placeholders work in environment values and `default-credentials`. Do not use them in `ports`. They include `[accessIP]`, `[accessPort]`, `[accessProto]`, `[containerIP]`, `[containerInterface]`, `[routerIP]`, `[networkRouterIP]`, `[env:...]` and `[secret:name]`.
 
 Distinct from the `${VAR}` form from `/app config` (which substitutes per-instance vars).
 
 ### `/app` REST API
 
-- `PUT /rest/app` body `{"yaml-url": "https://example.com/myapp.yaml"}` -- creates the app from a remote YAML.
+- `PUT /rest/app` body `{"yaml": "<text>"}` creates the app. Fetch any remote YAML first. The new app starts disabled.
 - `GET /rest/app/<id>` returns the YAML string plus metadata (version, last-update, status).
+
+> **Red flag:** do not run `/app/set ... yaml=` on an installed app. In upstream lab tests (7.25.1, 7.26beta5) it recreated the app's volumes and wiped their data. Back up first. Use `/app/update` for a new image and `/app/set environment=` for settings (this replaces the whole list).
 
 ### Common `/app` mistakes (consolidated)
 
@@ -692,7 +686,7 @@ Three modes, **combinable simultaneously**:
 PCAPNG (with metadata) is the **default capture format since RouterOS 7.20**; the local-body claim "pcap" was incomplete.
 
 ```
-/tool sniffer set interface=ether1 file-name=capture.pcap file-limit=10MB
+/tool sniffer set filter-interface=ether1 file-name=capture.pcap file-limit=10MB
 /tool sniffer start
 # ... wait ...
 /tool sniffer stop
@@ -707,7 +701,7 @@ Interactive one-shot (does NOT write to file; prints to terminal):
 
 Useful filter properties (subset; see upstream `routeros-sniffer/SKILL.md` for the full 16-field table):
 
-- `filter-stream=yes` (default): EXCLUDES the TZSP stream itself from capture; if you turn this off you create a feedback loop and DoS the sniffer.
+- `filter-stream` is **off by default** (older help pages say otherwise). Set `filter-stream=yes` whenever you stream, or the sniffer can capture and re-send its own TZSP packets in a loop.
 - `filter-direction=any|rx|tx`
 - `only-headers=yes`: skip payload, useful for high-throughput captures.
 - `memory-limit=<bytes>` / `file-limit=<bytes>`.
@@ -715,7 +709,7 @@ Useful filter properties (subset; see upstream `routeros-sniffer/SKILL.md` for t
 For live streaming to Wireshark via TZSP:
 
 ```
-/tool sniffer set streaming-enabled=yes streaming-server=192.0.2.50:37008
+/tool sniffer set streaming-enabled=yes streaming-server=192.0.2.50:37008 filter-stream=yes
 /tool sniffer start
 ```
 
@@ -787,7 +781,7 @@ A missed refresh is normal under load; require multiple consecutive misses befor
 /ip neighbor discovery-settings set protocol=cdp,lldp,mndp
 ```
 
-The `protocol=` set lets RouterOS announce / receive multiple protocols simultaneously. To exclude specific interfaces from a per-list discovery: prefix with `!` in the interface-list, e.g. `discover-interface-list=LAN,!no-mndp`.
+The `protocol=` set lets RouterOS announce / receive multiple protocols simultaneously. `discover-interface-list` takes one interface list, not a comma-separated set. The CLI syntax also accepts a negated list (`!no-mndp`), though the manual does not describe the effect, so test it first. To combine conditions, build a list for the purpose.
 
 REST: `/rest/ip/neighbor` returns the neighbour table.
 
