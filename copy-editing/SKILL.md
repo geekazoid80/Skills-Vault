@@ -2,7 +2,7 @@
 name: copy-editing
 description: "When the user wants to edit, review, or improve existing marketing copy, or refresh outdated content. Also use when the user mentions 'edit this copy,' 'review my copy,' 'copy feedback,' 'proofread,' 'polish this,' 'make this better,' 'copy sweep,' 'tighten this up,' 'this reads awkwardly,' 'clean up this text,' 'too wordy,' 'sharpen the messaging,' 'refresh this content,' 'update this page,' 'this content is outdated,' or 'content audit.' Use this when the user already has copy and wants it improved or refreshed rather than rewritten from scratch. For writing new copy, see copywriting."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Copy Editing
@@ -97,7 +97,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 
 (BAD) "Our platform uses AI-powered analytics"
 *So what?*
-(GOOD) "Our AI-powered analytics surface insights you'd miss manually, so you can make better decisions in half the time"
+(GOOD) "Our AI-powered analytics surface insights you'd miss manually, so you can make better decisions [NEED: verified figure and source]"
 
 **Common So What failures:**
 - Feature lists without benefit connections
@@ -166,11 +166,11 @@ See `cite-sources` for the broader citation discipline (claims should have attri
 
 | Vague | Specific |
 |-------|----------|
-| Save time | Save 4 hours every week |
-| Many customers | 2,847 teams |
-| Fast results | Results in 14 days |
-| Improve your workflow | Cut your reporting time in half |
-| Great support | Response within 2 hours |
+| Save time | Save [NEED: verified hours] every week |
+| Many customers | [NEED: verified count] teams |
+| Fast results | Results in [NEED: verified timeframe] |
+| Improve your workflow | Cut your reporting time by [NEED: verified figure] |
+| Great support | Response within [NEED: actual response target] |
 
 **Common specificity issues:**
 - Adjectives doing the work nouns should do
@@ -181,7 +181,7 @@ See `cite-sources` for the broader citation discipline (claims should have attri
 **Process:**
 1. Highlight vague words and phrases
 2. Ask "Can this be more specific?"
-3. Add numbers, timeframes, or examples
+3. Add verified numbers, timeframes or examples. If you have none, write `[NEED: ...]` or describe the concrete outcome. Never invent a metric
 4. Remove content that can't be made specific (it's probably filler)
 
 **After this sweep:** Return to Prove It, So What, Voice and Tone, then Clarity.

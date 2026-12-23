@@ -2,7 +2,7 @@
 name: competitor-alternatives
 description: "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' 'competitive landing pages,' 'how do we compare to X,' 'battle card,' or 'competitor teardown.' Use this for any content that positions your product against competitors. Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. For sales-specific competitor docs, see sales-enablement. For competitor research from URLs, see competitor-profiling."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Competitor & Alternative Pages
@@ -222,7 +222,7 @@ For the structured-research version of the above, see `competitor-profiling` (UR
 - Create hub page linking to all competitor content
 
 ### Schema Markup
-Consider FAQ schema for common questions like "What is the best alternative to [Competitor]?". For the JSON-LD shape itself, see `schema-markup`.
+Google no longer shows FAQ rich results, so do not add FAQ schema expecting them. For Product and SoftwareApplication JSON-LD, see `schema-markup`.
 
 ---
 
@@ -255,7 +255,7 @@ Recommended pages to create with priority order based on search volume.
 - `copywriting`: TL;DR summaries, headline copy, and "Who it's for" paragraphs benefit from the copywriting voice and structure discipline.
 - `seo-audit`: audit the live comparison pages against keyword targets, internal-link patterns, and meta-tag completeness; comparison pages drift fast.
 - `programmatic-seo`: when building 10+ comparison pages, the templated YAML-and-render approach is exactly the programmatic-SEO pattern.
-- `schema-markup`: FAQ schema and Product / SoftwareApplication schema for the comparison pages; structured data lifts visibility for high-intent queries.
+- `schema-markup`: Product / SoftwareApplication schema for the comparison pages.
 - `sales-enablement`: the same competitor data that powers public comparison pages also powers internal battle cards, objection responses, and competitor-specific decks.
 - `pricing-strategy`: pricing-tier comparison sections are only as honest as the pricing strategy underneath; if your pricing changes, every comparison page must follow.
 - `marketing-psychology`: anchoring (price tier ordering), framing (who-it's-for sections), social proof (switcher testimonials) all apply directly.
