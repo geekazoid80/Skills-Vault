@@ -2,7 +2,7 @@
 name: oncall-runbooks
 description: Use when writing or running incident response. Triggers include "we have an incident", "production is down", "the API is returning 500s", "draft an incident runbook", "write a postmortem for X", "do an incident review", "set up on-call for Y", "incoming on-call handoff", "I'm going on call next week", "what's our SEV1 procedure". Covers severity classification (SEV1-4), runbook structure (overview, detection, triage, mitigation, root cause, resolution, communication, escalation), postmortem structure (executive summary, timeline, root cause with 5 whys, contributing factors, action items, lessons learned), the blameless-culture discipline (system-not-individual focus; what conditions allowed this), and on-call handoff structure (active incidents, ongoing investigations, recent changes, known issues, upcoming events). Localised consolidation of wshobson/agents/plugins/incident-response (postmortem-writing + incident-runbook-templates + on-call-handoff-patterns folded into one skill).
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # On-Call Runbooks
@@ -118,7 +118,7 @@ A postmortem covers ONE incident. Live in `docs/postmortems/YYYY-MM-DD-<short-ti
 
 ## Executive summary
 
-One paragraph: what happened, who was affected, how long, root cause in plain language, how it was resolved. The ONE paragraph someone reads if they read nothing else.
+One paragraph: what happened, who was affected, how long, the confirmed root cause in plain language (or 'not yet confirmed'), how it was resolved. The ONE paragraph someone reads if they read nothing else.
 
 ## Impact
 
@@ -149,7 +149,7 @@ The mechanical description of what went wrong. One paragraph.
 
 1. **Proximate cause:** the change / event that immediately triggered the failure.
 2. **Contributing factors:** conditions that allowed the proximate cause to escalate (missing test, masked staging, alert threshold too high, runbook gap).
-3. **5 Whys analysis:** chain of "why?" five levels deep, ending at a system-level cause (process gap, missing tooling, knowledge gap, organisational decision). NOT at a person ("the developer made a mistake" is not a root cause).
+3. **5 Whys analysis:** ask "why?" until the evidence stops, aiming for a system-level cause (process gap, missing tooling, knowledge gap, organisational decision) and never a person. State a root cause only if it was reproduced or a single change isolated it. Otherwise write "Root cause: not yet confirmed", list each theory with evidence for and against, and add an action to confirm it. Do not credit a recovery action just because recovery followed it.
 
 ## Action items
 
