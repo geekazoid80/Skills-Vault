@@ -3,7 +3,7 @@ name: slo-implementation
 description: "Use for any SLI / SLO / error-budget design or review work. Vendor-neutral; PromQL-first because Prometheus is the canonical SLO engine, but the discipline applies to any time-series backend (Datadog, New Relic, CloudWatch, VictoriaMetrics). Triggers include 'define an SLO', 'set a reliability target', 'service availability target', 'error budget policy', 'burn-rate alert', 'multi-window alerting', 'SLO compliance dashboard', 'SLI for latency / availability / durability', 'reliability vs feature velocity tradeoff', 'page on error budget burn', 'review this alert rule', 'fast burn vs slow burn'. Includes the SLI/SLO/SLA hierarchy, an availability-percentage to downtime table, PromQL templates for the three common SLI types (availability, latency, durability), Prometheus recording-rule + alerting-rule scaffolds, the multi-window multi-burn-rate (MWMBR) alerting pattern that catches fast burns without firing on benign noise, and an error-budget policy ladder (100 / 50 / 10 / 0 percent remaining). Customised from wshobson/agents/plugins/observability-monitoring/skills/slo-implementation (MIT). Pairs with oncall-runbooks (page-routing + incident classification), systematic-debugging (Phase 1 boundary evidence at burn-rate spikes), and grafana-dashboards (visualisation surface)."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # SLO Implementation
@@ -114,6 +114,8 @@ sum(rate(storage_writes_total[28d]))
 - **Competitor benchmarks.** If competitors publish 99.9%, customers will compare.
 - **Do not aim for 100%.** Zero error budget means zero room to deploy.
 
+Keep measured values, proposed targets and approved targets apart. A target is approved only when someone agreed that number. Until then, mark it proposed, and mark error budgets and paging as pending. Never adopt the example figures here as a service's SLO.
+
 ### Example target file
 
 ```yaml
@@ -206,9 +208,32 @@ groups:
       - record: slo:http_availability:burn_rate_5m
         expr: |
           (1 - (
-            sum(rate(http_requests_total{status!~"5.."}[5m]))
+            (sum(rate(http_requests_total{status!~"5.."}[5m])) or vector(0))
             /
             sum(rate(http_requests_total[5m]))
+          )) / (1 - 0.999)
+
+      # Longer windows, used by the alerts below
+      - record: slo:http_availability:burn_rate_30m
+        expr: |
+          (1 - (
+            (sum(rate(http_requests_total{status!~"5.."}[30m])) or vector(0))
+            /
+            sum(rate(http_requests_total[30m]))
+          )) / (1 - 0.999)
+      - record: slo:http_availability:burn_rate_1h
+        expr: |
+          (1 - (
+            (sum(rate(http_requests_total{status!~"5.."}[1h])) or vector(0))
+            /
+            sum(rate(http_requests_total[1h]))
+          )) / (1 - 0.999)
+      - record: slo:http_availability:burn_rate_6h
+        expr: |
+          (1 - (
+            (sum(rate(http_requests_total{status!~"5.."}[6h])) or vector(0))
+            /
+            sum(rate(http_requests_total[6h]))
           )) / (1 - 0.999)
 ```
 
