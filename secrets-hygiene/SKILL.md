@@ -131,7 +131,12 @@ GH_TOKEN="$(pwsh -NoProfile -File <helper> -Action Get -Name gh_<org>_pat)" gh p
 
 # Wrong: the helper's output sent to a file, so the secret persists
 pwsh -NoProfile -File <helper> -Action Get -Name gh_<org>_pat > tok.txt
+
+# Wrong: a pipe to head, tee or less. The helper sees a pipe and prints the value
+pwsh -NoProfile -File <helper> -Action Get -Name gh_<org>_pat | head -c 120
 ```
+
+**A terminal-refusal guard is weaker than it sounds: a pipe counts as "redirected".** The check is "stdout is not a terminal", so `| head`, `| tee`, `| wc` and `> file` all pass it and the helper prints the full value. Do not test the refusal against a live entry, because the test is the leak (a real session printed a live PAT into its transcript this way, 2026-12-23). To prove the refusal, run it with no pipe, so stdout is the terminal; to prove the helper works, use its `SelfTest` or `Test` action, which never prints a value. The only safe consumers of `Get` are a command substitution that becomes an environment variable, and an inline pipe to the real consumer.
 
 PowerShell accepts any unambiguous prefix of a parameter name (`-A Get`, `-Action:Get`), so a rule or a hook that guards the fetch must match those forms too, or it is bypassed by the abbreviation.
 
@@ -572,6 +577,7 @@ Related skills:
 - A commit message that quotes a config value
 - Tool output (TodoWrite, plan, summary) that quotes a real secret
 - `security find-generic-password -w`, `secret-tool lookup`, `op item get`, `vault kv get -field=`, a Windows credential helper's get action, or similar credential-store fetches WITHOUT `> /dev/null` or inline-pipe-to-consumer (probe leaks the value to stdout / transcript / CI log)
+- A credential helper's get action tested with `| head`, `| tee` or `> file` to see whether it "refuses a terminal": a pipe is not a terminal, so the test prints the value
 - A long-lived cloud credential in `secrets` when the cloud supports OIDC federation
 - `permissions: write-all` (explicit or default) on a `GITHUB_TOKEN` that doesn't need it
 - A `pull_request_target` workflow that checks out fork code
