@@ -96,6 +96,11 @@ hook that allowed everything when `jq` was missing only looked armed, so it now 
 starts one background install by the rules above. Details of that failure mode: a blocking hook must fail
 closed when it cannot read its input, while an advisory hook may fail open.
 
+## Node on Windows: two traps (seen with fnm 1.39, Node 22, pnpm 9)
+
+- **`fnm exec` could not spawn `npm`.** Put the version's own folder on `PATH` instead: `%APPDATA%\fnm\node-versions\<version>\installation`.
+- **`pnpm install --frozen-lockfile` failed in lifecycle scripts with `readStream must be readable`** (cause not diagnosed). `--ignore-scripts` got through; then run the skipped steps by hand (for example `prisma generate`, which needs a `DATABASE_URL`, a stub is enough). Report that scripts were skipped, because CI runs them.
+
 ## Record the outcome (resource-registry)
 
 Whatever you land on, record it in the project's durable home (AGENTS.md / project memory) so the next
