@@ -2,7 +2,7 @@
 name: subagent-delegation
 description: "Use when about to delegate to a sub-agent or write any hand-off: spawn_task chip, throwaway-session prompt, TaskCreate brief, scheduled or cron agent, PR body passing on work. Covers inline vs delegate, the mandatory read-standing-instructions-and-memory precondition, path pinning, do-not-touch fences, parallel dispatch, design-it-twice, subagent-driven development, review fix loops (\"the review keeps finding things\", \"stuck in review\", when to stop retrying), model choice, and no sub-sub-agents."
 metadata:
-  version: 1.13.0
+  version: 1.14.0
 ---
 
 # Sub-agent Delegation
@@ -16,6 +16,17 @@ The default working pattern when a chunk is non-trivial: **thin master, heavy re
 **Core principle:** master's context is the scarcest resource on the run. Spend it on decisions, not on file contents.
 
 **The trap to avoid:** master "just peeking" at files between sub-agent calls. That is how context bloats. If you want to peek, instead enrich the next sub-agent's brief with the question and let it answer in its summary.
+
+## Binding rules (read these even after a compaction)
+
+A long skill can be cut short after a compaction, so the rules that must survive sit here. Read the full section from disk before you act on one.
+
+- Sub-agents are leaves. They do not start their own sub-agents.
+- Review in two stages: spec compliance first, then code quality.
+- A fix loop has five rounds at most per task. Rounds 1 to 3 resume the original implementer. Rounds 4 and 5 use a fresh one, one model tier up.
+- Read "The fix loop is bounded" again before every round.
+- At the cap, stop dispatching and decide each open finding on the record.
+- A finding that conflicts with the plan is the user's decision.
 
 ## When to Delegate
 

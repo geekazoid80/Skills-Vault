@@ -2,7 +2,7 @@
 name: bash-defensive
 description: Use when writing or reviewing a non-trivial Bash script (production automation, CI/CD pipeline, sysadmin utility, deploy script, backup runner). Triggers include "write a bash script for X", "this script keeps failing silently", "harden this shell script", "add error handling to Y.sh", "set up shellcheck", "write tests for this script", "TDD this bash utility". Covers strict-mode setup (set -Eeuo pipefail), trap-based cleanup, variable safety (always quote, required-var assertions), array safety, conditional safety ([[ ]] vs [ ]), safe script-directory detection, ShellCheck configuration (.shellcheckrc, CI integration, suppress-with-reason), Bats test patterns (file structure, setup / teardown, assertions, fixtures, mocks). Localised consolidation of wshobson/agents/plugins/shell-scripting (bash-defensive-patterns + shellcheck-configuration + bats-testing-patterns folded into one skill).
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Bash Defensive
@@ -56,11 +56,11 @@ Every script that creates temporary state (tmpdirs, lock files, partial output) 
 #!/bin/bash
 set -Eeuo pipefail
 
-TMPDIR=$(mktemp -d)
-trap 'rm -rf "$TMPDIR"' EXIT
+task_tmp=$(mktemp -d)
+trap 'rm -rf -- "$task_tmp"' EXIT
 trap 'echo "Error on line $LINENO" >&2' ERR
 
-# Script body uses $TMPDIR freely
+# Script body uses $task_tmp freely
 ```
 
 Two traps:
@@ -68,7 +68,7 @@ Two traps:
 - `EXIT` runs unconditionally on any exit (success, error, signal). Cleanup goes here.
 - `ERR` runs when a command returns non-zero (with `set -e`). Use for diagnostic logging, not for cleanup (cleanup is in EXIT).
 
-If the script also handles SIGINT / SIGTERM (long-running services), add `trap 'cleanup; exit 130' INT TERM` so Ctrl-C also runs cleanup.
+If the script also handles SIGINT or SIGTERM, keep the cleanup in the `EXIT` trap and let the signal traps only exit: `trap 'exit 130' INT` and `trap 'exit 143' TERM`. Calling cleanup from both runs it twice.
 
 ## Variable safety
 
@@ -248,12 +248,13 @@ load test_helper
 
 setup() {
     # Runs before each test
-    TMPDIR=$(mktemp -d)
+    task_tmp=""
+    task_tmp=$(mktemp -d)
 }
 
 teardown() {
     # Runs after each test
-    rm -rf "$TMPDIR"
+    if [[ -n "$task_tmp" ]]; then rm -rf -- "$task_tmp"; fi
 }
 
 @test "deploy.sh fails when SERVICE_NAME is unset" {
