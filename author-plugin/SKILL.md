@@ -2,7 +2,7 @@
 name: author-plugin
 description: Use when authoring or maintaining a Claude Code plugin (the directory bundle that ships skills + commands + agents + hooks + MCP servers + settings as one installable unit). Triggers include "create a Claude Code plugin", "scaffold a plugin", "set up plugin.json", "add a slash command to a plugin", "add a custom agent to a plugin", "wire an MCP server into a plugin", "use ${CLAUDE_PLUGIN_ROOT}", "publish a plugin to a marketplace", "convert these scripts into a plugin", "structure a plugin for distribution". NOT for authoring a single skill on its own (use author-skill); NOT for hook authoring (use author-hook). Covers plugin directory layout, plugin.json manifest, the .claude-plugin/marketplace.json marketplace manifest and /plugin install, component organisation (commands / agents / skills / hooks / .mcp.json / scripts), the ${CLAUDE_PLUGIN_ROOT} portable-path reference, plugin-vs-settings hooks.json format distinction, command frontmatter and namespacing, inline bash execution in commands, agent frontmatter, MCP integration and transport types. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev (plugin-structure + plugin-settings + command-development + agent-development + mcp-integration folded into one skill).
 metadata:
-  version: 1.3.0
+  version: 2.0.0
 ---
 
 # Author Plugin
@@ -34,7 +34,7 @@ Do NOT use this skill for:
 ```
 plugin-name/
 ├── .claude-plugin/
-│   └── plugin.json          # Required; the plugin manifest
+│   └── plugin.json          # Optional; the plugin manifest
 ├── commands/                 # Slash commands (one .md per command)
 ├── agents/                   # Subagent definitions (one .md per agent)
 ├── skills/                   # Skills (one subdirectory per skill)
@@ -84,7 +84,7 @@ The name follows the kebab-case rule, must be unique across installed plugins, n
 }
 ```
 
-Version uses semver (MAJOR.MINOR.PATCH); `docs-versioning` covers the bump policy if the plugin is consumed by pinned downstream projects. It defaults to `"0.1.0"` when absent, and accepts pre-release forms (`1.0.0-alpha.1`, `1.0.0-beta.2`, `1.0.0-rc.1`).
+Version uses semver (MAJOR.MINOR.PATCH); `docs-versioning` covers the bump policy if the plugin is consumed by pinned downstream projects. The docs give no default. A set `version` keeps users on it until you change it; a missing one only draws a validator warning.
 
 Several fields accept a second shape:
 
@@ -130,7 +130,7 @@ Path rules:
 - Forward slashes only, even on Windows (`".\\commands"` is invalid).
 - Arrays for multiple locations.
 
-**Important:** custom paths SUPPLEMENT the defaults; they do NOT replace them. Resolution order is default directories first (`./commands/`, `./agents/`, `./skills/`, `./hooks/hooks.json`, `./.mcp.json`), then the manifest's custom paths. Nothing overwrites anything: all discovered components register, and a **name conflict is an error**, not a silent duplicate.
+**Important:** `commands` and `agents` paths REPLACE the default directories, so list the default too if you want both (`["./commands/", "./extras/"]`). `skills` adds to its default. `hooks` and `mcpServers` merge with their default files.
 
 ## Component organisation
 
@@ -168,10 +168,10 @@ argument-hint: <commit-range> [--quick]
 
 # /review
 
-The actual prompt the harness sends to Claude when the user types `/review $ARGUMENTS` goes here. Use `$ARGUMENTS` for the full argument string, `$1` / `$2` for positional arguments, and `@<path>` to inline a file's contents into the prompt.
+The actual prompt the harness sends to Claude when the user types `/review $ARGUMENTS` goes here. Use `$ARGUMENTS` for the full argument string, `$0` / `$1` for the first and second arguments, and `@<path>` to inline a file's contents into the prompt.
 ```
 
-Argument syntax: `$ARGUMENTS` (full string), `$1` / `$2` / ... (positional), `@<path>` (file inclusion, resolves relative to the project root).
+Argument syntax: `$ARGUMENTS` (full string), `$0` / `$1` / ... (positional, counted from 0), `@<path>` (file inclusion, resolves relative to the project root).
 
 **Inline bash execution.** A command body can run a shell command and inject its output into the prompt before Claude sees it, using the `` !`command` `` form. This is the fourth dynamic-content mechanism alongside `$ARGUMENTS`, positionals, and `@<path>`:
 
@@ -190,7 +190,7 @@ It composes with positional arguments and `${CLAUDE_PLUGIN_ROOT}`, and requires 
 | `~/.claude/commands/` | `(user)` |
 | `<plugin>/commands/` | `(plugin:<plugin-name>)` |
 
-Subdirectories create namespaces: `commands/review/security.md` becomes `/security` labelled `(plugin:<plugin-name>:review)`. Namespace once a plugin ships 5 or more commands (15 or more for project commands), and avoid generic names that collide across plugins (`/test`, `/run`).
+Subdirectories add a name segment: `.claude/commands/frontend/component.md` is `/frontend:component`. The docs do not say how a subfolder is named for a plugin command, so test it. Commands are the older format; write new ones as skills. Namespace once a plugin ships 5 or more commands (15 or more for project commands), and avoid generic names that collide across plugins (`/test`, `/run`).
 
 ### Agents (subagent definitions)
 
@@ -202,9 +202,9 @@ Frontmatter fields:
 |---|---|---|
 | `name` | yes | Kebab-case agent identifier; what the master uses as `subagent_type`. Validation: 3 to 50 characters, lowercase letters / numbers / hyphens only, must start and end with an alphanumeric, no underscores. |
 | `description` | yes | The trigger surface. Use one or more `<example>` blocks (see below); the master reads this to decide whether to dispatch the agent. |
-| `model` | yes | `inherit` (recommended; uses the master's model), `sonnet`, `opus`, `haiku`. |
-| `color` | yes | One of `blue`, `cyan`, `green`, `yellow`, `magenta`, `red`. Used by the harness UI to colour-tag agent output. Pick semantically (red for security review, green for build / test, etc.). |
-| `tools` | no | Allowlist of tools the agent can use. **Format is an array**: `tools: ["Read", "Write", "Grep", "Bash"]`. Omit the field, or use `["*"]`, for full access. |
+| `model` | no | `inherit`, `sonnet`, `opus`, `haiku`, `fable` or a full model ID. |
+| `color` | no | `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink` or `cyan`. |
+| `tools` | no | A comma-separated string (`Read, Grep, Bash`) or a YAML list. Omit it to inherit the tools available to subagents. A misspelled key is ignored silently, so check it. Plugin agents ignore `hooks`, `mcpServers` and `permissionMode`. |
 
 Agents namespace the same way commands do: `agent-name` in a flat plugin, `plugin:<subdir>:<agent-name>` once you use subdirectories.
 
@@ -250,10 +250,8 @@ The vault's `author-hook` covers hook authoring (event types, prompt-based vs co
 
 Important format distinction:
 
-- **Plugin hooks.json (this file):** wrapped in `{"description": "...", "hooks": {...}}`. The `description` field is optional; the `hooks` field is the required wrapper.
-- **User settings.json:** events directly at the top level, no wrapper.
-
-The two formats are NOT interchangeable. A plugin that ships its hooks.json directly into a user's settings.json will not work; the wrapper distinction matters.
+- Both `hooks/hooks.json` and `settings.json` put events under a top-level `"hooks"` key. The plugin file may also carry a `description`.
+- Only an inline `hooks` object inside `plugin.json` omits the wrapper.
 
 ### MCP servers
 
@@ -446,23 +444,22 @@ The vault's `consumer-rollout` skill applies if the plugin has downstream consum
 
 - `plugin.json` placed at plugin root instead of `.claude-plugin/plugin.json`.
 - Component directories nested inside `.claude-plugin/` instead of at plugin root.
-- Plugin's `hooks/hooks.json` written in the user-settings format (no `{"hooks": {...}}` wrapper); fails silently.
+- Plugin's `hooks/hooks.json` without the `{"hooks": {...}}` wrapper.
 - Hook commands using cwd-relative or absolute paths instead of `${CLAUDE_PLUGIN_ROOT}/...`.
 - `.mcp.json` outside the plugin (it works for the author because their cwd happens to be the plugin root; breaks for installed users).
-- Custom component paths assumed to REPLACE defaults; they actually SUPPLEMENT them, and a resulting name conflict is a hard error rather than a tolerated duplicate.
+- Setting `commands` or `agents` paths and expecting the default directory to load as well. It does not.
 - Writing a `name:` field in command frontmatter; the command name comes from the filename and the field is inert.
 - Assuming `allowed-tools` defaults to all tools. It inherits the conversation's permissions.
 - Writing `"type": "websocket"` in `.mcp.json`; the value is `"ws"`.
-- Writing agent `tools` as a comma-separated string instead of an array.
+- Setting `hooks`, `mcpServers` or `permissionMode` on a plugin agent. They are ignored.
 - Confusing `.claude-plugin/marketplace.json` (a marketplace listing many plugins) with `.claude-plugin/plugin.json` (one plugin's own manifest).
 - Plugin name conflicting with another installed plugin (kebab-case unique-across-installs requirement violated).
 - Scripts in `scripts/` written without strict-mode bash discipline (per `bash-defensive`).
 
 ## Red flags
 
-- A plugin without `.claude-plugin/plugin.json`.
 - A plugin's `hooks/hooks.json` missing the `{"hooks": {...}}` wrapper.
-- A plugin path in any config that starts with `./` (cwd-dependent) or with an absolute path (machine-specific) instead of `${CLAUDE_PLUGIN_ROOT}/...`.
+- A bundled file referenced by an absolute or cwd-relative path in a hook or MCP command instead of `${CLAUDE_PLUGIN_ROOT}/...`. (Manifest component paths are different: they must start with `./`.)
 - A plugin that bundles a hook handler that lives in the user's `~/.claude/settings.json` (wrong file; that's what `update-config` is for).
 - A plugin name with spaces, capitals, or special characters (kebab-case violation).
 - A plugin that bundles a large MCP server whose tool definitions the user pays for on every session. Connection itself is lazy (first tool use, not session start), so the cost is the exposed tool surface rather than the connect; keep that surface small and justified.

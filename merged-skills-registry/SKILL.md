@@ -275,7 +275,7 @@ When you (or the user) say "audit merged skills" or any equivalent trigger phras
 ## Cadence
 
 - **On demand:** any of the trigger phrases. Overrides the schedule.
-- **Monthly, and it is the only scheduled cadence (per upstream):** each upstream's next-audit date = (last fold date OR last audit date) + 30 days. Audit fires when the date is in the past. EVERY registered upstream sits here; there is no faster tier.
+- **Monthly, and it is the only scheduled cadence (per upstream):** each upstream's next-audit date = (last fold date OR last audit date) + 30 days. Audit fires when the date is in the past or within the next 3 days (SC, 2026-12-23). EVERY registered upstream sits here; there is no faster tier.
 - **Weekly tier: RETIRED 2026-08-16.** See the retirement note in the next subsection. `vault-audit-weekly` and its cron are gone; do not re-add a faster tier without re-reading that note first.
 - **Before adopting a NEW upstream as Pattern 2 or 3:** check the registry first to see if a related skill is already folded; the new upstream might fold into the same local target.
 - **Pattern-1 version drift (monthly):** the monthly cron also runs `check-pattern1.sh`, reporting any adopt-as-is skill whose pinned version trails upstream. Read-only in the cron; refresh stays user-confirmed via `check-pattern1.sh --refresh <name>`. See "Pattern 1: adopt-as-is register".
@@ -368,7 +368,7 @@ This convention was added on 2026-07-22 after exactly that failure. The cron had
 There is one scheduled task and it derives its scope from this file at fire time:
 
 - `vault-audit-monthly` (cron `0 13 9 * *`; 9th of every month 13:00 SGT) walks the main "Merge entries"
-  table, takes every distinct registered upstream, and audits those whose next-audit date is in the past.
+  table, takes every distinct registered upstream, and audits those whose next-audit date is in the past or within the next 3 days.
 
 It carries no copy of the list, so maintenance is single-touch:
 
