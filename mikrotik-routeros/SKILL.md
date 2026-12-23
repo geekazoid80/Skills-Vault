@@ -3,7 +3,7 @@ name: mikrotik-routeros
 description: "Use when operating, auditing, changing or designing MikroTik RouterOS v7 (RouterBOARD, CCR, CRS, CHR). Triggers include routeros, mikrotik, /ip and /interface commands, firewall filter, nat or mangle, winbox, MAC-Telnet, MNDP, netinstall, etherboot, RouterOS scripting, REST API, /console/inspect, containers and /app, WireGuard, PPPoE, BGP or OSPF, hotspot, sniffer, backup vs export, package upgrade and quickchr. v6 only where called out. Diagnose first, read-only print queries before any state-changing command."
 license: Apache-2.0
 metadata:
-  version: 1.4.1
+  version: 1.5.0
 ---
 
 # MikroTik RouterOS (v7.x) operations
@@ -383,6 +383,8 @@ Calling `request=syntax` or `completion` on the scripting-keyword paths `where`,
 ### Inspect validity is necessary, not sufficient
 
 `/console/inspect` reports what its parser accepts, which is not what the runtime accepts. There is a measured inspect-vs-runtime gap: inspect passes `blackhole=yes` on a route where the runtime wants the bare `blackhole` flag. Only executing on an appropriate target proves runtime acceptance; read a clean inspect as "structurally plausible", not "will apply". Two reader rules that stop wrong conclusions: (1) highlight and `:parse` stop at the FIRST hard error (one `error` byte, or a line / column message with no partial IL), so neither gives multi-error diagnostics in one call, and an unclassified `none` token means "not classified", not "valid literal". (2) Offsets and tokens are byte-based: highlight emits one token per input byte and completion `offset` counts wire bytes, so ASCII-normalise input (replace each byte > 127 with `?`) before mapping editor character positions onto RouterOS byte positions.
+
+**Check an `.rsc` file before import.** `/import file.rsc verbose=yes dry-run` scans the whole file and reports parse errors without applying it. Use both flags, because `verbose=yes` alone still applies. A clean dry-run does not mean the import will work: duplicates, built-in objects and missing objects only fail on the real run. A real import does not roll back, so earlier lines can stay applied. This is an upstream lab result on CHR 7.24.5, not tested on our hardware.
 
 ### `.proplist` and `.query` special parameters
 
@@ -859,7 +861,7 @@ For non-x86 hosts (running netinstall under qemu-i386-static on ARM, or under a 
 
 CHR is the virtual-machine RouterOS image, **available for both x86_64 (`chr-<ver>.img`, SeaBIOS boot) and aarch64 (`chr-<ver>-arm64.img`, UEFI boot)**. The local body previously treated CHR as x86-only; aarch64 has been a first-class CHR target since RouterOS 7.15+.
 
-To ground a RouterOS command or script against a real disposable instance before publishing, the upstream `routeros-quickchr` skill wraps `@tikoci/quickchr` (a TS / CLI helper) to boot a throwaway CHR and run `quickchr exec <name> '<command>'`; this is tooling, not required for operations, but useful when you want runtime proof rather than an inspect-only check (see "Inspect validity is necessary, not sufficient" in Section 3).
+To ground a RouterOS command or script against a real disposable instance before publishing, the upstream `routeros-tikoci-quickchr` skill wraps `@tikoci/quickchr` (a TS / CLI helper) to boot a throwaway CHR and run `quickchr exec <name> '<command>'`; this is tooling, not required for operations, but useful when you want runtime proof rather than an inspect-only check (see "Inspect validity is necessary, not sufficient" in Section 3).
 
 ### Image variants
 
@@ -1090,7 +1092,7 @@ RouterOS change misbehaving
 | Syntax inspection / validation | `tikoci/routeros-skills/routeros-syntax-inspection` | `/console/inspect` probe selection (highlight / completion / syntax / child) and `:parse` IL; highlight token vocabulary; per-version crash and cap detail; the 913-script corpus evidence. |
 | Scripting language traps | `tikoci/routeros-skills/routeros-scripting` | Full `.rsc` idioms and the trap catalogue distilled into Section 2; `[find]` selectors; `print as-value`; array semantics; script policies. |
 | MAC-Telnet (L2 terminal) | `tikoci/routeros-skills/routeros-mac-telnet` | UDP 20561 wire format (22-byte header), session lifecycle, MD5 vs EC-SRP / MTWEI auth negotiation. |
-| Disposable-CHR grounding | `tikoci/routeros-skills/routeros-quickchr` | `@tikoci/quickchr` TS / CLI wrapper to boot a throwaway CHR and run a command for runtime proof. |
+| Disposable-CHR grounding | `tikoci/routeros-skills/routeros-tikoci-quickchr` | `@tikoci/quickchr` TS / CLI wrapper to boot a throwaway CHR and run a command for runtime proof. |
 
 ## Bottom line
 

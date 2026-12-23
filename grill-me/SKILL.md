@@ -2,7 +2,7 @@
 name: grill-me
 description: "Use to interview the user via a relentless, one-question-at-a-time conversation that walks down every branch of the decision tree. Two interview shapes. (A) STRESS-TEST an existing plan or design (\"grill me\", \"stress-test this\", \"interview me on this design\", \"challenge this plan\", \"poke holes in this\", \"be critical\"). (B) CREATIVE IDEATION when starting from a fuzzy idea (\"let's brainstorm X\", \"help me think through Y\", \"I want to design Z but I'm not sure where to start\", \"explore this idea with me\"). Two firing modes. (1) ON-DEMAND: user uses one of the trigger phrases above. (2) HYBRID auto-propose: at plan-mode entry, the agent assesses whether the chunk is high-stakes (multi-module, contract change, security-sensitive, irreversible, large blast radius, new tech choice, or first-of-kind) and ASKS the user \"Want me to grill this plan before we ship it?\" with a one-sentence stakes summary; user says yes or no. Per-question, the agent provides its recommended answer alongside the question. If a question can be answered by exploring the codebase, the agent explores instead of asking. Localised hybrid of mattpocock/skills/productivity/grill-me (stress-test mode) and obra/superpowers/skills/brainstorming (creative-ideation mode); strips upstream brainstorming's hard gates and writing-plans dep."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Grill Me
@@ -90,7 +90,7 @@ Walk down each branch of the design tree. Resolve dependencies between decisions
 
 ### Creative ideation: what to probe
 
-When the interview shape is creative ideation (no plan yet), the early questions cover purpose, constraints, success criteria. The agent does this work BEFORE proposing approaches; cold proposals waste the user's time.
+When the interview shape is creative ideation (no plan yet), the early questions cover purpose, constraints, success criteria. The agent does this work BEFORE proposing approaches; cold proposals waste the user's time. If the user has not said why they want it, ask that first, as an open question with no suggested answer (the one exception to recommending an answer). In the closing summary, list what the user said apart from what you filled in.
 
 Question categories, in dependency order:
 
