@@ -99,6 +99,7 @@ closed when it cannot read its input, while an advisory hook may fail open.
 ## Node on Windows: two traps (seen with fnm 1.39, Node 22, pnpm 9)
 
 - **`fnm exec` could not spawn `npm`.** Put the version's own folder on `PATH` instead: `%APPDATA%\fnm\node-versions\<version>\installation`.
+- **From Git Bash, convert that folder first:** `export PATH="$(cygpath -u "$APPDATA")/fnm/node-versions/<version>/installation:$PATH"`. With the raw `$APPDATA` value, `corepack` failed with a mangled `C:\Program Files\Git\Users\...` path; `pnpm` from `%APPDATA%\npm` worked.
 - **`pnpm install --frozen-lockfile` failed in lifecycle scripts with `readStream must be readable`** (cause not diagnosed). `--ignore-scripts` got through; then run the skipped steps by hand (for example `prisma generate`, which needs a `DATABASE_URL`, a stub is enough). Report that scripts were skipped, because CI runs them.
 
 ## Record the outcome (resource-registry)
