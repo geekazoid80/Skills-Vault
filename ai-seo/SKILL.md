@@ -2,7 +2,7 @@
 name: ai-seo
 description: "When the user wants to optimise content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimisation,' 'generative engine optimisation,' 'LLM optimisation,' 'AI Overviews,' 'optimise for ChatGPT,' 'optimise for Perplexity,' 'AI citations,' 'AI visibility,' 'zero-click search,' 'how do I show up in AI answers,' 'LLM mentions,' or 'optimise for Claude / Gemini.' Use this whenever someone wants their content to be cited or surfaced by AI assistants and AI search engines. For traditional technical and on-page SEO audits, see seo-audit. For structured data implementation, see schema-markup."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 ---
 
 # AI SEO
@@ -61,8 +61,7 @@ In traditional search, you need to rank on page 1. In AI search, a well-structur
 **Critical stats:**
 - AI Overviews appear in ~45% of Google searches
 - AI Overviews reduce clicks to websites by up to 58%
-- Brands are 6.5x more likely to be cited via third-party sources than their own domains
-- Optimised content gets cited 3x more often than non-optimised
+- Brands are 6.5x more likely to be mentioned through third-party sources than through their own domains ([AirOps](https://www.airops.com/report/the-influence-of-offsite-signals-in-ai-search), October 2025; 21,311 mentions, top-of-funnel queries; vendor research)
 - Statistics and citations boost visibility by 40%+ across queries
 
 ---
@@ -115,7 +114,7 @@ For each priority page, verify:
 
 ### Step 4: AI Bot Access Check
 
-Verify your robots.txt allows AI crawlers. Each AI platform has its own bot, and blocking it means that platform can't cite you:
+Verify your robots.txt allows AI crawlers. AI platforms use separate bots for search, user-requested fetches and model training. Blocking a search bot can stop that platform citing you; blocking a training bot is a training opt-out and does not by itself remove you from search citations:
 
 - **Search:** OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot, Bingbot
 - **User-requested fetch:** ChatGPT-User, Claude-User, Perplexity-User (these may not follow robots.txt)
@@ -399,7 +398,7 @@ Monthly manual check:
 - **No structured data**: schema markup gives AI systems structured context about your content
 - **Keyword stuffing**: unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility, by about 9% (Princeton GEO study)
 - **Hiding pricing behind "contact sales" or JS-rendered pages**: AI agents evaluating your product on behalf of buyers can't parse what they can't read. Add a `/pricing.md` file
-- **Blocking AI bots**: if GPTBot, PerplexityBot, or ClaudeBot are blocked in robots.txt, those platforms can't cite you
+- **Blocking AI search bots by accident**: if OAI-SearchBot, PerplexityBot or Claude-SearchBot are blocked in robots.txt, those platforms may not cite you. Blocking GPTBot or ClaudeBot only opts out of training
 - **Generic content without data**: "we're the best" won't get cited. "Our customers see 3x improvement in [metric]" will
 - **Forgetting to monitor**: you can't improve what you don't measure. Check AI visibility monthly at minimum
 

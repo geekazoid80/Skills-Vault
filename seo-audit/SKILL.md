@@ -2,7 +2,7 @@
 name: seo-audit
 description: "When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions \"SEO audit,\" \"technical SEO,\" \"why am I not ranking,\" \"SEO issues,\" \"on-page SEO,\" \"meta tags review,\" \"SEO health check,\" \"my traffic dropped,\" \"lost rankings,\" \"not showing up in Google,\" \"site isn't ranking,\" \"Google update hit me,\" \"page speed,\" \"core web vitals,\" \"crawl errors,\" or \"indexing issues.\" Use this even if the user just says something vague like \"my SEO is bad\" or \"help with SEO\": start with an audit. For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup. For AI search optimisation, see ai-seo."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # SEO Audit
@@ -168,11 +168,11 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 - Self-referencing entry on every page (page must include itself in the hreflang set)
 - Reciprocal links (if A points to B, B must point back to A -- or both are ignored)
 - Valid codes: ISO 639-1 language + optional ISO 3166-1 Alpha 2 region (e.g., `en`, `en-GB` -- never `en-UK`)
-- `x-default` present, pointing to fallback page (language selector or default locale)
+- `x-default` considered (recommended, not required), pointing to a fallback page (language selector or default locale)
 - All target URLs return 200, are indexable, and match their canonical URL
 - No duplicate language-region codes pointing to different URLs
 
-**Common errors:** Missing self-referencing entry (all hreflang ignored). No return tag / one-directional (pair dropped). Invalid codes like `en-UK` (use `en-GB`). Hreflang target is non-canonical, 404, or blocked (cluster discarded). HTML and sitemap annotations disagree (conflicting pair dropped).
+**Common errors:** Missing self-referencing entry (all hreflang ignored). No return tag / one-directional (pair dropped). Invalid codes like `en-UK` (use `en-GB`). Hreflang target is non-canonical, 404, or blocked (that annotation may be ignored; pairs that still point to each other keep working). HTML and sitemap annotations disagree (conflicting pair dropped).
 
 **At scale:** `<xhtml:link>` children don't count toward 50K URL sitemap limit, but the 50MB file size limit becomes the bottleneck (plan 2K-5K URLs per file with full hreflang). Focus hreflang on pages receiving wrong-language traffic -- not required on every page. For Bing: supplement with `<html lang>` and `<meta http-equiv="content-language">` (Bing treats hreflang as a weak signal).
 
@@ -191,7 +191,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 
 **Check for:**
 - `xmlns:xhtml` namespace on `<urlset>`, each `<url>` includes `<xhtml:link>` for all locales including itself
-- `x-default` alternate included; all URLs absolute (full protocol + domain)
+- `x-default` alternate included where a fallback is useful; all URLs absolute (full protocol + domain)
 - Sitemap index in Search Console and robots.txt; split by content type, not by locale
 
 **Next.js caveat:** `alternates.languages` does NOT auto-include a self-referencing `<xhtml:link>` for the `<loc>` URL -- you must add the current locale explicitly.
@@ -226,7 +226,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 - No near-identical content across locales ("Duplicate, Google chose different canonical" in GSC)
 - Hreflang only for locales with genuine content and search demand
 - Localised signals: currency, phone format, addresses where applicable
-- Broken hreflang links (404s, redirects) waste crawl budget AND invalidate hreflang clusters
+- Broken hreflang links (404s, redirects) waste crawl budget and can get the affected annotations ignored
 
 ---
 
@@ -405,7 +405,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 - Canonical conflicting with hreflang (cross-locale canonical suppresses indexing)
 - Thin locale pages dragging down site-wide quality signal
 - Only boilerplate translated, main content identical across locales
-- No x-default fallback declared
+- No fallback for unmatched languages (consider `x-default`; its absence alone is not an error)
 - Sitemap missing hreflang alternates or missing reciprocal entries
 - IP-based redirects hiding content from Googlebot
 - Framework locale mode hiding locale from URLs

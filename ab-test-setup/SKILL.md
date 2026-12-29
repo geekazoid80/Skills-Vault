@@ -2,7 +2,7 @@
 name: ab-test-setup
 description: When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. Also use when the user mentions "A/B test," "split test," "experiment," "test this change," "variant copy," "multivariate test," "hypothesis," "should I test this," "which version is better," "test two versions," "statistical significance," "how long should I run this test," "growth experiments," "experiment velocity," "experiment backlog," "ICE score," "experimentation program," or "experiment playbook." Use this whenever someone is comparing two approaches and wants to measure which performs better, or when they want to build a systematic experimentation practice. For copywriting variant copy, see copywriting. For customer-research informing test hypotheses, see customer-research.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # A/B Test Setup
@@ -83,10 +83,12 @@ We'll know this is true when [metrics].
 
 | Baseline | 10% Lift | 20% Lift | 50% Lift |
 |----------|----------|----------|----------|
-| 1% | 150k/variant | 39k/variant | 6k/variant |
-| 3% | 47k/variant | 12k/variant | 2k/variant |
-| 5% | 27k/variant | 7k/variant | 1.2k/variant |
-| 10% | 12k/variant | 3k/variant | 550/variant |
+| 1% | 163k/variant | 43k/variant | 7.8k/variant |
+| 3% | 53k/variant | 14k/variant | 2.5k/variant |
+| 5% | 31k/variant | 8.2k/variant | 1.5k/variant |
+| 10% | 15k/variant | 3.8k/variant | 690/variant |
+
+Lifts are relative (a 10% lift on a 5% baseline is 5% to 5.5%). Figures assume two variants, a two-sided test at 95% confidence and 80% power.
 
 **Calculators:**
 - Evan Miller's: https://www.evanmiller.org/ab-testing/sample-size.html

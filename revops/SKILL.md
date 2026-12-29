@@ -2,7 +2,7 @@
 name: revops
 description: "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline stages,' 'deal desk,' 'CRM automation,' 'marketing-to-sales handoff,' 'data hygiene,' 'leads aren't getting to sales,' 'pipeline management,' 'lead qualification,' or 'when should marketing hand off to sales.' Use this for anything involving the systems and processes that connect marketing to revenue. For cold outreach emails, see cold-email. For email drip campaigns, see email-sequence. For pricing decisions, see pricing-strategy."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # RevOps
@@ -104,7 +104,7 @@ Define response times and document them:
 2. Identify high-intent behavioural signals from closed-won data
 3. Set point values for each attribute and behaviour
 4. Set MQL threshold (typically 50-80 points on a 100-point scale)
-5. Test against historical data; does the model correctly identify past wins?
+5. Test on historical leads you did not use to set the points, both wins and losses. Compare win rates above and below the MQL threshold; finding past wins alone proves little, because a model that scores everyone high finds them all
 6. Launch, measure, and recalibrate quarterly
 
 ### Common Scoring Mistakes

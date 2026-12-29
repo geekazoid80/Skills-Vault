@@ -3,7 +3,7 @@ name: network-source-of-truth
 description: "Use for network source-of-truth (SoT) operations: querying and reconciling NetBox, Nautobot, and OpsMill Infrahub against live network state. Owns SoT platform selection and the intent-vs-reality reconciliation methodology, and routes to per-platform references for tool depth. Triggers include \"source of truth\", \"network SoT\", \"NetBox\", \"Nautobot\", \"Infrahub\", \"OpsMill\", \"IPAM\", \"DCIM\", \"IP address management\", \"prefix lookup\", \"subnet allocation\", \"VRF\", \"tenant\", \"site IP summary\", \"device inventory\", \"config drift\", \"drift detection\", \"reconciliation\", \"reconcile NetBox\", \"reconcile source of truth\", \"intended state vs actual state\", \"undocumented link\", \"cable mismatch\", \"VLAN mismatch\", \"IP drift\", \"missing interface\", \"MTU mismatch\", \"GraphQL infrastructure query\", \"versioned infrastructure branches\", \"schema-driven infrastructure\", \"audit network documentation\", \"IPAM audit\" (for subnet utilisation, duplicate IPs and DNS consistency, see ipam-dns-audit), \"is my documentation accurate\", \"does NetBox match reality\". References: netbox.md, nautobot.md, infrahub.md, reconciliation.md. For multi-vendor live-state collection see pyats-network-automation; for cloud resource inventory see aws-cloud-ops, azure-cloud-ops, gcp-cloud-ops."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Network source of truth
@@ -35,14 +35,14 @@ The governing idea is the gap between two states. The SoT holds **intended** sta
 Need to model your own infrastructure types, or want versioned (Git-like) changes to data?
   YES -> Infrahub (schema-driven, branches, GraphQL-native)   -> references/infrahub.md
   NO  -> Already running NetBox or Nautobot?
-    NetBox   -> references/netbox.md   (read-write; reconciliation engine pairs with it)
+    NetBox   -> references/netbox.md   (MCP server is read-only; reconciliation engine pairs with it)
     Nautobot -> references/nautobot.md (read-only IPAM via MCP; NTC ecosystem, Jobs framework)
     Neither, standard DCIM/IPAM, picking fresh -> NetBox or Nautobot per ecosystem fit
 ```
 
 | Platform | Origin | Data model | Versioning | API | MCP surface |
 |---|---|---|---|---|---|
-| NetBox | DigitalOcean / NetBox Labs | Fixed DCIM/IPAM + custom fields | No branching | REST + GraphQL | Read-write |
+| NetBox | DigitalOcean / NetBox Labs | Fixed DCIM/IPAM + custom fields | No branching | REST + GraphQL | Read-write (MCP server read-only) |
 | Nautobot | Network to Code (NetBox fork) | Fixed DCIM/IPAM + Jobs + custom fields | No branching | REST + GraphQL + Jobs | Read-only IPAM (5 tools) |
 | Infrahub | OpsMill | Fully schema-driven (define any model) | Git-like branches for data | GraphQL-native | Read + GraphQL mutations + branches (10 tools) |
 

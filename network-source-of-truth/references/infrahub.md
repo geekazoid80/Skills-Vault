@@ -88,7 +88,7 @@ Infrahub is not just another IPAM / DCIM tool. The key differentiators:
 | Data model | Fixed DCIM / IPAM + custom fields | Fixed DCIM / IPAM + Jobs + custom fields | Fully schema-driven (define any model) |
 | Versioning | No branching | No branching | Git-like branches for data |
 | API | REST + GraphQL | REST + GraphQL | GraphQL-native |
-| MCP tools | Read-write via FastMCP | Read-only IPAM (5 tools) | Read + GraphQL mutations + branches (10 tools) |
+| MCP tools | Read-only | Read-only IPAM (5 tools) | Read + GraphQL mutations + branches (10 tools) |
 | Use when | Standard IPAM / DCIM | Standard IPAM / DCIM (NTC ecosystem) | Custom infrastructure models, versioned changes |
 
 ## Important rules
