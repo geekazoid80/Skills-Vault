@@ -1,8 +1,8 @@
 ---
 name: using-git-worktrees
-description: "Use when starting isolated work, choosing which tree to edit, or removing a worktree: git worktree add, edited the main clone by mistake, \"pull --ff-only aborting\", \"would be overwritten by merge\", worktree remove refused, leftover worktrees, park vs archive, \"archive this\" loops, or build fails only in a worktree (\"Tsconfig not found\"). Archiving does not remove the worktree; clear only your own, never with --force. Not for disk placement (use `repo-safe-locations`), peer coordination (use `multi-agent-repo-coordination`) or sweeping others' leftovers."
+description: "Use before the first file change when starting an approved plan, a feature or a fix in a git repo (\"start executing the plan\", \"implement it now\"), and when choosing which tree to edit or removing a worktree: git worktree add, worktree remove refused, edited the main clone by mistake, \"pull --ff-only aborting\", \"would be overwritten by merge\". Load it first, alongside `plan-time-tooling`."
 metadata:
-  version: 1.8.0
+  version: 1.9.0
 ---
 
 # Using Git Worktrees

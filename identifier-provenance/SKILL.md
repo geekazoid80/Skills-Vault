@@ -1,8 +1,8 @@
 ---
 name: identifier-provenance
-description: "Use when about to write an identifier that someone or a machine will act on: ticket, task, issue or PR number, commit SHA, resource or channel id, config key or URL, in a scheduled prompt, agent brief, chip, cron entry, config, PR body, commit message or runbook. Triggers: \"tracking task\", \"see ticket\", \"ref:\", \"placeholder\", \"TBD\", \"I will fill the id in later\". Resolve before writing; never guess a plausible value. Not for \"X is missing\" claims (`verify-before-asserting`) or done claims (`completion-gate`)."
+description: "Use before writing any ticket, task, issue or PR number, commit SHA, ID, URL or config key into a handover, report, brief, chip, cron entry, config, PR body, commit message or runbook, including \"include the task IDs\". Look each one up first; never write one from memory or guess a plausible value. Also for \"TBD\", \"placeholder\", \"I will fill the id in later\". Not for claims something is missing (`verify-before-asserting`)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Identifier Provenance

@@ -2,7 +2,7 @@
 name: subagent-delegation
 description: "Use when about to delegate to a sub-agent or write any hand-off: spawn_task chip, throwaway-session prompt, TaskCreate brief, scheduled or cron agent, PR body passing on work. Covers inline vs delegate, the mandatory read-standing-instructions-and-memory precondition, path pinning, do-not-touch fences, parallel dispatch, design-it-twice, subagent-driven development, review fix loops (\"the review keeps finding things\", \"stuck in review\", when to stop retrying), model choice, and no sub-sub-agents."
 metadata:
-  version: 1.14.0
+  version: 1.15.0
 ---
 
 # Sub-agent Delegation
@@ -53,7 +53,7 @@ Master only loads a file when about to make a decision the sub-agent should not 
 
 Sub-agents CAN spawn sub-sub-agents (most agent types have the Agent tool). Do NOT let them.
 
-Why: sub-sub output is invisible to master, parallelism dies, context still spends in the sub-agent's window. If a write-slice needs research, master either bundles the research into the original brief or runs an `Explore` turn first. Sub-agents only spawn sub-subs for genuinely independent fan-out (e.g. "for each of 5 files, return a 1-line summary").
+Why: sub-sub output is invisible to master, parallelism dies, context still spends in the sub-agent's window. If a write-slice needs research, master either bundles the research into the original brief or runs an `Explore` turn first. If the work needs independent fan-out (e.g. "for each of 5 files, return a 1-line summary"), the master dispatches those sub-agents itself.
 
 ## Canonical-path-pinning Preamble (verbatim template)
 

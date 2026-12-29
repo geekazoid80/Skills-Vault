@@ -35,7 +35,7 @@ The object types most relevant to reconciliation, and the fields each carries:
 
 ## Changelog audit
 
-After a reconciliation pass, check the NetBox changelogs to understand when the source of truth was last updated. Call `netbox_get_changelogs` with filters such as `{"changed_object_id": 123, "limit": 20}`. To narrow by type, add `changed_object_type_id`, which takes the numeric ContentType ID from your NetBox instance, not a string such as `dcim.interface`.
+After a reconciliation pass, check the NetBox changelogs to understand when the source of truth was last updated. Call `netbox_get_changelogs` with filters such as `{"changed_object_id": 123, "limit": 20}`. To narrow by type, add `changed_object_type` with a string such as `dcim.interface`. The similar `changed_object_type_id` takes only the numeric ContentType ID from your NetBox instance. The MCP tool's help lists only the numeric form, but it passes other filters through to NetBox.
 
 The changelog answers a question the bare diff cannot: is a discrepancy due to a recent device change (the device drifted away from a correct model) or stale NetBox data (NetBox was never updated to match a deliberate network change)? A recent changelog entry on the affected object points toward NetBox being current and the device having drifted; a long-untouched object with a mismatch points toward stale NetBox data. This steers the correction toward fixing the device or updating the model.
 

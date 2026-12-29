@@ -2,7 +2,7 @@
 name: author-skill
 description: "Use when writing a new skill from scratch, formalising a recurring instruction into a skill, or turning repeated friction (the user repeating themselves across sessions) into one. Triggers include I want a skill for X, let's turn this into a skill, this should be a skill, you keep forgetting Y, make Z a skill. Covers SKILL.md drafting, the description and trigger surface, red flags, bundled scripts and references, and registering it in the vault."
 metadata:
-  version: 1.7.0
+  version: 1.8.0
 ---
 
 # Author Skill
@@ -272,7 +272,7 @@ Skills that load every session (always-on, frequently-loaded) cost tokens in EVE
 
 By default Claude Code cuts `description` plus `when_to_use` at 1,536 characters in the skill listing (configurable with `skillListingMaxDescChars`), so anything later cannot trigger the skill. Keep it at 600 characters or less (vault standard, SC 2026-12-23; the agentskills.io limit of 1,024 is the outer bound). Put the product and symptoms first, because a full listing cuts descriptions short. After compaction only the first 5,000 tokens of each invoked skill return, within a shared budget of 25,000, so put the binding rules early and move detail to `references/`.
 
-**Test triggers before merging a new or rewritten description.** Have someone who has not seen the description write a prompt from the skill body, run it in a fresh session that can only load skills (`claude -p --tools Skill`), and compare with the old wording on any miss.
+**Test triggers before merging a new or rewritten description.** Have someone who has not seen the description write a prompt from the skill body, run it in a fresh session that can only load skills (`claude -p --tools Skill`), and compare with the old wording on any miss. Run it inside a small repository with a `CLAUDE.md`, not an empty folder, and repeat each case: skills that fire in the middle of work miss without context, and one run proves little. Never tune on the only prompts you test with.
 
 Move heavy reference to separate files. Cross-reference instead of repeating. Compress examples ruthlessly (one excellent example beats five mediocre ones).
 

@@ -2,7 +2,7 @@
 name: author-plugin
 description: "Use when authoring or maintaining a Claude Code plugin (a bundle of skills, commands, agents, hooks, MCP servers and settings): scaffold a plugin, plugin.json, marketplace.json, /plugin install, publish to a marketplace, ${CLAUDE_PLUGIN_ROOT}, add a slash command or agent to a plugin, wire an MCP server into a plugin, plugin hooks.json format, convert scripts into a plugin. Not for a single skill on its own (use `author-skill`) or hook authoring (use `author-hook`)."
 metadata:
-  version: 2.2.0
+  version: 2.3.0
 ---
 
 # Author Plugin
@@ -130,15 +130,15 @@ Path rules:
 - Forward slashes only, even on Windows (`".\\commands"` is invalid).
 - Arrays for multiple locations.
 
-**Important:** `commands` and `agents` paths REPLACE the default directories, so list the default too if you want both (`["./commands/", "./extras/"]`). `skills` adds to its default. `hooks` and `mcpServers` merge with their default files.
+**Important:** `commands` and `agents` paths REPLACE the default directories. To keep the default commands, list the folder too (`["./commands/", "./extras/"]`). `agents` accepts only `.md` files, not directories, so list each agent file you want, including those in `./agents/`. `skills` adds to its default. `hooks` and `mcpServers` merge with their default files.
 
 ## Component organisation
 
 ### Commands (slash commands)
 
-Location: `commands/<name>.md`. One markdown file per command. Auto-discovered by the harness when the user types `/<name>`.
+Location: `commands/<name>.md`. One markdown file per command. Auto-discovered by the harness; the user types `/<plugin-name>:<name>`.
 
-**The command name comes from the filename, not from frontmatter.** `commands/review.md` becomes `/review`. There is no `name:` field; writing one adds an inert key.
+**The command name comes from the filename, not from frontmatter.** In a plugin called `my-plugin`, `commands/review.md` becomes `/my-plugin:review`; in `.claude/commands/` it is `/review`. There is no `name:` field; writing one adds an inert key.
 
 **Every frontmatter field is optional.** A command works with no frontmatter at all.
 
@@ -206,7 +206,7 @@ Frontmatter fields:
 | `color` | no | `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink` or `cyan`. |
 | `tools` | no | A comma-separated string (`Read, Grep, Bash`) or a YAML list. Omit it to inherit the tools available to subagents. A misspelled key is ignored silently, so check it. Plugin agents ignore `hooks`, `mcpServers` and `permissionMode`. |
 
-Agents namespace the same way commands do: `agent-name` in a flat plugin, `plugin:<subdir>:<agent-name>` once you use subdirectories.
+Plugin agents are always namespaced: `<plugin>:<agent-name>` in a flat plugin, `<plugin>:<subdir>:<agent-name>` once you use subdirectories.
 
 Example with the canonical `<example>` block trigger pattern in the description:
 
