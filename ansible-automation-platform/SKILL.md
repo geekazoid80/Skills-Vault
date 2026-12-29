@@ -87,6 +87,20 @@ Key constraints:
 - `linux-host-ops`: OS-level tasks that Ansible typically automates (package management, service control, user management, file permissions).
 - `systematic-debugging`: when a failed task or unreachable host is the symptom of a deeper infrastructure problem, diagnose root cause before re-running.
 
+## When Ansible Galaxy is down or not trusted
+
+`ansible-galaxy collection install` can take collections from their upstream Git repositories instead. galaxy.ansible.com was taken offline from 2026-12-26 for a security incident (https://forum.ansible.com/t/47041), so CI that installed from it failed with HTTP 503.
+
+```
+ansible-galaxy collection install \
+  git+https://github.com/ansible-collections/<repo>.git,<commit-sha>
+```
+
+- **List every dependency too.** Read `dependencies:` in each collection's `galaxy.yml`. Any one you leave out is still fetched from Galaxy, and the install fails even though the Git clones worked. `community.general` 14 needs `community.library_inventory_filtering_v1`, for example.
+- **Pin a commit SHA, not a branch or tag name**, and note the version beside it. Use the versions the last good run installed (its log names them).
+- **A red CI step is not always a lint failure.** Read the log: the step that failed may be the download, before any check ran.
+- **The PyPI `ansible` package** bundles many collections, but it is built from Galaxy, so it is no independent source during a Galaxy incident.
+
 ## Red flags
 
 - Running a playbook against production without `--check --diff` first.
