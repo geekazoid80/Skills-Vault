@@ -1,8 +1,8 @@
 ---
 name: platform-quirks-escape
-description: "Use when about to write a shell script for a repo or repeated cross-platform use, or hitting shell portability quirks: Mac and Linux, bash 3.2, declare -A, mapfile, readarray, BSD versus GNU sed, sed -i failing on Mac, CMD, PowerShell or WSL quoting hell, a backslash halved or newline mangled in a heredoc via the Windows bash tool. Iron rule: stop patching the workaround and escape to Python. Not for one-off prompts, CI YAML one-liners or bash hardening (`bash-defensive`)."
+description: "Use before writing a script that must run on more than one of macOS, Linux and Windows, or that a team shares across machines: walk folders, rename or edit files, repo tooling. Also bash 3.2, declare -A, mapfile, BSD versus GNU sed, sed -i failing on Mac, PowerShell or WSL quoting, a backslash halved in a heredoc. Says to write it in Python instead of patching Bash. Load alongside `bash-defensive`. Not for CI YAML one-liners."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Platform-Quirks Escape

@@ -3,7 +3,7 @@ name: slo-implementation
 description: "Use when designing or reviewing SLIs, SLOs, SLAs or error budgets: \"define an SLO\", \"reliability target\", availability, latency or durability SLI, error budget policy, burn-rate alert, fast vs slow burn, multi-window multi-burn-rate (MWMBR), compliance dashboard, reliability vs feature velocity, PromQL recording and alerting rules. PromQL-first, also Datadog, New Relic, CloudWatch or VictoriaMetrics. For incident paging use `oncall-runbooks`, for dashboards `grafana-dashboards`."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: 1.3.0
 ---
 
 # SLO Implementation
@@ -172,6 +172,8 @@ error_budget_policy:
 The policy ladder is the leverage point. Without an enforced ladder, an SLO is just a number on a dashboard.
 
 ## Implementation
+
+**Test the rules before shipping them.** `promtool check rules` proves only the syntax. `promtool test rules` with three synthetic series (healthy, 2% errors, total outage) proves the burn alerts stay quiet, fire, and still fire when nothing succeeds.
 
 ### Recording rules (PromQL)
 

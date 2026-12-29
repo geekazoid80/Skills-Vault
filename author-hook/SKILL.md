@@ -1,8 +1,8 @@
 ---
 name: author-hook
-description: "Use when authoring or maintaining a Claude Code hook: PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact or Notification. Triggers: \"create a hook\", \"validate tool use\", \"block dangerous commands\", \"load context on session start\", \"automate this on every Y\", event-driven automation, hooks.json, hookSpecificOutput, exit code 2, matcher, CLAUDE_PLUGIN_ROOT, CLAUDE_ENV_FILE, hookify rules, prompt-based versus command hooks."
+description: "Use when something should run by itself in Claude Code: \"from now on\", \"whenever Claude edits or runs X\", \"every time\", block or check a tool call, load context at session start, run typecheck or tests automatically. Writes the hook: PreToolUse, PostToolUse, Stop, SessionStart, UserPromptSubmit, hooks.json, settings.json hooks, matcher, exit code 2, hookify rules. Load this before update-config for any hook request."
 metadata:
-  version: 1.5.0
+  version: 1.6.0
 ---
 
 # Author Hook
@@ -45,7 +45,7 @@ Supported events (13): `PermissionDenied`, `PermissionRequest`, `PostToolBatch`,
 
 **Default timeout: 30 seconds.**
 
-`$ARGUMENTS` in the prompt is replaced by the hook input JSON (if you leave it out, the JSON is appended). The model replies `{"ok": true}` or `{"ok": false, "reason": "..."}`. An `ok` reply does not grant permission.
+`$ARGUMENTS` in the prompt is replaced by the hook input JSON (if you leave it out, the JSON is appended). The model replies `{"ok": true}` or `{"ok": false, "reason": "..."}`. An `ok` reply does not grant permission. An `ok: false` reply does not block everywhere: it does not deny a `PermissionRequest` and has no effect on `PermissionDenied`, so use a command hook for those. On `PreToolUse` it denies the call and, by default, ends the turn; set `continueOnBlock: true` to return the reason to Claude instead.
 
 Strengths:
 
@@ -157,7 +157,7 @@ Runs when the main agent considers stopping (after the user's task appears done)
 {
   "decision": "block",
   "reason": "Tests have not been run",
-  "systemMessage": "Additional context for Claude"
+  "systemMessage": "Warning shown to the user"
 }
 ```
 
@@ -202,13 +202,13 @@ Runs when Claude sends a notification. Use to react to notifications (forward to
 {
   "continue": true,
   "suppressOutput": false,
-  "systemMessage": "Message Claude sees"
+  "systemMessage": "Warning shown to the user"
 }
 ```
 
 - `continue`: false halts processing (default true).
 - `suppressOutput`: true hides output from the transcript (default false).
-- `systemMessage`: shown to Claude as context.
+- `systemMessage`: a warning shown to the user, not to Claude (async hooks are the exception). Some events discard it. To reach Claude, use `additionalContext` below.
 
 **Injecting context: `hookSpecificOutput.additionalContext`.** The same `hookSpecificOutput` envelope that carries `permissionDecision` for PreToolUse also carries a string that gets injected straight into Claude's context. `hookEventName` is required alongside it:
 
@@ -343,7 +343,7 @@ Frontmatter fields:
 - `enabled` (required): `true` / `false` (toggle without deleting).
 - `event` (required): `bash`, `file`, `stop`, `prompt`, `all`.
 - `action` (optional): `warn` (default; show message but allow), `block` (prevent operation or stop session).
-- `pattern` (simple format): regex (Python syntax) matched against `command` (bash) or `new_text` (file).
+- `pattern` (simple format): regex (Python syntax) matched against `command` (bash) or `new_text` (file; Edit and MultiEdit only, see the known gaps below).
 
 What each `event` value actually covers, and which fields it exposes to `conditions`:
 
@@ -352,10 +352,10 @@ What each `event` value actually covers, and which fields it exposes to `conditi
 | `bash` | the Bash tool | `command` |
 | `file` | Edit, Write **and** MultiEdit | `file_path`, `new_text`, `old_text`, `content` |
 | `prompt` | user submits a prompt | does not match, see below |
-| `stop` | agent wants to stop | (no payload fields) |
+| `stop` | agent wants to stop | `transcript` (through `conditions` only) |
 | `all` | all events | as per the firing event |
 
-**Known gaps in the shipped plugin** (read in `core/rule_engine.py`; the prompt and stop gaps confirmed by running them, 2026-12-29). `event: prompt` rules do not match, because the engine reads `user_prompt` and Claude Code sends `prompt`. A `stop` rule with a plain `pattern` does not match either; use `conditions` with `field: transcript`. Regex matching ignores case. A `warn` message is shown to the user, not to Claude. Test every rule once.
+**Known gaps in the shipped plugin** (read in `core/rule_engine.py`; the prompt and stop gaps confirmed by running them, 2026-12-29). `event: prompt` rules do not match, because the engine reads `user_prompt` and Claude Code sends `prompt`. A `stop` rule with a plain `pattern` does not match either; use `conditions` with `field: transcript`. A `file` rule with a plain `pattern`, or with `field: new_text`, does not match the Write tool; use `conditions` with `field: content`, which covers Write, Edit and MultiEdit. Regex matching ignores case. A `warn` message is shown to the user, not to Claude. Test every rule once.
 
 **YAML escaping trap.** An unquoted pattern works as written; a quoted one needs doubled backslashes. `pattern: \s` and `pattern: "\\s"` are both correct, but `pattern: "\s"` silently fails to match. Prefer unquoted patterns.
 
@@ -370,7 +370,7 @@ conditions:
   - field: file_path
     operator: regex_match
     pattern: \.env$
-  - field: new_text
+  - field: content
     operator: contains
     pattern: API_KEY
 ---
@@ -405,6 +405,10 @@ Use full hooks.json when:
 - `subagent-delegation`: SubagentStop hooks pair with the plan-execution loop's BLOCKED handling.
 - `completion-gate`: Stop hooks pair with Layer 3's iron law (no completion claim without fresh evidence; the Stop hook IS the harness-enforced version of that rule).
 - `plan-time-tooling`: chunk-zero settings audit decides which Bash commands need allowlisting; hooks are the harness-side enforcement, settings allowlist is the harness-side permission.
+
+## Prove a hook fires before relying on it
+
+Fire it for real in a throwaway folder: put the hook in `<folder>/.claude/settings.json`, have it write its stdin to a file, and run `claude -p "<prompt>" --setting-sources project` from that folder. Check the file exists and holds the fields you expect. Run a control too (the same hook in a form that should not fire), so a silent pass is not mistaken for proof. For a plugin, `claude plugin validate <dir>` catches a `hooks.json` with no `"hooks"` wrapper without starting a session.
 
 ## Common mistakes
 
