@@ -84,7 +84,7 @@ Returns JSON with prefix objects including utilisation data.
 | Origin | DigitalOcean / NetBox Labs | Network to Code (fork of NetBox) |
 | IPAM | Full IPAM, DCIM, circuits | Full IPAM, DCIM, circuits plus Jobs framework |
 | API style | REST + GraphQL | REST + GraphQL + Jobs API |
-| MCP tools | Read-write via FastMCP | Read-only via the MCP SDK |
+| MCP tools | Read-only | Read-only via the MCP SDK |
 | Use when | Org uses NetBox | Org uses Nautobot |
 
 If the organisation runs both, use both for cross-platform reconciliation.

@@ -2,7 +2,7 @@
 name: author-plugin
 description: Use when authoring or maintaining a Claude Code plugin (the directory bundle that ships skills + commands + agents + hooks + MCP servers + settings as one installable unit). Triggers include "create a Claude Code plugin", "scaffold a plugin", "set up plugin.json", "add a slash command to a plugin", "add a custom agent to a plugin", "wire an MCP server into a plugin", "use ${CLAUDE_PLUGIN_ROOT}", "publish a plugin to a marketplace", "convert these scripts into a plugin", "structure a plugin for distribution". NOT for authoring a single skill on its own (use author-skill); NOT for hook authoring (use author-hook). Covers plugin directory layout, plugin.json manifest, the .claude-plugin/marketplace.json marketplace manifest and /plugin install, component organisation (commands / agents / skills / hooks / .mcp.json / scripts), the ${CLAUDE_PLUGIN_ROOT} portable-path reference, plugin-vs-settings hooks.json format distinction, command frontmatter and namespacing, inline bash execution in commands, agent frontmatter, MCP integration and transport types. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev (plugin-structure + plugin-settings + command-development + agent-development + mcp-integration folded into one skill).
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Author Plugin
@@ -86,10 +86,10 @@ The name follows the kebab-case rule, must be unique across installed plugins, n
 
 Version uses semver (MAJOR.MINOR.PATCH); `docs-versioning` covers the bump policy if the plugin is consumed by pinned downstream projects. The docs give no default. A set `version` keeps users on it until you change it; a missing one only draws a validator warning.
 
-Several fields accept a second shape:
+Some fields have a fixed type, and a type mismatch fails validation:
 
-- `author` also accepts a single string: `"Jane Developer <jane@example.com> (https://janedeveloper.com)"`.
-- `repository` also accepts an object: `{"type": "git", "url": "...", "directory": "packages/plugin-name"}`.
+- `author` is an object (`name` required; `email` and `url` optional), not a string.
+- `repository` is a URL string, not an object.
 - `license` is an SPDX identifier and supports expressions such as `"(MIT OR Apache-2.0)"`.
 - `description` displays in marketplace listings; 50 to 200 characters is the recommended range.
 
@@ -101,7 +101,7 @@ When components live somewhere other than the conventional directory:
 {
   "name": "plugin-name",
   "commands": "./custom-commands",
-  "agents": ["./agents", "./specialised-agents"],
+  "agents": ["./agents/reviewer.md", "./specialised-agents/tester.md"],
   "hooks": "./config/hooks.json",
   "mcpServers": "./.mcp.json"
 }
@@ -145,7 +145,7 @@ Location: `commands/<name>.md`. One markdown file per command. Auto-discovered b
 | Field | Purpose |
 |---|---|
 | `description` | One-line summary shown in `/help`. Defaults to the first line of the command prompt. Keep it under about 60 characters so it displays cleanly. |
-| `allowed-tools` | Scoped tool allowlist for the command run. Supports per-tool scoping, and the scoping is finer than a bare prefix: `Bash(git:*)`, `Bash(git status:*)`, `Bash(git diff:*)`. **Defaults to inheriting the conversation's permissions**, not to all tools. `"*"` grants all tools and is not recommended. |
+| `allowed-tools` | Tools Claude may use without asking while the command runs, e.g. `Bash(git:*)`, `Bash(git status:*)`, `Bash(git diff:*)`. **It pre-approves; it does not restrict.** Unlisted tools can still be called under the user's permission settings, so never rely on it as a sandbox. `"*"` pre-approves everything and is not recommended. |
 | `model` | Pin a specific model for the command (`sonnet` / `opus` / `haiku`). Defaults to the session model. |
 | `argument-hint` | Autocomplete hint shown when the user types `/<name> `. |
 | `disable-model-invocation` | If true, the command can only be invoked by the user typing it. Gates against the LLM programmatically calling it via the `SlashCommand` tool. |
@@ -190,7 +190,7 @@ It composes with positional arguments and `${CLAUDE_PLUGIN_ROOT}`, and requires 
 | `~/.claude/commands/` | `(user)` |
 | `<plugin>/commands/` | `(plugin:<plugin-name>)` |
 
-Subdirectories add a name segment: `.claude/commands/frontend/component.md` is `/frontend:component`. The docs do not say how a subfolder is named for a plugin command, so test it. Commands are the older format; write new ones as skills. Namespace once a plugin ships 5 or more commands (15 or more for project commands), and avoid generic names that collide across plugins (`/test`, `/run`).
+Subdirectories add a name segment: `.claude/commands/frontend/component.md` is `/frontend:component`. A plugin command in a subfolder is `/<plugin>:<subfolder>:<name>` (tested 2026-12-29). Commands are the older format; write new ones as skills. Namespace once a plugin ships 5 or more commands (15 or more for project commands), and avoid generic names that collide across plugins (`/test`, `/run`).
 
 ### Agents (subagent definitions)
 
@@ -262,8 +262,8 @@ Four server transports, each with its own auth pattern:
 | Transport | Where the server runs | Auth pattern | Best for |
 |---|---|---|---|
 | `stdio` | Local subprocess the plugin spawns | Env vars in the launch command (read by the server process) | Self-contained CLIs, local tooling, anything the plugin ships in `scripts/`. |
-| `sse` | Remote host (server-sent events) | OAuth handled by the harness; user signs in once | Hosted SaaS (Asana, Linear, Notion). The harness owns the token lifecycle. |
-| `http` | Remote host (REST over HTTP) | Bearer token via `headers` field | Self-hosted services with a token-based API. |
+| `sse` | Remote host (server-sent events). **Deprecated** | OAuth or headers | Only a service that offers nothing else. |
+| `http` | Remote host (streamable HTTP) | OAuth (user signs in via `/mcp`) or a token in `headers` | Hosted SaaS and self-hosted services. The default for remote servers. |
 | `ws` | Remote host (bidirectional) | Token in connection URL or headers | Real-time backends; rare in plugin authoring. |
 
 The WebSocket type value is the literal string `"ws"`. Writing `"websocket"` produces an invalid `.mcp.json`.
@@ -281,14 +281,14 @@ stdio example (plugin-bundled subprocess):
 }
 ```
 
-SSE example (hosted service):
+HTTP example (hosted service). A remote entry needs `type`; a `url` without one is a configuration error:
 
 ```json
 {
   "mcpServers": {
-    "asana": {
-      "type": "sse",
-      "url": "https://mcp.asana.com/sse"
+    "my-service": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp"
     }
   }
 }
@@ -317,7 +317,7 @@ This is the credential-passing surface, so it follows `secrets-hygiene`: referen
 
 **MCP tool naming convention.** The harness auto-prefixes tools served by a plugin's MCP server as `mcp__plugin_<plugin-name>_<server-name>__<tool-name>`. Note that the tool segment keeps the server's own prefix, so a plugin `asana` with server `asana` serving `asana_create_task` resolves to `mcp__plugin_asana_asana__asana_create_task`. Use this exact form in command frontmatter `allowed-tools` to pre-allow a specific MCP tool (avoids the per-call permission prompt). A wildcard (`["mcp__plugin_asana_asana__*"]`) works but name specific tools instead.
 
-Servers connect lazily on first tool use, not eagerly at session start, so bundling an MCP server does not by itself add session-start cost.
+Plugin MCP servers connect automatically at session start, so every bundled server costs start-up time and, for stdio, a running process. Tool definitions are deferred by tool search by default, so the context cost is mostly tool names and server instructions (unless `alwaysLoad` is set).
 
 `/mcp` lists all connected servers, including plugin-provided ones.
 
@@ -330,6 +330,8 @@ Bash scripts in `scripts/` should follow `bash-defensive` (strict mode, traps, S
 ## Per-project plugin settings
 
 Plugins that need user-configurable behaviour (per-project credentials, feature flags, custom thresholds) read settings from `.claude/<plugin-name>.local.md` in the project root. The file uses YAML frontmatter for structured config and a markdown body for free-form notes.
+
+**Ask for user values with `userConfig` first.** A `userConfig` block in `plugin.json` makes Claude Code prompt for each value when the plugin is enabled. Each option needs `type`, `title` and `description`; `"sensitive": true` keeps a secret in the credential store instead of `settings.json`. Reference it as `${user_config.KEY}` in MCP config, or read `CLAUDE_PLUGIN_OPTION_<KEY>` in a hook (shell-form hook commands reject `${user_config.*}`). Use the `.local.md` pattern below for per-project settings or free-form notes.
 
 Convention:
 
@@ -426,7 +428,7 @@ Per entry: `name`, `description`, `source` (a path relative to the marketplace r
 
 Users install with `/plugin install <plugin>@<marketplace-name>`, for example `/plugin install plugin-dev@claude-code-marketplace`.
 
-**Testing before you publish:** `cc --plugin-dir /path/to/plugin` loads a plugin straight from disk, so you can exercise it without a marketplace at all.
+**Testing before you publish:** `claude plugin validate /path/to/plugin` checks the manifest and component paths, and `claude --plugin-dir /path/to/plugin` loads the plugin straight from disk, without a marketplace.
 
 The vault's `consumer-rollout` skill applies if the plugin has downstream consumers that pin specific versions.
 
@@ -462,7 +464,7 @@ The vault's `consumer-rollout` skill applies if the plugin has downstream consum
 - A bundled file referenced by an absolute or cwd-relative path in a hook or MCP command instead of `${CLAUDE_PLUGIN_ROOT}/...`. (Manifest component paths are different: they must start with `./`.)
 - A plugin that bundles a hook handler that lives in the user's `~/.claude/settings.json` (wrong file; that's what `update-config` is for).
 - A plugin name with spaces, capitals, or special characters (kebab-case violation).
-- A plugin that bundles a large MCP server whose tool definitions the user pays for on every session. Connection itself is lazy (first tool use, not session start), so the cost is the exposed tool surface rather than the connect; keep that surface small and justified.
+- A plugin that bundles MCP servers its users do not need. Each one connects at session start; tool definitions are deferred by default, but `alwaysLoad` puts them into context every session.
 - A command body calling `` !`command` `` without a matching `Bash(...)` entry in `allowed-tools`.
 - Five or more commands in one plugin with no namespacing, or a generic command name (`/test`, `/run`) likely to collide across plugins.
 - A plugin without a CHANGELOG when downstream consumers pin specific versions.

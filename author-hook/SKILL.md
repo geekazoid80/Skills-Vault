@@ -2,7 +2,7 @@
 name: author-hook
 description: Use when authoring or maintaining a Claude Code hook (event-driven automation that runs on PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact, or Notification events). Triggers include "create a hook", "add a PreToolUse / PostToolUse / Stop hook", "validate tool use", "block dangerous commands", "load context on session start", "automate this on every Y", "set up event-driven automation", "use ${CLAUDE_PLUGIN_ROOT}". Distinguishes prompt-based hooks (LLM-driven; recommended for context-aware decisions) from command hooks (bash-driven; for fast deterministic checks). Covers all 9 event types, the plugin-vs-settings hooks.json format distinction, the input / output JSON contracts (stdin / hookSpecificOutput), exit codes (0 success, 2 blocking error), the matcher field, the $CLAUDE_ENV_FILE persistence trick for SessionStart, and the hookify lightweight rule format. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev/skills/hook-development plus anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Author Hook
@@ -232,7 +232,7 @@ Hooks receive JSON via stdin with common fields:
   "session_id": "abc123",
   "transcript_path": "/path/to/transcript.txt",
   "cwd": "/current/working/dir",
-  "permission_mode": "ask|allow",
+  "permission_mode": "default",
   "hook_event_name": "PreToolUse"
 }
 ```
@@ -241,7 +241,7 @@ Plus event-specific fields:
 
 - `PreToolUse`: `tool_name`, `tool_input`. `PostToolUse` adds `tool_response`.
 - `UserPromptSubmit`: `prompt`.
-- `Stop` / `SubagentStop`: check the hooks reference for the current fields.
+- `Stop`: `stop_hook_active`, `last_assistant_message`, `background_tasks`, `session_crons`.
 
 Command hooks read these fields from stdin JSON. Prompt hooks receive the same JSON through `$ARGUMENTS`.
 
@@ -355,7 +355,7 @@ What each `event` value actually covers, and which fields it exposes to `conditi
 | `stop` | agent wants to stop | (no payload fields) |
 | `all` | all events | as per the firing event |
 
-**Known gaps in the shipped plugin** (from reading `core/rule_engine.py`, not run). `event: prompt` rules do not match, because the engine reads `user_prompt` and Claude Code sends `prompt`. A `stop` rule with a plain `pattern` does not match either; use `conditions` with `field: transcript`. Regex matching ignores case. A `warn` message is shown to the user, not to Claude. Test every rule once.
+**Known gaps in the shipped plugin** (read in `core/rule_engine.py`; the prompt and stop gaps confirmed by running them, 2026-12-29). `event: prompt` rules do not match, because the engine reads `user_prompt` and Claude Code sends `prompt`. A `stop` rule with a plain `pattern` does not match either; use `conditions` with `field: transcript`. Regex matching ignores case. A `warn` message is shown to the user, not to Claude. Test every rule once.
 
 **YAML escaping trap.** An unquoted pattern works as written; a quoted one needs doubled backslashes. `pattern: \s` and `pattern: "\\s"` are both correct, but `pattern: "\s"` silently fails to match. Prefer unquoted patterns.
 

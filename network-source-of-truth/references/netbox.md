@@ -4,7 +4,7 @@ NetBox is a data-centre infrastructure resource model (DCIM) and IP address mana
 
 ## Golden rule
 
-NetBox is READ-WRITE. The MCP server has full API access to create and update devices, IPs, interfaces, VLANs, prefixes, and cables. During reconciliation, however, discrepancies are reported and ticketed first; they are NEVER auto-corrected without explicit human approval.
+The `netbox-mcp-server` is READ-ONLY: it reads devices, IPs, interfaces, VLANs, prefixes and cables, and cannot create or update them. Make changes through NetBox's own UI or REST API, with approval.
 
 NetBox is the intended state. If reality differs from NetBox, either the network is wrong (the device drifted) or NetBox needs updating (the model is stale). Deciding which is a human judgement, so the workflow stops at "reported and ticketed" until a person signs off the correction.
 
@@ -25,17 +25,17 @@ The object types most relevant to reconciliation, and the fields each carries:
 
 | Object type | Key fields |
 |---|---|
-| `dcim.devices` | name, role, platform, site, status |
-| `dcim.interfaces` | name, type, enabled, MAC, MTU, mode (access / tagged), untagged_vlan, tagged_vlans |
-| `ipam.ip-addresses` | address (CIDR), assigned_object, status, role |
-| `dcim.cables` | A-side termination, B-side termination, type, length |
-| `ipam.vlans` | vid, name, site, tenant, status |
-| `ipam.prefixes` | prefix (CIDR), VRF, site, status |
-| `dcim.sites` | name, region, physical_address |
+| `dcim.device` | name, role, platform, site, status |
+| `dcim.interface` | name, type, enabled, MAC, MTU, mode (access / tagged), untagged_vlan, tagged_vlans |
+| `ipam.ipaddress` | address (CIDR), assigned_object, status, role |
+| `dcim.cable` | A-side termination, B-side termination, type, length |
+| `ipam.vlan` | vid, name, site, tenant, status |
+| `ipam.prefix` | prefix (CIDR), VRF, site, status |
+| `dcim.site` | name, region, physical_address |
 
 ## Changelog audit
 
-After a reconciliation pass, check the NetBox changelogs to understand when the source of truth was last updated. Call `netbox_get_changelogs` with filters such as `object_type=dcim.interface` and `limit=20`.
+After a reconciliation pass, check the NetBox changelogs to understand when the source of truth was last updated. Call `netbox_get_changelogs` with filters such as `{"changed_object_id": 123, "limit": 20}`. To narrow by type, add `changed_object_type_id`, which takes the numeric ContentType ID from your NetBox instance, not a string such as `dcim.interface`.
 
 The changelog answers a question the bare diff cannot: is a discrepancy due to a recent device change (the device drifted away from a correct model) or stale NetBox data (NetBox was never updated to match a deliberate network change)? A recent changelog entry on the affected object points toward NetBox being current and the device having drifted; a long-untouched object with a mismatch points toward stale NetBox data. This steers the correction toward fixing the device or updating the model.
 
