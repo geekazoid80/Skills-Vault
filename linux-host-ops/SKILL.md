@@ -346,6 +346,12 @@ sudo cat /home/alice/.ssh/authorized_keys
 sudo grep "" /home/*/.ssh/authorized_keys 2>/dev/null
 ```
 
+**Testing a key you just added (a wrong test reads as "the host refused it"):**
+
+- A key file with a non-default name is not offered by a bare `ssh`. Test with `-i <key> -o IdentitiesOnly=yes -o BatchMode=yes`.
+- Under `BatchMode`, `Host key verification failed` is about the server's host key, not your user key. Check the host key, then retry.
+- A login test needs a control. Run the same request with no credential first; if that also succeeds, the test proves nothing.
+
 Cross-reference: SSH keys ARE credentials. Per `secrets-hygiene`, never paste the private key into prose / commits / chat; manage via the secret store. Public keys are fine to track.
 
 ## Disk / filesystem
