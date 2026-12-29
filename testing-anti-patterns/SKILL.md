@@ -2,7 +2,7 @@
 name: testing-anti-patterns
 description: "Use when writing or reviewing tests, adding mocks or deciding if a test is worth writing: flaky test, should I mock, mocking strategy, integration vs unit, huge test setup, test breaks on refactor, change detector, test passes but the bug shipped, mutation testing, testing a script, prompt or skill, test-only method in a production class. Covers mock misuse, incomplete mocks and tests as afterthought. For test-first workflow and tautological tests use `tdd`."
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Testing Anti-Patterns
@@ -387,6 +387,8 @@ A rule that already runs against real records (a name match, a filter, a validat
 - **Give fixtures distinct values for distinct fields.** A fixture whose short name and full name are the same string cannot tell which one the code compared.
 
 Origin, 2026-12-23: a name comparison was switched from one field to another and checked against the rows it had been rejecting. Across all 75 rows the rejections went from 13 to 62. Every test passed, because each fixture person had one name.
+
+**A before-and-after test with nothing to change still passes.** Count the matches in real data first, and capture live data before writing the fix. A rewrite rule tested on a page that holds none of its targets reports success and proves nothing.
 
 ## Quick Reference
 

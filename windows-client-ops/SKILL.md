@@ -3,7 +3,7 @@ name: windows-client-ops
 description: "Use when administering or troubleshooting Windows 10 or 11 desktops, such as Intune enrolment, Autopilot, update rings, Windows Update for Business, Delivery Optimisation, BitLocker recovery key, Windows Hello, ASR settings, SFC/DISM, driver code 43, event 4101, winget, MSIX, LTSC, TPM 2.0, Windows 10 end of support, ESU. Not for Server (`windows-server-ops`), Defender for Endpoint tenant or EDR (`defender-for-endpoint`), Action1 (`action1-patch-management`), macOS or OS choice."
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Windows client operations
@@ -97,6 +97,7 @@ Microsoft Defender Antivirus provides real-time and cloud-delivered protection a
 8. Windows 11 version pinned past its end of support date.
 9. Group Policy and Intune both setting the same thing.
 10. LTSC chosen for general knowledge workers.
+- **An empty `AutoConfigURL` does not mean there is no proxy script.** A PAC can arrive by DHCP option 252 with only auto-detect ticked. Ask WinHTTP for the detected URL (`WinHttpDetectAutoProxyConfigUrl`) before saying none is in use.
 
 ## Red flags
 

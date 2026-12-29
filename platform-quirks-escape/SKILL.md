@@ -2,7 +2,7 @@
 name: platform-quirks-escape
 description: "Use before writing a script that must run on more than one of macOS, Linux and Windows, or that a team shares across machines: walk folders, rename or edit files, repo tooling. Also bash 3.2, declare -A, mapfile, BSD versus GNU sed, sed -i failing on Mac, PowerShell or WSL quoting, a backslash halved in a heredoc. Says to write it in Python instead of patching Bash. Load alongside `bash-defensive`. Not for CI YAML one-liners."
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Platform-Quirks Escape
@@ -80,6 +80,10 @@ Each of these produced a real failure when work moved between macOS and Windows 
 7. **Test the OS-specific branch without the OS.** Read the platform and the tools present from environment variables a test can set, stub any installer, and run the new tests against the old code to prove they fail there.
 8. **A Python heredoc sent through an agent's Windows Bash tool halved backslashes** (observed 2026-11-27): a `\n` inside a string literal arrived as a real newline and broke the script. Do not trust a heredoc for Python that contains backslashes. Write the script with the file-writing tool and run the file, or build the character with `chr(10)`, and run `ast.parse` over the file before executing it (that check caught this one).
 9. **Keep a reusable one-off script until its task set is done.** A move, probe or refresh script deleted after its first use had to be written again for the next item; keep it in the session scratch area, list it on the task it serves, and remove it at the end.
+
+### Python `text=True` uses the machine's code page
+
+`subprocess` with `text=True` decodes with the system's own code page (gbk on some Windows machines), so non-ASCII output raises an error. Set `encoding="utf-8"`. A check that skips on error will then pass without having checked anything, so make it fail loudly.
 
 ## When to Reach for Python by Default
 
