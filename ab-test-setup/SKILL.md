@@ -1,8 +1,8 @@
 ---
 name: ab-test-setup
-description: When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. Also use when the user mentions "A/B test," "split test," "experiment," "test this change," "variant copy," "multivariate test," "hypothesis," "should I test this," "which version is better," "test two versions," "statistical significance," "how long should I run this test," "growth experiments," "experiment velocity," "experiment backlog," "ICE score," "experimentation program," or "experiment playbook." Use this whenever someone is comparing two approaches and wants to measure which performs better, or when they want to build a systematic experimentation practice. For copywriting variant copy, see copywriting. For customer-research informing test hypotheses, see customer-research.
+description: "Use when planning, designing or running an A/B test, split test, multivariate test or growth experiment: hypothesis, variant copy, \"which version is better\", statistical significance, how long to run the test, ICE score, experiment backlog, playbook or experimentation programme. Also when comparing two approaches and wanting to measure which performs better. For writing variant copy use `copywriting`; for research informing hypotheses use `customer-research`."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 ---
 
 # A/B Test Setup
@@ -353,3 +353,7 @@ Over time, your playbook becomes a library of proven growth patterns specific to
 - `seo-audit`: page-level performance issues surfaced in audit are testable; "page is slow" is a structural fix, but "CTA placement after fold" is a hypothesis worth testing.
 - `competitor-profiling`: competitor messaging patterns that consistently appear in their high-traffic pages are worth testing against your control.
 - `humanise-comms`: when test variants involve customer-facing copy (email, landing-page, in-product), apply vault voice discipline to both control and variant so the test isolates the message, not the writing quality.
+
+## Scope notes (moved from the description)
+
+When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. Also use when the user mentions "A/B test," "split test," "experiment," "test this change," "variant copy," "multivariate test," "hypothesis," "should I test this," "which version is better," "test two versions," "statistical significance," "how long should I run this test," "growth experiments," "experiment velocity," "experiment backlog," "ICE score," "experimentation program," or "experiment playbook." Use this whenever someone is comparing two approaches and wants to measure which performs better, or when they want to build a systematic experimentation practice. For copywriting variant copy, see copywriting. For customer-research informing test hypotheses, see customer-research.

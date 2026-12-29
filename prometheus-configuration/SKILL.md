@@ -1,9 +1,9 @@
 ---
 name: prometheus-configuration
-description: "When the user mentions Prometheus setup, metric scraping, recording rules, alert rules, AlertManager, service discovery, \"scrape config,\" \"promtool,\" \"rate(http_requests_total[5m]),\" \"p95 latency from a histogram,\" or wants to configure metric collection / monitoring infrastructure / alerting pipelines. Also use when the user mentions Thanos / Cortex / Mimir for long-term storage, federation, multi-cluster Prometheus, or \"why isn't this target showing up in /targets.\" For distributed tracing setup, see distributed-tracing. For dashboard visualisation, see grafana-dashboards. For SLO definition and burn-rate alerts, see slo-implementation. For runbook integration with alert annotations, see oncall-runbooks. Advanced references (load on demand): promql-deep-dive (vector matching, aggregation operators, histogram_quantile, classic vs native histograms in 3.x, subqueries, query recipes), long-term-storage-and-ha (Thanos / Mimir, federation, remote_write / remote_read, HA pairs and dedup, retention and downsampling). Additional triggers: 'promql', 'histogram_quantile', 'native histograms', 'vector matching', 'group_left', 'thanos', 'mimir', 'federation', 'remote_write', 'ha prometheus', 'prometheus mcp'. Customised from chrishuffman5/domain-expert/plugins/monitoring/skills/prometheus (MIT) and netclaw prometheus-monitoring (Apache-2.0)."
+description: "Use when setting up or troubleshooting Prometheus metric collection and alerting, such as scrape config, service discovery, target not showing in /targets, recording and alert rules, AlertManager, promtool, PromQL, histogram_quantile, p95 latency, native histograms, group_left, Thanos, Mimir, Cortex, federation, remote_write, HA pairs. Not for tracing (`distributed-tracing`), dashboards (`grafana-dashboards`), SLOs and burn rate (`slo-implementation`) or runbooks (`oncall-runbooks`)."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Prometheus Configuration
@@ -423,3 +423,7 @@ The body covers setup, scraping, recording and alert rules, and validation. For 
 - `slo-implementation`: SLOs derived from recording rules (success-rate, latency); burn-rate alerts piggyback on Prometheus alert rules.
 - `oncall-runbooks`: every alert should have a `runbook_url` annotation pointing at the runbook entry for that alert.
 - `systematic-debugging`: metrics are a Phase 1 fast pass/fail signal; if a metric is non-deterministic, raise the scrape interval or the reproduction rate before chasing the signal.
+
+## Scope notes (moved from the description)
+
+When the user mentions Prometheus setup, metric scraping, recording rules, alert rules, AlertManager, service discovery, "scrape config," "promtool," "rate(http_requests_total[5m])," "p95 latency from a histogram," or wants to configure metric collection / monitoring infrastructure / alerting pipelines. Also use when the user mentions Thanos / Cortex / Mimir for long-term storage, federation, multi-cluster Prometheus, or "why isn't this target showing up in /targets." For distributed tracing setup, see distributed-tracing. For dashboard visualisation, see grafana-dashboards. For SLO definition and burn-rate alerts, see slo-implementation. For runbook integration with alert annotations, see oncall-runbooks. Advanced references (load on demand): promql-deep-dive (vector matching, aggregation operators, histogram_quantile, classic vs native histograms in 3.x, subqueries, query recipes), long-term-storage-and-ha (Thanos / Mimir, federation, remote_write / remote_read, HA pairs and dedup, retention and downsampling). Additional triggers: 'promql', 'histogram_quantile', 'native histograms', 'vector matching', 'group_left', 'thanos', 'mimir', 'federation', 'remote_write', 'ha prometheus', 'prometheus mcp'. Customised from chrishuffman5/domain-expert/plugins/monitoring/skills/prometheus (MIT) and netclaw prometheus-monitoring (Apache-2.0).

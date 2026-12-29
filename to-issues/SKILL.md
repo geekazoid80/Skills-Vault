@@ -1,8 +1,8 @@
 ---
 name: to-issues
-description: When the user wants to break a plan, spec, or PRD into independently-implementable issues on a project issue tracker using vertical slices (tracer bullets). Also use when the user mentions "convert this plan into issues," "break this down into tickets," "draft vertical slices," "tracer bullet issues," "create implementation tickets," "split into AFK / HITL work items," "publish these slices to GitHub / Linear / Jira," or "make issues from this spec." Use this whenever someone wants to turn a written plan into a queue of independently-grabbable work items. For drafting the PRD that becomes the source for slicing, see to-prd. For triaging issues once they exist on the tracker, see triage.
+description: "Use when breaking a plan, spec or PRD into independently implementable issues on a project tracker using vertical slices (tracer bullets). Triggers include convert this plan into issues, break this down into tickets, draft vertical slices, tracer bullet issues, implementation tickets, AFK / HITL work items, publish slices to GitHub, Linear or Jira, make issues from this spec. Not for drafting the PRD (use `to-prd`) or triaging existing issues (use `triage`)."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # To Issues
@@ -107,3 +107,7 @@ Do NOT close or modify any parent issue.
 - `systematic-debugging`: if a slice is a bug fix, run the diagnosis loop first to know the correct seam for the regression test.
 - `improve-codebase-architecture`: if vertical slicing keeps revealing tangled coupling, the codebase architecture may need work before further slicing pays off.
 - `subagent-delegation`: AFK slices that are large enough are good candidates for delegation; HITL slices stay in the main conversation.
+
+## Scope notes (moved from the description)
+
+When the user wants to break a plan, spec, or PRD into independently-implementable issues on a project issue tracker using vertical slices (tracer bullets). Also use when the user mentions "convert this plan into issues," "break this down into tickets," "draft vertical slices," "tracer bullet issues," "create implementation tickets," "split into AFK / HITL work items," "publish these slices to GitHub / Linear / Jira," or "make issues from this spec." Use this whenever someone wants to turn a written plan into a queue of independently-grabbable work items. For drafting the PRD that becomes the source for slicing, see to-prd. For triaging issues once they exist on the tracker, see triage.

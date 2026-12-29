@@ -1,8 +1,8 @@
 ---
 name: setup-pre-commit
-description: "Use when adding or hardening git pre-commit hooks on a repository so that staged-file format / lint and full-repo typecheck / test gate every commit. Triggers include \"set up pre-commit\", \"add commit hooks\", \"gate commits with formatting and tests\", \"husky\", \"lint-staged\", \"pre-commit framework\", \"format and lint before commit\", \"set up pre-commit-config.yaml\", \"add prettier hook\", \"add ruff hook\", \"add ansible-lint hook\", \"wire shellcheck into pre-commit\", \"stop bad commits landing\". Stack-neutral: detects JS/TS, Python, Ansible, shell, or markdown-only repos and lays down the appropriate recipe (Husky + lint-staged for JS/TS; the Yelp `pre-commit` framework for everything else). NOT for Claude Code session hooks (see `author-hook`, which covers `.claude/settings.json` hook events; entirely different concept despite the shared word). JS/TS recipe originally lifted from `mattpocock/skills` (`setup-pre-commit`, removed upstream on 2026-12-14), broadened with Python / Ansible / shell / markdown recipes authored from each tool's public docs."
+description: "Use when adding or hardening git pre-commit hooks so format, lint, typecheck and tests gate every commit (JS/TS, Python, Ansible, shell or markdown repos). Triggers include set up pre-commit, husky, lint-staged, pre-commit framework, .pre-commit-config.yaml, add prettier, ruff, ansible-lint or shellcheck hook, stop bad commits landing. Not for Claude Code session hooks in .claude/settings.json (use `author-hook`)."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Setup Pre-Commit
@@ -385,3 +385,7 @@ pre-commit install
 ## Bottom line
 
 Stage-file step for speed, full-repo step for safety, both fast enough that nobody reaches for `--no-verify`. JS/TS uses Husky + lint-staged; everything else uses the `pre-commit` framework. The recipe shape is the same across stacks; only the tools change. Pin every tool version; mirror CI; refuse the bypass.
+
+## Scope notes (moved from the description)
+
+Use when adding or hardening git pre-commit hooks on a repository so that staged-file format / lint and full-repo typecheck / test gate every commit. Triggers include "set up pre-commit", "add commit hooks", "gate commits with formatting and tests", "husky", "lint-staged", "pre-commit framework", "format and lint before commit", "set up pre-commit-config.yaml", "add prettier hook", "add ruff hook", "add ansible-lint hook", "wire shellcheck into pre-commit", "stop bad commits landing". Stack-neutral: detects JS/TS, Python, Ansible, shell, or markdown-only repos and lays down the appropriate recipe (Husky + lint-staged for JS/TS; the Yelp `pre-commit` framework for everything else). NOT for Claude Code session hooks (see `author-hook`, which covers `.claude/settings.json` hook events; entirely different concept despite the shared word). JS/TS recipe originally lifted from `mattpocock/skills` (`setup-pre-commit`, removed upstream on 2026-12-14), broadened with Python / Ansible / shell / markdown recipes authored from each tool's public docs.

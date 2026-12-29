@@ -1,9 +1,9 @@
 ---
 name: config-management
-description: "Use for network device configuration assurance on Cisco (IOS-XE / NX-OS), Juniper (JunOS) and Arista (EOS): config backup and archive freshness, running versus startup comparison, golden-config baselines, section-by-section drift detection, required and forbidden pattern compliance, and drift remediation guidance. Triggers include \"config drift\", \"golden config\", \"configuration backup\", \"config archive\", \"unsaved changes\", \"running vs startup\", \"unauthorised change\", \"config compliance audit\", \"required and forbidden config patterns\", \"telnet or SNMPv2 still enabled\", \"configure replace\", \"JunOS rollback\", \"config diff noise\", \"normalise config before diff\". Ongoing assurance, not a single change event. NOT for the before-and-after verification of one change window (change-verification), NOT for pyATS test and rollback code (pyats-network-automation), NOT for reconciling devices against a NetBox or Nautobot record (network-source-of-truth), NOT for firewall rulebase hygiene (acl-rule-analysis and the firewall audit skills)."
+description: "Use when checking network device config drift and compliance on Cisco IOS-XE or NX-OS, Juniper JunOS or Arista EOS, including golden config, backup and archive freshness, running vs startup, unsaved changes, unauthorised change, telnet or SNMPv2 still enabled, configure replace, JunOS rollback, config diff noise. Not for one change window (use `change-verification`), pyATS code (`pyats-network-automation`), NetBox or Nautobot reconciliation (`network-source-of-truth`) or firewall rulebases (`acl-rule-analysis`)."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Configuration management
@@ -305,3 +305,7 @@ Collect, compare, grade, then act. Normalise before you diff, grade by section s
 ## Provenance
 
 Re-authored from the Apache-2.0 `config-management` skill in `vahagn-madatyan/netsec-skills-suite`. Upstream persona, safety-tier and tool-dependency metadata removed; vendor commands, thresholds, decision trees and compliance rule set kept; secrets handling and cross-references added for this vault.
+
+## Scope notes (moved from the description)
+
+Use for network device configuration assurance on Cisco (IOS-XE / NX-OS), Juniper (JunOS) and Arista (EOS): config backup and archive freshness, running versus startup comparison, golden-config baselines, section-by-section drift detection, required and forbidden pattern compliance, and drift remediation guidance. Triggers include "config drift", "golden config", "configuration backup", "config archive", "unsaved changes", "running vs startup", "unauthorised change", "config compliance audit", "required and forbidden config patterns", "telnet or SNMPv2 still enabled", "configure replace", "JunOS rollback", "config diff noise", "normalise config before diff". Ongoing assurance, not a single change event. NOT for the before-and-after verification of one change window (change-verification), NOT for pyATS test and rollback code (pyats-network-automation), NOT for reconciling devices against a NetBox or Nautobot record (network-source-of-truth), NOT for firewall rulebase hygiene (acl-rule-analysis and the firewall audit skills).

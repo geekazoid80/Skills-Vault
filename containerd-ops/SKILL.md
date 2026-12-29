@@ -1,9 +1,9 @@
 ---
 name: containerd-ops
-description: "containerd operations for Linux and Kubernetes nodes: CRI configuration for the kubelet (config.toml v3, sandbox_image, SystemdCgroup, runtime classes for runc, Kata, gVisor), snapshotters (overlayfs, stargz and nydus lazy pulling, btrfs, zfs), containerd namespaces (moby vs k8s.io vs default), the NRI plugin framework, registry mirror config via certs.d, garbage collection and leases, and the nerdctl, ctr, and crictl CLIs. WHEN: containerd, nerdctl, ctr, crictl, CRI, snapshotter, overlayfs, stargz, nydus, NRI, config.toml, SystemdCgroup, sandbox_image, containerd namespace, k8s.io namespace, registry mirror certs.d, containerd 2.x, dockershim removal, Kubernetes CRI node config. Do NOT use for: choosing a container runtime or comparing containerd vs Docker (container-runtime-selection); Docker or Podman engine operations (docker-ops, podman-ops); Kubernetes cluster operations and orchestrator-level CRI choice (container-orchestration-selection); container or Kubernetes security, image signing and supply chain (container-security); building images at scale or CI/CD pipelines (cicd-platforms-ops); metrics dashboards and alerting (prometheus-configuration, grafana-dashboards)."
+description: "Use when operating containerd on Linux or Kubernetes nodes: config.toml v3, CRI for the kubelet, SystemdCgroup, sandbox_image, runtime classes (runc, Kata, gVisor), snapshotters (overlayfs, stargz, nydus), namespaces (moby, k8s.io), NRI, certs.d registry mirror, garbage collection, nerdctl, ctr, crictl, containerd 2.x, dockershim removal. Not for choosing a runtime (`container-runtime-selection`), Docker or Podman (`docker-ops`, `podman-ops`), image security (`container-security`) or CI builds (`cicd-platforms-ops`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # containerd operations
@@ -232,3 +232,7 @@ Content lives under `/var/lib/containerd/io.containerd.content.v1.content/blobs/
 ## Bottom line
 
 containerd is a low-level, plugin-based daemon with a content store, a metadata store, snapshotters, and a shim per container; it is the standard Kubernetes CRI and has no builder of its own. On a node, get `version = 3` and `SystemdCgroup = true` right or the node fails, keep registry mirrors in `certs.d`, and always name the containerd namespace so you are not fooled by empty results. Pick overlayfs unless a filesystem or a lazy-pull need says otherwise, and pick the CLI by layer: nerdctl for people, ctr for debugging, crictl for the CRI. Bring the runtime choice from `container-runtime-selection`, send builds to external BuildKit, and route security, orchestration, and dashboards to the siblings that own them.
+
+## Scope notes (moved from the description)
+
+containerd operations for Linux and Kubernetes nodes: CRI configuration for the kubelet (config.toml v3, sandbox_image, SystemdCgroup, runtime classes for runc, Kata, gVisor), snapshotters (overlayfs, stargz and nydus lazy pulling, btrfs, zfs), containerd namespaces (moby vs k8s.io vs default), the NRI plugin framework, registry mirror config via certs.d, garbage collection and leases, and the nerdctl, ctr, and crictl CLIs. WHEN: containerd, nerdctl, ctr, crictl, CRI, snapshotter, overlayfs, stargz, nydus, NRI, config.toml, SystemdCgroup, sandbox_image, containerd namespace, k8s.io namespace, registry mirror certs.d, containerd 2.x, dockershim removal, Kubernetes CRI node config. Do NOT use for: choosing a container runtime or comparing containerd vs Docker (container-runtime-selection); Docker or Podman engine operations (docker-ops, podman-ops); Kubernetes cluster operations and orchestrator-level CRI choice (container-orchestration-selection); container or Kubernetes security, image signing and supply chain (container-security); building images at scale or CI/CD pipelines (cicd-platforms-ops); metrics dashboards and alerting (prometheus-configuration, grafana-dashboards).

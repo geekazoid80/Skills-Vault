@@ -1,8 +1,8 @@
 ---
 name: competitor-alternatives
-description: "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' 'competitive landing pages,' 'how do we compare to X,' 'battle card,' or 'competitor teardown.' Use this for any content that positions your product against competitors. Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. For sales-specific competitor docs, see sales-enablement. For competitor research from URLs, see competitor-profiling."
+description: "Use when creating competitor comparison or alternative pages for SEO and sales enablement: alternative page, vs page, comparison page, [Product] vs [Product], [Product] alternative, competitive landing page, how do we compare to X, battle card, competitor teardown, or any content positioning your product against competitors. Not for sales-specific competitor docs (use `sales-enablement`) or researching competitors from their URLs (use `competitor-profiling`)."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 ---
 
 # Competitor & Alternative Pages
@@ -260,3 +260,7 @@ Recommended pages to create with priority order based on search volume.
 - `pricing-strategy`: pricing-tier comparison sections are only as honest as the pricing strategy underneath; if your pricing changes, every comparison page must follow.
 - `marketing-psychology`: anchoring (price tier ordering), framing (who-it's-for sections), social proof (switcher testimonials) all apply directly.
 - `humanise-comms`: voice discipline for the prose blocks; comparison pages live or die on the "honest, evaluative peer" tone.
+
+## Scope notes (moved from the description)
+
+When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' 'competitive landing pages,' 'how do we compare to X,' 'battle card,' or 'competitor teardown.' Use this for any content that positions your product against competitors. Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. For sales-specific competitor docs, see sales-enablement. For competitor research from URLs, see competitor-profiling.

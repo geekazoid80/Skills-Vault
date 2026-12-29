@@ -1,8 +1,8 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, unexpected behaviour, network outage, deploy failure, vendor integration glitch, or system-level anomaly, BEFORE proposing fixes. Triggers include "this is broken", "the deploy failed", "the API is returning 500s", "the cron didn't fire", "the LXC won't boot", "the firewall is dropping packets", "the OIDC handshake is failing", "logins are slow", "the migration crashed". Enforces the iron law NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST. Walks the four phases (root-cause investigation; pattern analysis; hypothesis and minimal test; implementation with single fix), with explicit guidance on building a fast deterministic pass/fail signal as the foundation of Phase 1. Covers code, sysadmin, network, vendor, and infra failure modes; widens the upstream's code-only examples into the broader operational surface (package or kernel updates, config drift, firmware change, vendor side-effect, certificate rotation, DNS hiccup). Localised customisation of obra/superpowers/skills/systematic-debugging with pass/fail-signal framing folded in from mattpocock/skills/engineering/diagnose.
+description: "Use when hitting any bug, test failure, outage, deploy failure or odd behaviour in code, hosts, network, vendor or infra, BEFORE proposing fixes: this is broken, the deploy failed, API returning 500s, cron didn't fire, LXC won't boot, firewall dropping packets, OIDC handshake failing, logins are slow, migration crashed. Iron law: NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST. Start with a fast, deterministic pass/fail signal."
 metadata:
-  version: 2.2.0
+  version: 2.3.0
 ---
 
 # Systematic Debugging
@@ -339,3 +339,7 @@ If systematic investigation reveals the issue is truly environmental, timing-dep
 ## Bottom Line
 
 No fixes without root cause. Four phases, in order. Test minimally, fix once, verify end-to-end. Three failed fixes is a signal about the architecture, not the next attempt. The same loop applies whether the failure is in code, on a host, on the network, or at a vendor.
+
+## Scope notes (moved from the description)
+
+Use when encountering any bug, test failure, unexpected behaviour, network outage, deploy failure, vendor integration glitch, or system-level anomaly, BEFORE proposing fixes. Triggers include "this is broken", "the deploy failed", "the API is returning 500s", "the cron didn't fire", "the LXC won't boot", "the firewall is dropping packets", "the OIDC handshake is failing", "logins are slow", "the migration crashed". Enforces the iron law NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST. Walks the four phases (root-cause investigation; pattern analysis; hypothesis and minimal test; implementation with single fix), with explicit guidance on building a fast deterministic pass/fail signal as the foundation of Phase 1. Covers code, sysadmin, network, vendor, and infra failure modes; widens the upstream's code-only examples into the broader operational surface (package or kernel updates, config drift, firmware change, vendor side-effect, certificate rotation, DNS hiccup). Localised customisation of obra/superpowers/skills/systematic-debugging with pass/fail-signal framing folded in from mattpocock/skills/engineering/diagnose.

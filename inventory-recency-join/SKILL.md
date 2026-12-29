@@ -1,8 +1,8 @@
 ---
 name: inventory-recency-join
-description: "Use when reading, counting, or reporting a distribution of AGENT-REPORTED state across a fleet or estate: patch levels, antivirus or EDR engine versions, OS builds, agent or client versions, config-compliance status, backup last-run, certificate expiry, licence or seat usage, asset inventory. Trigger phrases include \"how many are out of date\", \"version spread\", \"N devices behind\", \"patch coverage\", \"compliance report\", \"who has not updated\", \"fleet inventory\", \"rollout status\", \"percent compliant\". ALSO fires on the SYMPTOMS of the failure: a long tail of old versions, a handful of stragglers, hosts that look unpatched, an inventory that disagrees with the vendor console, or a spread that seems to show auto-update is broken. Iron rule: a state distribution is not reportable until it is joined to last-check-in, because a dormant reporter is indistinguishable from a non-compliant one. NOT for a single named host (no distribution to skew) and NOT for state read live from the thing itself rather than from a check-in. Composes with anchored-pattern absence checks and paged-count truncation."
+description: "Use when counting or reporting agent-reported fleet state (patch level, AV or EDR version, OS build, compliance, backups, certificates, licences, inventory): how many are out of date, version spread, N devices behind, stragglers, auto-update looks broken, inventory disagrees with the vendor console. Iron rule: not reportable until joined to last check-in, since a dormant reporter looks like a non-compliant one. Not for a single named host or state read live from the device itself."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Inventory Recency Join
@@ -107,3 +107,7 @@ If the store exposes no per-record check-in time at all, that is itself the find
 Agent-reported state is a record of the last thing each host said, and quiet hosts are frozen at their last word. Join every state distribution to last-check-in, band it, and count the non-responders as their own bucket rather than as passes. Then say which of three things you are seeing: a telemetry artefact, a genuine gap, or not enough fresh data to tell. The join usually moves the work from the visible laggards to the invisible silent ones, which is the finding that was there all along.
 
 Siblings: an anchored survey pattern under-reports and must never be read as absence; a paged count landing exactly on the page size is truncated. Same family, all three are measurements that look complete and are not.
+
+## Scope notes (moved from the description)
+
+Use when reading, counting, or reporting a distribution of AGENT-REPORTED state across a fleet or estate: patch levels, antivirus or EDR engine versions, OS builds, agent or client versions, config-compliance status, backup last-run, certificate expiry, licence or seat usage, asset inventory. Trigger phrases include "how many are out of date", "version spread", "N devices behind", "patch coverage", "compliance report", "who has not updated", "fleet inventory", "rollout status", "percent compliant". ALSO fires on the SYMPTOMS of the failure: a long tail of old versions, a handful of stragglers, hosts that look unpatched, an inventory that disagrees with the vendor console, or a spread that seems to show auto-update is broken. Iron rule: a state distribution is not reportable until it is joined to last-check-in, because a dormant reporter is indistinguishable from a non-compliant one. NOT for a single named host (no distribution to skew) and NOT for state read live from the thing itself rather than from a check-in. Composes with anchored-pattern absence checks and paged-count truncation.

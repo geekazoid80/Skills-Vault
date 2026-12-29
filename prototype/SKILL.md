@@ -1,8 +1,8 @@
 ---
 name: prototype
-description: When the user wants to build a throwaway prototype to flesh out a design before committing to it. Also use when the user mentions "prototype this," "let me play with it," "sanity-check this data model / state machine," "try a few designs," "mock this up," "explore design options," "throwaway code for X," "spike on Y," or "build something disposable to test the idea." Use this whenever someone wants to answer a design question by building something disposable rather than reasoning on paper. For diagnosing a bug with a deterministic loop, see systematic-debugging. For converting validated prototype findings into work items, see to-issues.
+description: "Use when building a throwaway prototype to answer a design question before committing: prototype this, let me play with it, sanity-check this data model or state machine, try a few designs, mock this up, explore design options, throwaway code for X, spike on Y, build something disposable to test the idea. Not for diagnosing a bug with a deterministic loop (use `systematic-debugging`) or turning validated findings into work items (use `to-issues`)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Prototype
@@ -81,3 +81,7 @@ If the validated decision is precise enough to encode (a state machine, a reduce
 - `to-issues`: if the prototype validates a design that needs implementation across multiple layers, to-issues slices the work into tracer-bullet issues.
 - `greedy-with-constraints`: prototype scope should be the smallest thing that answers the question; resist the temptation to grow the prototype into a production-shaped surface.
 - `tdd`: prototypes skip tests by design; if the validated decision graduates into production code, tdd handles the transition.
+
+## Scope notes (moved from the description)
+
+When the user wants to build a throwaway prototype to flesh out a design before committing to it. Also use when the user mentions "prototype this," "let me play with it," "sanity-check this data model / state machine," "try a few designs," "mock this up," "explore design options," "throwaway code for X," "spike on Y," or "build something disposable to test the idea." Use this whenever someone wants to answer a design question by building something disposable rather than reasoning on paper. For diagnosing a bug with a deterministic loop, see systematic-debugging. For converting validated prototype findings into work items, see to-issues.

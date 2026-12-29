@@ -1,8 +1,8 @@
 ---
 name: ios-xe-mpls-l2vpn
-description: "Use for Cisco IOS-XE MPLS L2VPN service provisioning and troubleshooting on carrier/PE-role platforms (ASR1000 family and similar), covering VPWS, VPLS, EVPN-VPWS and EVPN-VPLS. Triggers include \"bridge-domain\", \"service instance\", \"member evpn-instance\", \"xconnect\", \"pseudowire\", \"EVPN-VPWS\", \"EVPN-VPLS\", \"Legacy configuration model is being used\", \"Bridge domain is configured with legacy model\", \"ASR1000 L2VPN\", \"IOS-XE bridge-domain binding\", \"vlan-bundle\", \"rewrite ingress tag\", \"QinQ to single-tag bridging\", \"pop 1 symmetric\", \"closing confirmation\", \"MAC learning verification\". NOT for EVPN-VXLAN data-centre fabric (leaf/spine, VTEPs; see evpn-vxlan-fabric) and NOT for IOS-XR L2VPN (different OS, different config model). Covers the inline-vs-top-level bridge-domain binding model conflict and its two confusing IOS-XE error messages; matching rewrite-tag pop depth between a QinQ leg and a single-tag leg sharing a vlan-bundle EVI; and closing out a build with live MAC-learning verification rather than a config-only read."
+description: "Use when provisioning or troubleshooting Cisco IOS-XE MPLS L2VPN on PE routers such as ASR1000: VPWS, VPLS, EVPN-VPWS, EVPN-VPLS, xconnect, pseudowire, bridge-domain, service instance, member evpn-instance, \"Legacy configuration model is being used\", \"Bridge domain is configured with legacy model\", rewrite ingress tag, pop 1 symmetric, QinQ to single-tag, vlan-bundle, MAC learning verification. Not for EVPN-VXLAN data-centre fabric (`evpn-vxlan-fabric`) or IOS-XR L2VPN."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Cisco IOS-XE MPLS L2VPN service provisioning
@@ -231,3 +231,7 @@ single-tag leg must pop to the same internal tag depth, so do not default a sing
 the plain-access-port pop-everything pattern without checking what the QinQ leg already does; and config
 state (running or backed-up) only ever confirms intent, never that the service works, so close out any
 build with a live MAC-learning check, not a config re-read.
+
+## Scope notes (moved from the description)
+
+Use for Cisco IOS-XE MPLS L2VPN service provisioning and troubleshooting on carrier/PE-role platforms (ASR1000 family and similar), covering VPWS, VPLS, EVPN-VPWS and EVPN-VPLS. Triggers include "bridge-domain", "service instance", "member evpn-instance", "xconnect", "pseudowire", "EVPN-VPWS", "EVPN-VPLS", "Legacy configuration model is being used", "Bridge domain is configured with legacy model", "ASR1000 L2VPN", "IOS-XE bridge-domain binding", "vlan-bundle", "rewrite ingress tag", "QinQ to single-tag bridging", "pop 1 symmetric", "closing confirmation", "MAC learning verification". NOT for EVPN-VXLAN data-centre fabric (leaf/spine, VTEPs; see evpn-vxlan-fabric) and NOT for IOS-XR L2VPN (different OS, different config model). Covers the inline-vs-top-level bridge-domain binding model conflict and its two confusing IOS-XE error messages; matching rewrite-tag pop depth between a QinQ leg and a single-tag leg sharing a vlan-bundle EVI; and closing out a build with live MAC-learning verification rather than a config-only read.

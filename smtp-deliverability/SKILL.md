@@ -1,9 +1,9 @@
 ---
 name: smtp-deliverability
-description: Use for any SMTP / email-sending discipline work, deliverability triage, or new-sender bring-up. Triggers include "set up email sending", "configure SPF / DKIM / DMARC", "domain authentication", "DMARC rollout", "subdomain isolation", "transactional vs marketing email", "email landing in spam", "Gmail Promotions tab", "Microsoft junk", "warm up a new domain", "warm up dedicated IP", "sender reputation", "Google Postmaster", "Microsoft SNDS", "blocklist", "complaint rate", "bounce handling", "suppression list", "List-Unsubscribe", "one-click unsubscribe", "RFC 8058", "Google Yahoo Microsoft 2024 bulk sender rules", "CAN-SPAM", "GDPR email consent", "CASL", "switch email provider", "provider abstraction", "Resend", "SendGrid", "SES", "Postmark", "Mailgun", "Sparkpost". Covers domain-authentication setup (SPF 10-lookup limit, DKIM key length, progressive DMARC rollout p=none -> quarantine -> reject), subdomain-per-stream isolation (mail / notify / marketing on separate subdomains), provider abstraction (vendor-neutral interface), warmup curves for domain and IP, reputation monitoring, suppression-list state machine, bounce taxonomy, compliance baselines for CAN-SPAM / GDPR / CASL plus Google / Yahoo / Microsoft 2024 bulk-sender rules. Vendor-neutral; works with Resend / SES / SendGrid / Postmark / Mailgun / Sparkpost / on-prem Postfix or Exim. Folded from chunkydotdev/email-skills (MIT) and vibeeval/vibecosystem/email-infrastructure (MIT).
+description: "Use when setting up email sending or fixing deliverability: mail landing in spam, Gmail Promotions, Microsoft junk, SPF, DKIM, DMARC rollout, warm-up, sender reputation, Google Postmaster, SNDS, blocklist, bounces, complaints, suppression list, List-Unsubscribe, RFC 8058, 2024 bulk sender rules, CAN-SPAM, GDPR, CASL, subdomain isolation, transactional versus marketing, switching provider (Resend, SendGrid, SES, Postmark, Mailgun, Sparkpost, Postfix, Exim)."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # SMTP and email deliverability
@@ -295,3 +295,7 @@ Authenticate with SPF + DKIM + DMARC, isolate streams onto subdomains, warm new 
 - Bulk sender requirements (Google): https://support.google.com/mail/answer/81126
 - Bulk sender requirements (Yahoo): https://senders.yahooinc.com/best-practices/
 - mail-tester.com (content + auth scoring; free seven tests per day per IP).
+
+## Scope notes (moved from the description)
+
+Use for any SMTP / email-sending discipline work, deliverability triage, or new-sender bring-up. Triggers include "set up email sending", "configure SPF / DKIM / DMARC", "domain authentication", "DMARC rollout", "subdomain isolation", "transactional vs marketing email", "email landing in spam", "Gmail Promotions tab", "Microsoft junk", "warm up a new domain", "warm up dedicated IP", "sender reputation", "Google Postmaster", "Microsoft SNDS", "blocklist", "complaint rate", "bounce handling", "suppression list", "List-Unsubscribe", "one-click unsubscribe", "RFC 8058", "Google Yahoo Microsoft 2024 bulk sender rules", "CAN-SPAM", "GDPR email consent", "CASL", "switch email provider", "provider abstraction", "Resend", "SendGrid", "SES", "Postmark", "Mailgun", "Sparkpost". Covers domain-authentication setup (SPF 10-lookup limit, DKIM key length, progressive DMARC rollout p=none -> quarantine -> reject), subdomain-per-stream isolation (mail / notify / marketing on separate subdomains), provider abstraction (vendor-neutral interface), warmup curves for domain and IP, reputation monitoring, suppression-list state machine, bounce taxonomy, compliance baselines for CAN-SPAM / GDPR / CASL plus Google / Yahoo / Microsoft 2024 bulk-sender rules. Vendor-neutral; works with Resend / SES / SendGrid / Postmark / Mailgun / Sparkpost / on-prem Postfix or Exim. Folded from chunkydotdev/email-skills (MIT) and vibeeval/vibecosystem/email-infrastructure (MIT).

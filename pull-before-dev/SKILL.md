@@ -1,6 +1,6 @@
 ---
 name: pull-before-dev
-description: Use when about to start development or make edits/commits against a git repo that has a remote (GitHub-managed) - before the first change in a session, pull the latest so you don't build on a stale base. Trigger phrases - start working on <repo>, dev against, edit this repo, make changes to, commit to <repo>, resume work on <repo>, open a PR. NOT for local-only repos (no remote); NOT for read-only exploration (only when about to modify or commit); NOT a force-pull (fast-forward only). Covers - fetch + pull --ff-only the tracking branch before editing, per-repo when work spans repos, stop-and-surface if ff-only refuses (diverged) or a dirty tree would conflict, never force over local work, once per session per repo.
+description: "Use when about to edit or commit in a git repo with a remote: start working on or resume a repo, dev against it, make changes, open a PR. First fetch and pull --ff-only, once per session per repo, for every repo the work spans. If fast-forward refuses (diverged) or a dirty tree would conflict, stop and surface; never force over local work. Not for local-only repos or read-only exploration."
 ---
 
 # Pull before dev
@@ -55,3 +55,7 @@ Only then edit / commit / open a PR.
 
 Remote-backed repo + about to change it = `pull --ff-only` first, per repo. Diverged or dirty tree?
 Stop and surface - never force a sync over local work.
+
+## Scope notes (moved from the description)
+
+Use when about to start development or make edits/commits against a git repo that has a remote (GitHub-managed) - before the first change in a session, pull the latest so you don't build on a stale base. Trigger phrases - start working on <repo>, dev against, edit this repo, make changes to, commit to <repo>, resume work on <repo>, open a PR. NOT for local-only repos (no remote); NOT for read-only exploration (only when about to modify or commit); NOT a force-pull (fast-forward only). Covers - fetch + pull --ff-only the tracking branch before editing, per-repo when work spans repos, stop-and-surface if ff-only refuses (diverged) or a dirty tree would conflict, never force over local work, once per session per repo.

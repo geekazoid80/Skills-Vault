@@ -1,9 +1,9 @@
 ---
 name: proxmox-ops
-description: "Use for day-to-day Proxmox VE (PVE) operations and troubleshooting: QEMU/KVM guests with qm, LXC containers with pct, clusters with pvecm and Corosync quorum, the HA Manager and watchdog fencing, ZFS and LVM-thin local storage, Ceph, vzdump and Proxmox Backup Server, bridges, VLANs, bonds and SDN, and the pvesh REST API. Triggers include \"SDN VNet\", \"VLAN zone\", \"QinQ zone\", \"service VLAN\", \"MTU 9000 on the NIC\", \"jumbo frames on Proxmox\", \"native VLAN on the host port\", \"Proxmox\", \"PVE\", \"qm\", \"pct\", \"pvecm\", \"pvesh\", \"vzdump\", \"PBS\", \"lost quorum\", \"VM is in io-error\", \"thin pool full\", \"LVM-thin data 100%\", \"discard\", \"HA resource in error\", \"node fenced\", \"migration failed\", \"ZFS ARC\", \"Ceph HEALTH_WARN on Proxmox\", \"LXC with two NICs\", \"a NIC per VLAN\", \"VNet strips the outer tag\", \"inner VLAN sub-interface in the guest\", \"S-tag and C-tag test host\", \"VLAN interface lost after restart\". NOT for choosing between hypervisors (virtualization-platform-selection), NOT for Docker, Podman or Kubernetes (the container skills; LXC here means only Proxmox system containers), NOT for generic Linux host chores such as systemd, journald or fstab (linux-host-ops), NOT for EVPN overlay design (evpn-vxlan-fabric)."
+description: "Use when operating or troubleshooting Proxmox VE (PVE): qm, pct, pvecm, pvesh, vzdump, PBS, lost quorum, HA error or node fenced, migration failed, VM io-error, thin pool full, discard, ZFS ARC, Ceph HEALTH_WARN, SDN VNet, VLAN or QinQ zone, MTU 9000, VLAN lost after restart. Not for choosing a hypervisor (`virtualization-platform-selection`), Docker or Kubernetes (container skills), generic Linux chores (`linux-host-ops`) or EVPN design (`evpn-vxlan-fabric`)."
 license: MIT
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Proxmox VE operations
@@ -242,3 +242,7 @@ Both scripts only read state. They pass `shellcheck`, and the thin-pool threshol
 ## Bottom line
 
 Look before you touch: version, cluster state, pool headroom. Proxmox HA is watchdog fencing on three or more nodes with shared storage, not BMC power control. The thin pool that nobody alerts on is the outage waiting to happen, so set `discard=on`, trim in the guest, and watch `lvs` on the host. Keep snapshots out of the backup story, and prove restores.
+
+## Scope notes (moved from the description)
+
+Use for day-to-day Proxmox VE (PVE) operations and troubleshooting: QEMU/KVM guests with qm, LXC containers with pct, clusters with pvecm and Corosync quorum, the HA Manager and watchdog fencing, ZFS and LVM-thin local storage, Ceph, vzdump and Proxmox Backup Server, bridges, VLANs, bonds and SDN, and the pvesh REST API. Triggers include "SDN VNet", "VLAN zone", "QinQ zone", "service VLAN", "MTU 9000 on the NIC", "jumbo frames on Proxmox", "native VLAN on the host port", "Proxmox", "PVE", "qm", "pct", "pvecm", "pvesh", "vzdump", "PBS", "lost quorum", "VM is in io-error", "thin pool full", "LVM-thin data 100%", "discard", "HA resource in error", "node fenced", "migration failed", "ZFS ARC", "Ceph HEALTH_WARN on Proxmox", "LXC with two NICs", "a NIC per VLAN", "VNet strips the outer tag", "inner VLAN sub-interface in the guest", "S-tag and C-tag test host", "VLAN interface lost after restart". NOT for choosing between hypervisors (virtualization-platform-selection), NOT for Docker, Podman or Kubernetes (the container skills; LXC here means only Proxmox system containers), NOT for generic Linux host chores such as systemd, journald or fstab (linux-host-ops), NOT for EVPN overlay design (evpn-vxlan-fabric).

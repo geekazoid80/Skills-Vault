@@ -1,8 +1,8 @@
 ---
 name: linux-host-ops
-description: Use when running ongoing operations on a Linux host (after the host is commissioned per linux-host-bringup). Triggers include "this systemd service keeps restarting", "the cron didn't fire", "the disk is full", "the package update broke X", "rotate the logs", "add a new sudoer", "extend the LVM volume", "set up a backup job", "upgrade the OS", "investigate this journalctl entry", "audit2allow this denial", "the host is slow", "what's eating CPU on this box". Sections cover systemd unit authoring (services, timers, restart policies), journalctl triage, cron vs systemd timer choice, package management discipline (apt and dnf side by side), log rotation, user / group / sudoers / SSH key management, disk / filesystem ops (df, du, LVM, fstab, UUID), SELinux / AppArmor primer (do NOT just disable), backup patterns (restic / borg / rsync with encryption), OS upgrade playbook with pre-upgrade snapshot and post-upgrade verification. Vendor-agnostic; covers Debian / Ubuntu and RHEL / Alma / Rocky family explicitly with both apt and dnf shown side by side per command. Sibling to linux-host-bringup (which covers commissioning); cross-references systematic-debugging, secrets-hygiene, bash-defensive, oncall-runbooks, plan-time-tooling, completion-gate.
+description: "Use when operating a running Linux host (Debian, Ubuntu, RHEL family): systemd service keeps restarting, cron didn't fire, disk full, package update broke something, journalctl, log rotation, sudoers and SSH keys, LVM, fstab, SELinux or AppArmor denial, audit2allow, backups (restic, borg, rsync), OS upgrade, slow host or CPU hog. Do not just disable SELinux or AppArmor. Not for first commissioning (`linux-host-bringup`)."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Linux Host Ops
@@ -631,3 +631,7 @@ The wider rule, and the leak-response if a value does land in output, is in `sec
 ## Bottom line
 
 Day-2 operations on a Linux host. systemd over cron for new schedules. journalctl with `-u` and `-b`. Both apt and dnf shown side by side. Drop-in sudoers under `/etc/sudoers.d/`. UUID in fstab. Fix SELinux / AppArmor policies, do NOT disable. restic / borg for backups; restore drill quarterly. OS upgrade always starts with a snapshot.
+
+## Scope notes (moved from the description)
+
+Use when running ongoing operations on a Linux host (after the host is commissioned per linux-host-bringup). Triggers include "this systemd service keeps restarting", "the cron didn't fire", "the disk is full", "the package update broke X", "rotate the logs", "add a new sudoer", "extend the LVM volume", "set up a backup job", "upgrade the OS", "investigate this journalctl entry", "audit2allow this denial", "the host is slow", "what's eating CPU on this box". Sections cover systemd unit authoring (services, timers, restart policies), journalctl triage, cron vs systemd timer choice, package management discipline (apt and dnf side by side), log rotation, user / group / sudoers / SSH key management, disk / filesystem ops (df, du, LVM, fstab, UUID), SELinux / AppArmor primer (do NOT just disable), backup patterns (restic / borg / rsync with encryption), OS upgrade playbook with pre-upgrade snapshot and post-upgrade verification. Vendor-agnostic; covers Debian / Ubuntu and RHEL / Alma / Rocky family explicitly with both apt and dnf shown side by side per command. Sibling to linux-host-bringup (which covers commissioning); cross-references systematic-debugging, secrets-hygiene, bash-defensive, oncall-runbooks, plan-time-tooling, completion-gate.

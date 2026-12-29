@@ -1,9 +1,9 @@
 ---
 name: container-security
-description: "Vendor-neutral container and Kubernetes security across the full lifecycle from build to runtime: image scanning, admission control, Pod Security Standards, Kubernetes-native RBAC, network policies, in-cluster secrets handling, runtime protection, software supply-chain integrity, and service-mesh mTLS. WHEN: \"container security\", \"Kubernetes security\", \"K8s security\", \"image scanning\", \"admission control\", \"OPA Gatekeeper\", \"Kyverno\", \"Pod Security Standards\", \"Kubernetes RBAC\", \"network policy\", \"supply chain security\", \"container runtime security\", \"SBOM\", \"cosign\", \"container escape\", \"CIS Kubernetes Benchmark\", \"SLSA\", \"service mesh mTLS\". Do NOT use for: cloud posture and CNAPP taxonomy (CSPM/CWPP/CIEM/DSPM), which routes to cloud-security-posture; host and OS-agent endpoint runtime detection, which routes to endpoint-detection-response; general identity and RBAC beyond Kubernetes-native RBAC, which routes to identity-access-management; secret-store systems, which route to hashicorp-vault-ops and secrets-hygiene."
+description: "Use when securing containers or Kubernetes, build to runtime, vendor-neutral: image scanning, admission control, OPA Gatekeeper, Kyverno, Pod Security Standards, Kubernetes RBAC, network policy, SBOM, cosign, SLSA, supply chain, container escape, CIS Benchmark, service mesh mTLS. Not for CSPM or CNAPP (`cloud-security-posture`), host runtime detection (`endpoint-detection-response`), general identity (`identity-access-management`) or secret stores (`hashicorp-vault-ops`, `secrets-hygiene`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Container and Kubernetes security
@@ -95,3 +95,7 @@ Defence in depth runs across the lifecycle, and no single layer is sufficient:
 ## Bottom line
 
 A container is a shared-kernel process, so isolation is earned through configuration at every layer. Scan as a gate and prioritise by real-world risk, enforce policy at admission with a fail-closed webhook, and apply least privilege to RBAC, capabilities, and network flow. Sign what you ship, know what is inside it through an SBOM, and encrypt east-west traffic with mTLS. When the question moves to cloud posture, the host agent, corporate identity, or the secret store itself, hand off to the sibling skill that owns it.
+
+## Scope notes (moved from the description)
+
+Vendor-neutral container and Kubernetes security across the full lifecycle from build to runtime: image scanning, admission control, Pod Security Standards, Kubernetes-native RBAC, network policies, in-cluster secrets handling, runtime protection, software supply-chain integrity, and service-mesh mTLS. WHEN: "container security", "Kubernetes security", "K8s security", "image scanning", "admission control", "OPA Gatekeeper", "Kyverno", "Pod Security Standards", "Kubernetes RBAC", "network policy", "supply chain security", "container runtime security", "SBOM", "cosign", "container escape", "CIS Kubernetes Benchmark", "SLSA", "service mesh mTLS". Do NOT use for: cloud posture and CNAPP taxonomy (CSPM/CWPP/CIEM/DSPM), which routes to cloud-security-posture; host and OS-agent endpoint runtime detection, which routes to endpoint-detection-response; general identity and RBAC beyond Kubernetes-native RBAC, which routes to identity-access-management; secret-store systems, which route to hashicorp-vault-ops and secrets-hygiene.

@@ -1,9 +1,9 @@
 ---
 name: windows-client-ops
-description: "Use for day-to-day Windows 10 and Windows 11 desktop administration and troubleshooting: Intune and MDM enrolment (Autopilot), update rings and Windows Update for Business, Delivery Optimisation, BitLocker deployment and recovery keys, Windows Hello, Defender and attack surface reduction settings, SFC and DISM repair, driver and GPU problems, Reliability Monitor, storage cleanup analysis, winget and MSIX, edition and LTSC questions, Windows 10 end of support and ESU, and Windows 11 readiness. Triggers include \"Windows 11\", \"Windows 10 end of support\", \"ESU\", \"Autopilot\", \"Intune compliance\", \"Windows Update for Business\", \"BitLocker recovery key\", \"TPM 2.0 requirement\", \"SFC DISM\", \"driver problem code 43\", \"event 4101\", \"winget\", \"LTSC\", \"Windows 11 24H2 end of support\". NOT for Windows Server (windows-server-ops), NOT for Defender for Endpoint tenant configuration or EDR (defender-for-endpoint, endpoint-detection-response), NOT for patch tooling products (action1-patch-management), NOT for macOS (macos-ops, macos-mdm-ops), NOT for choosing an operating system (operating-system-selection)."
+description: "Use when administering or troubleshooting Windows 10 or 11 desktops, such as Intune enrolment, Autopilot, update rings, Windows Update for Business, Delivery Optimisation, BitLocker recovery key, Windows Hello, ASR settings, SFC/DISM, driver code 43, event 4101, winget, MSIX, LTSC, TPM 2.0, Windows 10 end of support, ESU. Not for Server (`windows-server-ops`), Defender for Endpoint tenant or EDR (`defender-for-endpoint`), Action1 (`action1-patch-management`), macOS or OS choice."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Windows client operations
@@ -128,3 +128,7 @@ The scripts only read state (the disk script only analyses; nothing is cleaned) 
 ## Bottom line
 
 Pin version, edition and management plane; check lifecycle pages for the edition on the day; escrow BitLocker keys before anything touches the TPM; start ASR in audit mode; repair with DISM then SFC; and treat every script as unproven until run on a test device.
+
+## Scope notes (moved from the description)
+
+Use for day-to-day Windows 10 and Windows 11 desktop administration and troubleshooting: Intune and MDM enrolment (Autopilot), update rings and Windows Update for Business, Delivery Optimisation, BitLocker deployment and recovery keys, Windows Hello, Defender and attack surface reduction settings, SFC and DISM repair, driver and GPU problems, Reliability Monitor, storage cleanup analysis, winget and MSIX, edition and LTSC questions, Windows 10 end of support and ESU, and Windows 11 readiness. Triggers include "Windows 11", "Windows 10 end of support", "ESU", "Autopilot", "Intune compliance", "Windows Update for Business", "BitLocker recovery key", "TPM 2.0 requirement", "SFC DISM", "driver problem code 43", "event 4101", "winget", "LTSC", "Windows 11 24H2 end of support". NOT for Windows Server (windows-server-ops), NOT for Defender for Endpoint tenant configuration or EDR (defender-for-endpoint, endpoint-detection-response), NOT for patch tooling products (action1-patch-management), NOT for macOS (macos-ops, macos-mdm-ops), NOT for choosing an operating system (operating-system-selection).

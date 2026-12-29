@@ -1,8 +1,8 @@
 ---
 name: competitor-profiling
-description: "When the user wants to research, profile, or analyse competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyse competitor,' 'competitive intelligence,' 'competitor deep dive,' 'who are my competitors,' 'competitor landscape,' 'competitor dossier,' 'competitive audit,' or 'research these competitors.' Input is a list of competitor URLs. Output is structured competitor profile markdown files. For creating comparison / alternative pages from profiles, see competitor-alternatives. For sales-specific battle cards, see sales-enablement."
+description: "Use when the user wants to research, profile or analyse competitors from their URLs, producing structured markdown profiles. Triggers: \"competitor profile\", \"competitor research\", \"competitor analysis\", \"profile this competitor\", \"competitive intelligence\", \"competitor deep dive\", \"who are my competitors\", \"competitor landscape\", \"competitor dossier\", \"competitive audit\". Not for comparison or alternative pages (use `competitor-alternatives`) or sales battle cards (use `sales-enablement`)."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Competitor Profiling
@@ -395,3 +395,7 @@ Only ask if not answered by context or input:
 - `pricing-strategy`: pricing tables across profiles reveal market positioning, willingness-to-pay anchors, and packaging opportunities.
 - `marketing-psychology`: positioning angles and messaging themes map to anchoring, framing, and contrast effects; psychology lens sharpens the interpretation.
 - `humanise-comms`: voice discipline for the synthesised profile document and any customer-facing comparison output.
+
+## Scope notes (moved from the description)
+
+When the user wants to research, profile, or analyse competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyse competitor,' 'competitive intelligence,' 'competitor deep dive,' 'who are my competitors,' 'competitor landscape,' 'competitor dossier,' 'competitive audit,' or 'research these competitors.' Input is a list of competitor URLs. Output is structured competitor profile markdown files. For creating comparison / alternative pages from profiles, see competitor-alternatives. For sales-specific battle cards, see sales-enablement.

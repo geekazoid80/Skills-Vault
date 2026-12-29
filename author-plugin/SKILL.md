@@ -1,8 +1,8 @@
 ---
 name: author-plugin
-description: Use when authoring or maintaining a Claude Code plugin (the directory bundle that ships skills + commands + agents + hooks + MCP servers + settings as one installable unit). Triggers include "create a Claude Code plugin", "scaffold a plugin", "set up plugin.json", "add a slash command to a plugin", "add a custom agent to a plugin", "wire an MCP server into a plugin", "use ${CLAUDE_PLUGIN_ROOT}", "publish a plugin to a marketplace", "convert these scripts into a plugin", "structure a plugin for distribution". NOT for authoring a single skill on its own (use author-skill); NOT for hook authoring (use author-hook). Covers plugin directory layout, plugin.json manifest, the .claude-plugin/marketplace.json marketplace manifest and /plugin install, component organisation (commands / agents / skills / hooks / .mcp.json / scripts), the ${CLAUDE_PLUGIN_ROOT} portable-path reference, plugin-vs-settings hooks.json format distinction, command frontmatter and namespacing, inline bash execution in commands, agent frontmatter, MCP integration and transport types. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev (plugin-structure + plugin-settings + command-development + agent-development + mcp-integration folded into one skill).
+description: "Use when authoring or maintaining a Claude Code plugin (a bundle of skills, commands, agents, hooks, MCP servers and settings): scaffold a plugin, plugin.json, marketplace.json, /plugin install, publish to a marketplace, ${CLAUDE_PLUGIN_ROOT}, add a slash command or agent to a plugin, wire an MCP server into a plugin, plugin hooks.json format, convert scripts into a plugin. Not for a single skill on its own (use `author-skill`) or hook authoring (use `author-hook`)."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 ---
 
 # Author Plugin
@@ -472,3 +472,7 @@ The vault's `consumer-rollout` skill applies if the plugin has downstream consum
 ## Bottom line
 
 Plugins are packaging. The components (skills, commands, agents, hooks, MCP servers) have their own authoring skills; this one covers the wrapper that ships them. Manifest in `.claude-plugin/`, components at plugin root, `${CLAUDE_PLUGIN_ROOT}` for all bundled paths.
+
+## Scope notes (moved from the description)
+
+Use when authoring or maintaining a Claude Code plugin (the directory bundle that ships skills + commands + agents + hooks + MCP servers + settings as one installable unit). Triggers include "create a Claude Code plugin", "scaffold a plugin", "set up plugin.json", "add a slash command to a plugin", "add a custom agent to a plugin", "wire an MCP server into a plugin", "use ${CLAUDE_PLUGIN_ROOT}", "publish a plugin to a marketplace", "convert these scripts into a plugin", "structure a plugin for distribution". NOT for authoring a single skill on its own (use author-skill); NOT for hook authoring (use author-hook). Covers plugin directory layout, plugin.json manifest, the .claude-plugin/marketplace.json marketplace manifest and /plugin install, component organisation (commands / agents / skills / hooks / .mcp.json / scripts), the ${CLAUDE_PLUGIN_ROOT} portable-path reference, plugin-vs-settings hooks.json format distinction, command frontmatter and namespacing, inline bash execution in commands, agent frontmatter, MCP integration and transport types. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev (plugin-structure + plugin-settings + command-development + agent-development + mcp-integration folded into one skill).

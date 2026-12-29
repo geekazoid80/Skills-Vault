@@ -1,9 +1,9 @@
 ---
 name: macos-mdm-ops
-description: "Use for managing Macs with MDM and Apple's device management: enrolment (Automated Device Enrollment, Device Enrollment, Account-Driven User Enrollment), Apple Business Manager and Apple School Manager, supervision, configuration profiles and payloads, restrictions, declarative device management (declarations, activations, status, software updates, app and package deployment), the bootstrap token, FileVault escrow, Recovery Lock, moving Macs between management services, and Platform SSO configuration on the device. Triggers include \"MDM\", \"ADE\", \"DEP\", \"Apple Business Manager\", \"ABM\", \"supervised\", \"mobileconfig\", \"configuration profile\", \"DDM\", \"declarative device management\", \"bootstrap token\", \"Recovery Lock\", \"MDM migration\", \"profiles status\", \"Platform SSO\", \"PSSO\", \"extensiblesso\", \"Jamf\", \"Intune macOS\", \"Kandji\", \"APNs certificate expired\". NOT for general macOS administration (macos-ops), NOT for identity provider tenant configuration (entra-id, okta, identity-access-management), NOT for Intune on Windows (windows-client-ops), NOT for any single MDM vendor's console steps."
+description: "Use when managing Macs with MDM: ADE or DEP enrolment, Apple Business or School Manager (ABM), supervised, mobileconfig and configuration profiles, declarative device management (DDM), software updates, bootstrap token, FileVault escrow, Recovery Lock, MDM migration, Platform SSO (PSSO), Jamf, Intune macOS, Kandji, APNs certificate expired. Not for general macOS admin (`macos-ops`), IdP tenant setup (`entra-id`, `okta`), Intune on Windows (`windows-client-ops`) or one vendor's console steps."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # macOS MDM operations
@@ -129,3 +129,7 @@ The scripts are POSIX `sh`, read state only, and need root for the device-level 
 ## Bottom line
 
 Know the enrolment type, supervision state, macOS version and what the service supports; read Apple's schema row before using a key; verify the bootstrap token; move software updates to declarations before macOS 27; and treat Platform SSO configuration as arrays and dictionaries from Apple's schema, not from memory.
+
+## Scope notes (moved from the description)
+
+Use for managing Macs with MDM and Apple's device management: enrolment (Automated Device Enrollment, Device Enrollment, Account-Driven User Enrollment), Apple Business Manager and Apple School Manager, supervision, configuration profiles and payloads, restrictions, declarative device management (declarations, activations, status, software updates, app and package deployment), the bootstrap token, FileVault escrow, Recovery Lock, moving Macs between management services, and Platform SSO configuration on the device. Triggers include "MDM", "ADE", "DEP", "Apple Business Manager", "ABM", "supervised", "mobileconfig", "configuration profile", "DDM", "declarative device management", "bootstrap token", "Recovery Lock", "MDM migration", "profiles status", "Platform SSO", "PSSO", "extensiblesso", "Jamf", "Intune macOS", "Kandji", "APNs certificate expired". NOT for general macOS administration (macos-ops), NOT for identity provider tenant configuration (entra-id, okta, identity-access-management), NOT for Intune on Windows (windows-client-ops), NOT for any single MDM vendor's console steps.

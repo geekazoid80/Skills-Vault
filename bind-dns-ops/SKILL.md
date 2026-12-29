@@ -1,9 +1,9 @@
 ---
 name: bind-dns-ops
-description: "Use for BIND (ISC Berkeley Internet Name Domain) implementation, configuration, and troubleshooting on Linux/Unix. Covers named.conf structure, zone file syntax, primary/secondary (master/slave) zone setup, views (split-horizon), RPZ (Response Policy Zones), KASP/DNSSEC automated signing, catalog zones, ACLs, TSIG, forwarders, and recursion controls. References: architecture.md, diagnostics.md. Triggers include \"named.conf\", \"zone file\", \"BIND views\", \"RPZ\", \"KASP\", \"rndc\", \"TSIG\", \"catalog zones\", \"dig\", \"named-checkconf\", \"DNSSEC signing\", \"named-checkzone\", \"BIND 9.18\", \"BIND 9.20\", \"QP-trie\", \"zone templates\", \"auto-dnssec\", \"inline-signing\", \"split-horizon DNS\", \"forwarders\", \"allow-recursion\", \"allow-transfer\", \"dnssec-policy\", \"BIND DoT\". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops."
+description: "Use when configuring or troubleshooting BIND (ISC named) DNS on Linux or Unix: named.conf, zone file, primary/secondary (master/slave), split-horizon views, RPZ, KASP, dnssec-policy, inline-signing, auto-dnssec, DNSSEC signing, catalog zones, ACLs, TSIG, forwarders, allow-recursion, allow-transfer, rndc, named-checkconf, named-checkzone, dig, BIND 9.18 or 9.20, DoT. For DNS architecture, DNSSEC design and cross-platform comparison use `dns-network-ops`."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # BIND DNS ops
@@ -91,3 +91,7 @@ TSIG provides HMAC-based authentication for zone transfers and dynamic updates. 
 ## Bottom line
 
 Classify the role (authoritative/recursive/combined) and the BIND version (9.18/9.20) before writing any configuration. Load `references/architecture.md` for named.conf structure, views, KASP, RPZ, and TSIG detail. Load `references/diagnostics.md` for rndc, validation commands, and troubleshooting workflows. Route architecture and design decisions to `dns-network-ops`. Treat every production named.conf change and DNSSEC key rollover as a change-controlled operation under the `multi-vendor-network-ops` contract.
+
+## Scope notes (moved from the description)
+
+Use for BIND (ISC Berkeley Internet Name Domain) implementation, configuration, and troubleshooting on Linux/Unix. Covers named.conf structure, zone file syntax, primary/secondary (master/slave) zone setup, views (split-horizon), RPZ (Response Policy Zones), KASP/DNSSEC automated signing, catalog zones, ACLs, TSIG, forwarders, and recursion controls. References: architecture.md, diagnostics.md. Triggers include "named.conf", "zone file", "BIND views", "RPZ", "KASP", "rndc", "TSIG", "catalog zones", "dig", "named-checkconf", "DNSSEC signing", "named-checkzone", "BIND 9.18", "BIND 9.20", "QP-trie", "zone templates", "auto-dnssec", "inline-signing", "split-horizon DNS", "forwarders", "allow-recursion", "allow-transfer", "dnssec-policy", "BIND DoT". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops.

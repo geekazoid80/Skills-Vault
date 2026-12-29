@@ -1,8 +1,8 @@
 ---
 name: content-strategy
-description: Use when planning content for B2B telecom audiences. Triggers include "what content should we make", "plan a sales deck", "what should this web page say", "outline a case study", "structure a vendor proposal", "what story for this opportunity", "content roadmap for the campaign", "topic for the blog", "what to put on the partner microsite", "ideas for the conference handout". Defers to your project's brand guide as the single source of truth for brand-owned facts (the brand guide owns the sub-brand list, voice, visual identity, and factual claims; this skill references but does not duplicate). NOT for writing the prose of an individual piece (see humanise-comms for tone, cite-sources for claim attribution). NOT for SEO-specific audits (see seo-audit). NOT for social media posts (see social-content). NOT for editorial calendars or content-pillar architecture (we do not run a content calendar). Localised version of coreyhaines31/marketingskills/content-strategy with the B2C SaaS framing replaced.
+description: "Use when planning content for B2B telecom audiences, such as what content should we make, plan a sales deck, what should this web page say, outline a case study, structure a vendor proposal, content roadmap, blog topic, partner microsite, conference handout. The project brand guide is the single source of truth for brand facts; do not duplicate it. Not for writing the prose (use `humanise-comms`, `cite-sources`), SEO audits (`seo-audit`), social posts (`social-content`) or editorial calendars."
 metadata:
-  version: 2.0.1
+  version: 2.1.0
 ---
 
 # Content Strategy (B2B telecom)
@@ -204,3 +204,7 @@ When you (the agent) produce a content plan, output:
 ## Bottom line
 
 Sales decks, customer web pages, vendor proposals, occasional case studies. Brand guide is the pin. Citations on every factual claim. Plan the outline before drafting the prose. Searchable when on the open web; relational when in the room.
+
+## Scope notes (moved from the description)
+
+Use when planning content for B2B telecom audiences. Triggers include "what content should we make", "plan a sales deck", "what should this web page say", "outline a case study", "structure a vendor proposal", "what story for this opportunity", "content roadmap for the campaign", "topic for the blog", "what to put on the partner microsite", "ideas for the conference handout". Defers to your project's brand guide as the single source of truth for brand-owned facts (the brand guide owns the sub-brand list, voice, visual identity, and factual claims; this skill references but does not duplicate). NOT for writing the prose of an individual piece (see humanise-comms for tone, cite-sources for claim attribution). NOT for SEO-specific audits (see seo-audit). NOT for social media posts (see social-content). NOT for editorial calendars or content-pillar architecture (we do not run a content calendar). Localised version of coreyhaines31/marketingskills/content-strategy with the B2C SaaS framing replaced.

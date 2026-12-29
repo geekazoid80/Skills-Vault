@@ -1,8 +1,8 @@
 ---
 name: merged-skills-registry
-description: Use when checking whether upstream third-party skills have new content to fold into local custom skills, when adding a new merge entry to the registry, or when running an audit of folded skills. The registry lists every third-party skill whose content has been operationally merged into a self-authored vault skill, with the upstream URL and the local target. Audits diff upstream against local and surface non-trivial deltas for triage. Trigger phrases include "check upstream for skill updates", "is the X skill still up to date", "audit merged skills", "time to refresh upstream sources", "fold new upstream content into Y".
+description: "Use when checking upstream third-party skills for new content to fold into local vault skills, adding a merge entry to the registry, or auditing folded skills: check upstream for skill updates, is the X skill still up to date, audit merged skills, time to refresh upstream sources, fold new upstream content into Y. The registry lists each folded third-party skill with its upstream URL and local target."
 metadata:
-  version: 1.98.0
+  version: 1.99.0
 ---
 
 # Merged Skills Registry
@@ -485,3 +485,7 @@ Note: vendor-locked scraping libraries leave a gap (no vendor-neutral scraping s
 ## Bottom Line
 
 Folded upstreams need bookkeeping or you lose the ability to refresh them. The registry is that bookkeeping. Audits are structured, not silent.
+
+## Scope notes (moved from the description)
+
+Use when checking whether upstream third-party skills have new content to fold into local custom skills, when adding a new merge entry to the registry, or when running an audit of folded skills. The registry lists every third-party skill whose content has been operationally merged into a self-authored vault skill, with the upstream URL and the local target. Audits diff upstream against local and surface non-trivial deltas for triage. Trigger phrases include "check upstream for skill updates", "is the X skill still up to date", "audit merged skills", "time to refresh upstream sources", "fold new upstream content into Y".

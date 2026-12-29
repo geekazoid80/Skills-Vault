@@ -1,9 +1,9 @@
 ---
 name: debian-ops
-description: "Use for Debian-specific administration on 11 (bullseye), 12 (bookworm) and 13 (trixie): the release and support model (stable, oldstable, LTS, ELTS, point releases), apt sources in the deb822 format, archive components and the security pocket, backports and pinning, security tracking with debian-security-support, debsecan and unattended-upgrades, needrestart, release-to-release upgrades and their per-release gotchas, the tmpfs /tmp and sysctl.conf changes in 13, and preseed. Triggers include \"Debian\", \"trixie\", \"bookworm\", \"bullseye\", \"Debian 13\", \"Debian LTS\", \"Debian ELTS\", \"oldstable\", \"backports\", \"sources.list\", \"deb822\", \"non-free-firmware\", \"debsecan\", \"check-support-status\", \"apt full-upgrade\", \"preseed\", \"upgrade Debian 12 to 13\". NOT for Ubuntu (ubuntu-ops), NOT for RHEL-family hosts (rhel-family-ops), NOT for SUSE (sles-ops), NOT for generic Linux operation such as systemd units, journalctl, LVM and backups (linux-host-ops), NOT for first-boot commissioning (linux-host-bringup), NOT for Proxmox VE hosts (proxmox-ops), NOT for choosing a distribution (operating-system-selection)."
+description: "Use when administering Debian 11 bullseye, 12 bookworm or 13 trixie: release and LTS/ELTS support, deb822 sources.list, backports, pinning, security pocket, debsecan, debian-security-support, check-support-status, unattended-upgrades, needrestart, apt full-upgrade, upgrade Debian 12 to 13, tmpfs /tmp, sysctl.conf, preseed. Not for Ubuntu (`ubuntu-ops`), RHEL family (`rhel-family-ops`), SUSE (`sles-ops`), generic Linux (`linux-host-ops`), first boot (`linux-host-bringup`), Proxmox (`proxmox-ops`) or distro choice (`operating-system-selection`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Debian operations
@@ -122,3 +122,7 @@ The scripts are POSIX `sh` (the default `/bin/sh` on Debian is dash), read state
 ## Bottom line
 
 Know the release and who patches it, keep sources and backports in step with it, upgrade one release at a time from the release notes, and take support dates from debian.org rather than memory.
+
+## Scope notes (moved from the description)
+
+Use for Debian-specific administration on 11 (bullseye), 12 (bookworm) and 13 (trixie): the release and support model (stable, oldstable, LTS, ELTS, point releases), apt sources in the deb822 format, archive components and the security pocket, backports and pinning, security tracking with debian-security-support, debsecan and unattended-upgrades, needrestart, release-to-release upgrades and their per-release gotchas, the tmpfs /tmp and sysctl.conf changes in 13, and preseed. Triggers include "Debian", "trixie", "bookworm", "bullseye", "Debian 13", "Debian LTS", "Debian ELTS", "oldstable", "backports", "sources.list", "deb822", "non-free-firmware", "debsecan", "check-support-status", "apt full-upgrade", "preseed", "upgrade Debian 12 to 13". NOT for Ubuntu (ubuntu-ops), NOT for RHEL-family hosts (rhel-family-ops), NOT for SUSE (sles-ops), NOT for generic Linux operation such as systemd units, journalctl, LVM and backups (linux-host-ops), NOT for first-boot commissioning (linux-host-bringup), NOT for Proxmox VE hosts (proxmox-ops), NOT for choosing a distribution (operating-system-selection).

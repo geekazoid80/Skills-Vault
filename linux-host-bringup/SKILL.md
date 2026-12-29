@@ -1,8 +1,8 @@
 ---
 name: linux-host-bringup
-description: Use when bringing up a Linux server / VM / LXC / NUC for hosting (web service, reverse-proxied app, static site, monitoring agent), hardening an existing host, or reviewing one. Triggers include "set up a new VM for X", "bring up an LXC for Y", "harden this host", "add a domain to this server", "reverse-proxy this app", "issue an HTTPS cert", "open the firewall for Z", "switch this host to key-only SSH", "this NUC is a fresh install". Walks the phased workflow (intake, secure access, firewall, web server, hosting branch, HTTPS, validation, optional tuning) with hard safety gates between phases (do not change SSH auth in the only active session; do not issue certs before DNS resolves; do not force HTTP-to-HTTPS redirect before HTTPS works). Customised localised version of obra/superpowers/skills/secure-linux-web-hosting (originally xixu-me/skills); cross-references systematic-debugging for failures, plan-time-tooling for the deploy-checklist trigger, secrets-hygiene for SSH keys and ACME credentials.
+description: "Use when bringing up, hardening or reviewing a Linux server, VM, LXC or NUC for hosting (web service, reverse-proxied app, static site, monitoring agent): \"set up a new VM\", \"harden this host\", \"add a domain\", \"reverse-proxy this app\", \"issue an HTTPS cert\", \"open the firewall\", \"key-only SSH\", fresh install. Safety gates: never change SSH auth in your only active session, issue no certificate before DNS resolves, no forced HTTP-to-HTTPS redirect before HTTPS works. Not for ongoing host operations (use `linux-host-ops`)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Linux Host Bringup
@@ -251,3 +251,7 @@ For a hardening or troubleshooting review, provide:
 ## Bottom line
 
 Phases run in order. Safety gates are hard stops, not suggestions. Verify docs before commands. Validate end-to-end before declaring done. Optional tuning waits until the basics work.
+
+## Scope notes (moved from the description)
+
+Use when bringing up a Linux server / VM / LXC / NUC for hosting (web service, reverse-proxied app, static site, monitoring agent), hardening an existing host, or reviewing one. Triggers include "set up a new VM for X", "bring up an LXC for Y", "harden this host", "add a domain to this server", "reverse-proxy this app", "issue an HTTPS cert", "open the firewall for Z", "switch this host to key-only SSH", "this NUC is a fresh install". Walks the phased workflow (intake, secure access, firewall, web server, hosting branch, HTTPS, validation, optional tuning) with hard safety gates between phases (do not change SSH auth in the only active session; do not issue certs before DNS resolves; do not force HTTP-to-HTTPS redirect before HTTPS works). Customised localised version of obra/superpowers/skills/secure-linux-web-hosting (originally xixu-me/skills); cross-references systematic-debugging for failures, plan-time-tooling for the deploy-checklist trigger, secrets-hygiene for SSH keys and ACME credentials.

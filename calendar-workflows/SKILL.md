@@ -1,8 +1,8 @@
 ---
 name: calendar-workflows
-description: Use when the user wants to do something concrete with their calendar via the wired MCP. Triggers include "what's on my calendar", "find a slot for", "schedule a meeting with", "suggest a time for", "move that meeting", "cancel that meeting", "respond to that invite", "list my calendars", "free / busy check", "block time for". Does NOT fire on idle calendar talk ("I'm busy", "I have a meeting") absent a concrete action verb, and does NOT fire on workflow design ("how should we run our team standup") which is operational, not a calendar action. An estate may pin the access path instead (a direct API under a named token identity, connectors forbidden, for identity control and auditability); check for that rule first, it overrides this skill's routing.
+description: "Use when doing something concrete with the user's calendar via the wired MCP, such as what's on my calendar, find a slot, schedule a meeting with, suggest a time, move or cancel that meeting, respond to that invite, list my calendars, free/busy check, block time. Check first for an estate access rule (for example a direct API only, connectors forbidden), which overrides this skill. Not for idle calendar talk (I'm busy) or workflow design such as how to run a standup."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Calendar Workflows
@@ -136,3 +136,7 @@ See `utc-timestamps` for the broader storage / transmission discipline; this ski
 ## Bottom Line
 
 Default to `suggest_time` for any availability question. Always pass explicit timezone in every datetime. Confirm scope on recurring-event mutations. Show the user the proposed event before creating, updating, or deleting; show the proposed response before RSVPing.
+
+## Scope notes (moved from the description)
+
+Use when the user wants to do something concrete with their calendar via the wired MCP. Triggers include "what's on my calendar", "find a slot for", "schedule a meeting with", "suggest a time for", "move that meeting", "cancel that meeting", "respond to that invite", "list my calendars", "free / busy check", "block time for". Does NOT fire on idle calendar talk ("I'm busy", "I have a meeting") absent a concrete action verb, and does NOT fire on workflow design ("how should we run our team standup") which is operational, not a calendar action. An estate may pin the access path instead (a direct API under a named token identity, connectors forbidden, for identity control and auditability); check for that rule first, it overrides this skill's routing.

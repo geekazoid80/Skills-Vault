@@ -1,8 +1,8 @@
 ---
 name: sales-enablement
-description: "When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. Also use when the user mentions 'sales deck,' 'pitch deck,' 'one-pager,' 'leave-behind,' 'objection handling,' 'deal-specific ROI analysis,' 'demo script,' 'talk track,' 'sales playbook,' 'proposal template,' 'buyer persona card,' 'help my sales team,' 'sales materials,' or 'what should I give my sales reps.' Use this for any document or asset that helps a sales team close deals. For competitor comparison pages and battle cards, see competitor-alternatives. For marketing website copy, see copywriting. For cold outreach emails, see cold-email."
+description: "Use when creating sales collateral that helps a team close deals: sales deck, pitch deck, one-pager, leave-behind, objection handling, deal-specific ROI analysis, demo script, talk track, sales playbook, proposal template, buyer persona card, help my sales team, sales materials, what should I give my sales reps. Not for competitor comparison pages and battle cards (use `competitor-alternatives`), website copy (use `copywriting`) or cold outreach email (use `cold-email`)."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Sales Enablement
@@ -344,3 +344,7 @@ If context is missing, ask:
 - `customer-research`: ICP, persona, and pain-point evidence that anchors the deck story, the one-pager problem statement, and the objection-handling doc.
 - `marketing-psychology`: persuasion, anchoring, social proof, and framing applied to deck slides, ROI displays, and proposal exec summaries.
 - `humanise-comms`: voice and tone discipline for human-bound sales communications (proposal cover notes, follow-up emails, executive summaries).
+
+## Scope notes (moved from the description)
+
+When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. Also use when the user mentions 'sales deck,' 'pitch deck,' 'one-pager,' 'leave-behind,' 'objection handling,' 'deal-specific ROI analysis,' 'demo script,' 'talk track,' 'sales playbook,' 'proposal template,' 'buyer persona card,' 'help my sales team,' 'sales materials,' or 'what should I give my sales reps.' Use this for any document or asset that helps a sales team close deals. For competitor comparison pages and battle cards, see competitor-alternatives. For marketing website copy, see copywriting. For cold outreach emails, see cold-email.

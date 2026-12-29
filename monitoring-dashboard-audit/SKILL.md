@@ -1,9 +1,9 @@
 ---
 name: monitoring-dashboard-audit
-description: "Use for a read-only audit of a network monitoring stack built on Grafana and Prometheus: dashboard inventory and staleness, panel and PromQL query quality, alert rule coverage and tuning, SLA and SLO report accuracy, and data source health (scrape targets, cardinality, retention, remote write). Triggers include \"audit our Grafana dashboards\", \"monitoring gap assessment\", \"which devices have no dashboard or alert\", \"alert fatigue\", \"too many alerts\", \"alerts nobody acts on\", \"dashboard shows no data\", \"PromQL review\", \"recording rule candidates\", \"SLO or error budget looks wrong\", \"burn rate alerting\", \"is monitoring ready for the migration\", \"did monitoring catch the incident\", \"cardinality explosion\", \"scrape target down\". Produces a coverage scorecard and prioritised findings; never changes dashboards, alerts or data sources. NOT for building dashboards or writing alert rules (grafana-dashboards, prometheus-configuration), NOT for defining SLOs from scratch (slo-implementation), NOT for choosing a monitoring platform (network-monitoring-selection), NOT for Zabbix (zabbix-templates-and-triage)."
+description: "Use when auditing, read-only, Grafana and Prometheus monitoring: stale dashboards, devices with no dashboard or alert, alert fatigue, \"dashboard shows no data\", PromQL review, recording rules, wrong SLO or error budget, scrape target down, cardinality explosion, migration readiness. Never changes anything. Not for building dashboards or alerts (`grafana-dashboards`, `prometheus-configuration`), new SLOs (`slo-implementation`), choosing a platform (`network-monitoring-selection`) or Zabbix (`zabbix-templates-and-triage`)."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Monitoring dashboard audit
@@ -257,3 +257,7 @@ Measure monitoring against the inventory it should cover, then check each layer:
 ## Provenance
 
 Re-authored from the Apache-2.0 `monitoring-dashboard-audit` skill in `vahagn-madatyan/netsec-skills-suite`. Upstream persona, safety-tier and tool-dependency metadata removed; the six-step procedure, severity tables, decision trees and report template kept; cross-references and secrets handling added for this vault.
+
+## Scope notes (moved from the description)
+
+Use for a read-only audit of a network monitoring stack built on Grafana and Prometheus: dashboard inventory and staleness, panel and PromQL query quality, alert rule coverage and tuning, SLA and SLO report accuracy, and data source health (scrape targets, cardinality, retention, remote write). Triggers include "audit our Grafana dashboards", "monitoring gap assessment", "which devices have no dashboard or alert", "alert fatigue", "too many alerts", "alerts nobody acts on", "dashboard shows no data", "PromQL review", "recording rule candidates", "SLO or error budget looks wrong", "burn rate alerting", "is monitoring ready for the migration", "did monitoring catch the incident", "cardinality explosion", "scrape target down". Produces a coverage scorecard and prioritised findings; never changes dashboards, alerts or data sources. NOT for building dashboards or writing alert rules (grafana-dashboards, prometheus-configuration), NOT for defining SLOs from scratch (slo-implementation), NOT for choosing a monitoring platform (network-monitoring-selection), NOT for Zabbix (zabbix-templates-and-triage).

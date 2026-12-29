@@ -1,9 +1,9 @@
 ---
 name: ipam-dns-audit
-description: "Use for a read-only reconciliation audit of IP address management and DNS: comparing what the IPAM records (prefix hierarchy, reservations, VLAN mapping, DHCP scopes) with what the network actually shows (ARP, DHCP leases, DNS answers), and reporting subnet utilisation, forward and reverse DNS consistency, stale and orphaned records, duplicate IPs, overlapping subnets and DHCP scope exhaustion. Platform-agnostic, with API patterns for NetBox, Infoblox and BlueCat. Triggers include \"subnet is running out of addresses\", \"IPAM utilisation audit\", \"duplicate IP address\", \"IP conflict\", \"stale DNS records\", \"orphaned PTR\", \"forward and reverse DNS mismatch\", \"DHCP scope exhaustion\", \"overlapping prefixes\", \"IPAM does not match reality\", \"pre-migration IP audit\", \"IPv6 adoption coverage\". NOT for the NetBox, Nautobot or Infrahub platform operations or device-and-cable reconciliation (network-source-of-truth), NOT for running or tuning a DNS server (dns-network-ops, bind-dns-ops, windows-dns-ops, powerdns-ops, unbound-dns-ops), NOT for active host scanning (nmap-scanning), NOT for DNSSEC or resolver security design (dns-network-ops)."
+description: "Use when auditing IPAM and DNS against the live network, read-only (NetBox, Infoblox, BlueCat): subnet running out, duplicate IP or IP conflict, stale DNS records, orphaned PTR, forward and reverse mismatch, DHCP scope exhaustion, overlapping prefixes, pre-migration IP audit, IPv6 coverage. Not for NetBox, Nautobot or Infrahub operations (`network-source-of-truth`), DNS server tuning or DNSSEC design (`dns-network-ops`, `bind-dns-ops`, `windows-dns-ops`, `powerdns-ops`, `unbound-dns-ops`) or host scanning (`nmap-scanning`)."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # IPAM and DNS reconciliation audit
@@ -237,3 +237,7 @@ Take the IPAM's claim and test it against ARP, leases and authoritative DNS. Rep
 ## Provenance
 
 Re-authored from the Apache-2.0 `ipam-dns-audit` skill in `vahagn-madatyan/netsec-skills-suite`. Upstream persona, safety-tier and tool-dependency metadata removed; the six-step procedure, thresholds, decision trees and report template kept; ARP timer facts corrected; scope and authorisation guidance and cross-references added for this vault.
+
+## Scope notes (moved from the description)
+
+Use for a read-only reconciliation audit of IP address management and DNS: comparing what the IPAM records (prefix hierarchy, reservations, VLAN mapping, DHCP scopes) with what the network actually shows (ARP, DHCP leases, DNS answers), and reporting subnet utilisation, forward and reverse DNS consistency, stale and orphaned records, duplicate IPs, overlapping subnets and DHCP scope exhaustion. Platform-agnostic, with API patterns for NetBox, Infoblox and BlueCat. Triggers include "subnet is running out of addresses", "IPAM utilisation audit", "duplicate IP address", "IP conflict", "stale DNS records", "orphaned PTR", "forward and reverse DNS mismatch", "DHCP scope exhaustion", "overlapping prefixes", "IPAM does not match reality", "pre-migration IP audit", "IPv6 adoption coverage". NOT for the NetBox, Nautobot or Infrahub platform operations or device-and-cable reconciliation (network-source-of-truth), NOT for running or tuning a DNS server (dns-network-ops, bind-dns-ops, windows-dns-ops, powerdns-ops, unbound-dns-ops), NOT for active host scanning (nmap-scanning), NOT for DNSSEC or resolver security design (dns-network-ops).

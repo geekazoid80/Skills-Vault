@@ -1,8 +1,8 @@
 ---
 name: cold-email
-description: Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Also use when the user mentions "cold outreach," "prospecting email," "outbound email," "email to leads," "reach out to prospects," "sales email," "follow-up email sequence," "nobody's replying to my emails," or "how do I write a cold email." Covers subject lines, opening lines, body copy, CTAs, personalisation, and multi-touch follow-up sequences. For warm or lifecycle email sequences, see email-sequence. For sales collateral beyond emails, see sales-enablement.
+description: "Use when writing B2B cold emails and follow-up sequences that get replies (cold outreach, prospecting, outbound, sales development or SDR emails). Triggers include cold outreach, email to leads, reach out to prospects, sales email, follow-up email sequence, nobody's replying to my emails, how do I write a cold email. Covers subject lines, openings, body, CTAs and personalisation. Not for warm or lifecycle sequences (use `email-sequence`) or other sales collateral (use `sales-enablement`)."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Cold Email Writing
@@ -145,3 +145,7 @@ Before presenting, gut-check:
 - `copy-editing`: seven-sweep refresh of an existing cold-email draft (clarity, voice, value, engagement, structure, data, urgency) before sending at scale.
 - `customer-research`: ICP and pain-point evidence that should inform the value-prop line in any cold-email; without research, personalisation is guesswork.
 - `humanise-comms`: voice and tone enforcement for the human-bound communication; cold-email is exactly the kind of writing where the AI tells are most damaging.
+
+## Scope notes (moved from the description)
+
+Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Also use when the user mentions "cold outreach," "prospecting email," "outbound email," "email to leads," "reach out to prospects," "sales email," "follow-up email sequence," "nobody's replying to my emails," or "how do I write a cold email." Covers subject lines, opening lines, body copy, CTAs, personalisation, and multi-touch follow-up sequences. For warm or lifecycle email sequences, see email-sequence. For sales collateral beyond emails, see sales-enablement.

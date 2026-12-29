@@ -1,8 +1,8 @@
 ---
 name: ai-seo
-description: "When the user wants to optimise content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimisation,' 'generative engine optimisation,' 'LLM optimisation,' 'AI Overviews,' 'optimise for ChatGPT,' 'optimise for Perplexity,' 'AI citations,' 'AI visibility,' 'zero-click search,' 'how do I show up in AI answers,' 'LLM mentions,' or 'optimise for Claude / Gemini.' Use this whenever someone wants their content to be cited or surfaced by AI assistants and AI search engines. For traditional technical and on-page SEO audits, see seo-audit. For structured data implementation, see schema-markup."
+description: "Use when optimising content for AI search engines, so it gets cited by LLMs or appears in AI-generated answers (AI SEO, AEO, GEO, LLMO, answer engine or generative engine optimisation). Triggers include AI Overviews, optimise for ChatGPT, Perplexity, Claude or Gemini, AI citations, AI visibility, LLM mentions, zero-click search, how do I show up in AI answers. Not for technical or on-page SEO audits (use `seo-audit`) or structured data (use `schema-markup`)."
 metadata:
-  version: 2.2.0
+  version: 2.3.0
 ---
 
 # AI SEO
@@ -441,3 +441,7 @@ Vendor-neutral baseline; pick what fits the team. Common pairings:
 - `cite-sources`: the citation discipline that underpins the Authority pillar (+28% visibility in the Princeton GEO research); claims without attribution don't get cited.
 - `customer-research`: the FAQ section pulls directly from voice-of-customer data; the more your headings match natural-language query patterns, the more AI cites you.
 - `humanise-comms`: voice discipline; AI also penalises copy that "reads like it was written by an algorithm".
+
+## Scope notes (moved from the description)
+
+When the user wants to optimise content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimisation,' 'generative engine optimisation,' 'LLM optimisation,' 'AI Overviews,' 'optimise for ChatGPT,' 'optimise for Perplexity,' 'AI citations,' 'AI visibility,' 'zero-click search,' 'how do I show up in AI answers,' 'LLM mentions,' or 'optimise for Claude / Gemini.' Use this whenever someone wants their content to be cited or surfaced by AI assistants and AI search engines. For traditional technical and on-page SEO audits, see seo-audit. For structured data implementation, see schema-markup.

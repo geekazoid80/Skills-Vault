@@ -1,8 +1,8 @@
 ---
 name: gmail-workflows
-description: Use when the user wants to do something concrete with their Gmail via the wired MCP. Triggers include "find that thread about", "search my inbox for", "read that email from", "draft an email to", "draft a reply to", "label that thread", "create a Gmail label", "list my drafts", "follow up on that thread", "triage my inbox by label". Does NOT fire on generic "email" mentions (SMTP design, deliverability, cold outreach copy belong to smtp-deliverability, cold-email, email-sequence). Does NOT fire on "send" requests because the wired MCP only drafts; surface this constraint to the user instead. An estate may pin the access path (a direct API under a named token identity, connectors forbidden, for identity control and auditability); check for that rule first, it overrides this skill's routing.
+description: "Use when doing concrete Gmail work by the wired MCP: find that thread about, search my inbox, read that email from, draft an email or reply, label a thread, create a Gmail label, list my drafts, follow up, triage my inbox by label. The MCP only drafts, so tell the user it cannot send. Check first for an estate access rule (for example direct API only, connectors forbidden); it overrides this skill. Not for generic email topics (use `smtp-deliverability`, `cold-email`, `email-sequence`)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Gmail Workflows
@@ -144,3 +144,7 @@ The wired Gmail MCP (`mcp__d76379c3...`) exposes:
 ## Bottom Line
 
 The wired Gmail MCP drafts; it does not send. Always show the user the full draft (recipients, subject, body) before `create_draft`. Apply `humanise-comms` voice rules to every draft body. Search-then-read before drafting a reply. Defer copy shape to `cold-email` / `email-sequence`; defer deliverability infrastructure to `smtp-deliverability`.
+
+## Scope notes (moved from the description)
+
+Use when the user wants to do something concrete with their Gmail via the wired MCP. Triggers include "find that thread about", "search my inbox for", "read that email from", "draft an email to", "draft a reply to", "label that thread", "create a Gmail label", "list my drafts", "follow up on that thread", "triage my inbox by label". Does NOT fire on generic "email" mentions (SMTP design, deliverability, cold outreach copy belong to smtp-deliverability, cold-email, email-sequence). Does NOT fire on "send" requests because the wired MCP only drafts; surface this constraint to the user instead. An estate may pin the access path (a direct API under a named token identity, connectors forbidden, for identity control and auditability); check for that rule first, it overrides this skill's routing.

@@ -1,8 +1,8 @@
 ---
 name: improve-codebase-architecture
-description: Use when auditing an existing codebase for architectural friction and proposing deepening opportunities (refactors that turn shallow modules into deep ones). Triggers include "improve the architecture", "find refactoring opportunities", "what should we deepen", "this code feels coupled", "make this more testable", "review the architecture of X", "audit this module", "find shallow modules", "consolidate tightly-coupled modules", "make this more AI-navigable". Defers to greedy-with-constraints for the architectural vocabulary (module / interface / seam / adapter / depth / leverage / locality, plus the deletion test, plus dependency categories for deepening) and to subagent-delegation for the parallel-sub-agent design pattern when alternative interfaces need exploring. NOT for design-time greenfield work (use greedy-with-constraints directly). NOT for finding bugs (see engineering:debug). NOT for the writing-side TDD discipline (see tdd). Localised orchestrator that folds mattpocock/skills/engineering/improve-codebase-architecture's workflow; the supporting reference files (LANGUAGE, DEEPENING, INTERFACE-DESIGN) are folded into greedy-with-constraints and subagent-delegation as the canonical homes.
+description: "Use when auditing an existing codebase for architectural friction and proposing refactors that turn shallow modules into deep ones: \"improve the architecture\", find refactoring opportunities, what should we deepen, code feels coupled, make this testable or AI-navigable, review this module, consolidate tightly-coupled modules. Not for greenfield design (use `greedy-with-constraints`, which also holds the vocabulary), finding bugs (`engineering:debug`) or TDD (`tdd`)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Improve Codebase Architecture
@@ -140,3 +140,7 @@ Then ASK the user how to proceed, per the standard "do not default-then-act" rul
 ## Bottom Line
 
 Find architectural friction; surface deepening candidates; grill the chosen one; design alternatives in parallel when alternatives exist; commit to a shape with the user's confirmation. Vocabulary and patterns live in their canonical homes; this skill orchestrates them.
+
+## Scope notes (moved from the description)
+
+Use when auditing an existing codebase for architectural friction and proposing deepening opportunities (refactors that turn shallow modules into deep ones). Triggers include "improve the architecture", "find refactoring opportunities", "what should we deepen", "this code feels coupled", "make this more testable", "review the architecture of X", "audit this module", "find shallow modules", "consolidate tightly-coupled modules", "make this more AI-navigable". Defers to greedy-with-constraints for the architectural vocabulary (module / interface / seam / adapter / depth / leverage / locality, plus the deletion test, plus dependency categories for deepening) and to subagent-delegation for the parallel-sub-agent design pattern when alternative interfaces need exploring. NOT for design-time greenfield work (use greedy-with-constraints directly). NOT for finding bugs (see engineering:debug). NOT for the writing-side TDD discipline (see tdd). Localised orchestrator that folds mattpocock/skills/engineering/improve-codebase-architecture's workflow; the supporting reference files (LANGUAGE, DEEPENING, INTERFACE-DESIGN) are folded into greedy-with-constraints and subagent-delegation as the canonical homes.

@@ -1,8 +1,8 @@
 ---
 name: to-prd
-description: When the user wants to turn the current conversation context and codebase understanding into a PRD (product requirements document) and publish it to an issue tracker. Also use when the user mentions "write a PRD from this," "synthesise this into a PRD," "draft a PRD from what we've discussed," "create a spec from this thread," "publish this as a PRD," or "turn this into a product spec." Use this whenever someone wants the synthesis already in the conversation captured as a structured PRD without a fresh round of interviewing. For breaking a PRD into vertical-slice issues afterwards, see to-issues. For triaging issues that result, see triage.
+description: "Use when turning the current conversation and codebase understanding into a PRD (product requirements document) and publishing it to an issue tracker, with no fresh interview: write a PRD from this, synthesise this into a PRD, draft a PRD from what we've discussed, create a spec from this thread, publish this as a PRD, turn this into a product spec. Not for splitting a PRD into vertical-slice issues (use `to-issues`) or triaging the resulting issues (use `triage`)."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # To PRD
@@ -109,3 +109,7 @@ Any further notes about the feature.
 - `prototype`: if any implementation decision is genuinely uncertain ("does this state model feel right?"), build a prototype first and inline the validated snippet into the PRD's Implementation Decisions section.
 - `improve-codebase-architecture`: if the Implementation Decisions reveal architectural friction, route that work through architecture first.
 - `humanise-comms`: the PRD will be read by humans (maintainers, AFK agents); apply vault voice discipline to the prose sections.
+
+## Scope notes (moved from the description)
+
+When the user wants to turn the current conversation context and codebase understanding into a PRD (product requirements document) and publish it to an issue tracker. Also use when the user mentions "write a PRD from this," "synthesise this into a PRD," "draft a PRD from what we've discussed," "create a spec from this thread," "publish this as a PRD," or "turn this into a product spec." Use this whenever someone wants the synthesis already in the conversation captured as a structured PRD without a fresh round of interviewing. For breaking a PRD into vertical-slice issues afterwards, see to-issues. For triaging issues that result, see triage.

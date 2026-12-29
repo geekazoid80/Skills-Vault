@@ -1,8 +1,8 @@
 ---
 name: tdd
-description: Use when implementing any new feature, fixing any bug, or making any behaviour change in production code, BEFORE writing the implementation. Triggers include "implement X", "fix the Y bug", "add a Z method", "refactor A to do B", "build feature C", "red-green-refactor", "test-first", "write tests for", "TDD this", "integration test for", "make this testable". NOT for throwaway prototypes, generated code, or pure config edits (ask the user). Defers to the project's own test stack and conventions (Vitest/pytest/Go testing/etc., ephemeral-DB scaffolds documented in the project's AGENTS.md). Cross-references completion-gate (TDD fires BEFORE writing; completion-gate fires AT or AFTER claiming done) and subagent-delegation (when delegating implementation to a sub-agent, brief them with the TDD discipline upfront). Localised version that folds obra/superpowers/test-driven-development (philosophy plus rationalisation prevention) and mattpocock/skills/engineering/tdd (tactical workflow plus anti-pattern guidance).
+description: "Use when implementing a feature, fixing a bug, refactoring or otherwise changing production behaviour, BEFORE writing the implementation. Triggers: \"implement X\", \"fix the Y bug\", \"add a method\", \"refactor\", \"build feature\", red-green-refactor, test-first, \"write tests for\", \"TDD this\", integration test, \"make this testable\". Follow the project's own test stack. Ask the user for throwaway prototypes, generated code or pure config edits. Brief sub-agents on TDD when delegating."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Test-Driven Development
@@ -482,3 +482,7 @@ After this checklist passes, the chunk transitions into the `completion-gate` li
 Write the test first. Watch it fail. Write minimal code to pass. Refactor. Move on.
 
 If you skipped any of those steps, you did not do TDD; you wrote tests-after, and tests-after prove nothing. Delete the code and start over.
+
+## Scope notes (moved from the description)
+
+Use when implementing any new feature, fixing any bug, or making any behaviour change in production code, BEFORE writing the implementation. Triggers include "implement X", "fix the Y bug", "add a Z method", "refactor A to do B", "build feature C", "red-green-refactor", "test-first", "write tests for", "TDD this", "integration test for", "make this testable". NOT for throwaway prototypes, generated code, or pure config edits (ask the user). Defers to the project's own test stack and conventions (Vitest/pytest/Go testing/etc., ephemeral-DB scaffolds documented in the project's AGENTS.md). Cross-references completion-gate (TDD fires BEFORE writing; completion-gate fires AT or AFTER claiming done) and subagent-delegation (when delegating implementation to a sub-agent, brief them with the TDD discipline upfront). Localised version that folds obra/superpowers/test-driven-development (philosophy plus rationalisation prevention) and mattpocock/skills/engineering/tdd (tactical workflow plus anti-pattern guidance).

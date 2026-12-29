@@ -1,9 +1,9 @@
 ---
 name: wsl-ops
-description: "Use for Windows Subsystem for Linux (WSL) administration and troubleshooting on Windows 10 and 11: installing and updating WSL, WSL 1 versus WSL 2, distribution management (import, export, move, resize), .wslconfig and wsl.conf settings, memory and virtual disk growth, networking (NAT, mirrored, DNS tunnelling, proxy, VPN, Hyper-V firewall, port proxy), systemd, GPU and USB access, WSLg, Windows filesystem performance, and enterprise control with Intune and the Defender for Endpoint plug-in. Triggers include \"WSL\", \"WSL2\", \"wsl --install\", \".wslconfig\", \"wsl.conf\", \"Vmmem\", \"ext4.vhdx\", \"wsl --shutdown\", \"mirrored networking\", \"WSL no internet behind VPN\", \"WSL disk space\", \"WSL systemd\", \"usbipd\", \"WSLg\", \"WSL containers\", \"Intune WSL policy\". NOT for administering the Linux distribution inside WSL as a server (linux-host-ops), NOT for Hyper-V hosts and VMs (hyper-v-ops), NOT for general Windows desktop administration (windows-client-ops), NOT for Docker or Podman themselves (docker-ops, podman-ops, container-runtime-selection)."
+description: "Use when administering or troubleshooting Windows Subsystem for Linux (WSL, WSL2): wsl --install, .wslconfig, wsl.conf, Vmmem memory, ext4.vhdx disk space, import/export distro, mirrored networking, no internet behind VPN, systemd, usbipd, GPU, WSLg, slow Windows filesystem, WSL containers, Intune policy, Defender plug-in. Not for server admin inside the distro (`linux-host-ops`), Hyper-V (`hyper-v-ops`), Windows desktop (`windows-client-ops`) or Docker and Podman (`docker-ops`, `podman-ops`, `container-runtime-selection`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # WSL operations
@@ -131,3 +131,7 @@ The scripts only read state, run as the current user (`wsl-health.ps1` also warn
 ## Bottom line
 
 Pin the WSL version and Windows build, keep files in the Linux filesystem, cap memory, export before anything destructive, choose mirrored networking where the build allows, and verify every default and enterprise control against Microsoft's current pages because WSL changes faster than Windows.
+
+## Scope notes (moved from the description)
+
+Use for Windows Subsystem for Linux (WSL) administration and troubleshooting on Windows 10 and 11: installing and updating WSL, WSL 1 versus WSL 2, distribution management (import, export, move, resize), .wslconfig and wsl.conf settings, memory and virtual disk growth, networking (NAT, mirrored, DNS tunnelling, proxy, VPN, Hyper-V firewall, port proxy), systemd, GPU and USB access, WSLg, Windows filesystem performance, and enterprise control with Intune and the Defender for Endpoint plug-in. Triggers include "WSL", "WSL2", "wsl --install", ".wslconfig", "wsl.conf", "Vmmem", "ext4.vhdx", "wsl --shutdown", "mirrored networking", "WSL no internet behind VPN", "WSL disk space", "WSL systemd", "usbipd", "WSLg", "WSL containers", "Intune WSL policy". NOT for administering the Linux distribution inside WSL as a server (linux-host-ops), NOT for Hyper-V hosts and VMs (hyper-v-ops), NOT for general Windows desktop administration (windows-client-ops), NOT for Docker or Podman themselves (docker-ops, podman-ops, container-runtime-selection).

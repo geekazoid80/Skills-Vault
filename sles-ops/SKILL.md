@@ -1,9 +1,9 @@
 ---
 name: sles-ops
-description: "Use for administering SUSE Linux Enterprise Server 15 SP4 to SP7 and SLES 16.0: the support lifecycle (general support, LTSS, per-minor dates on 16), registration with SUSEConnect, SCC and RMT, zypper patches and the exit codes scripts can use, Btrfs and Snapper snapshots and rollback, AppArmor on 15 versus SELinux on 16, YaST and wicked on 15 versus Agama, Cockpit and NetworkManager on 16, supportconfig, firewalld, and upgrades to 16. Triggers include \"SLES\", \"SUSE Linux Enterprise\", \"SLES 16\", \"SLES 15 SP7\", \"zypper\", \"zypper patch\", \"SUSEConnect\", \"SCC\", \"RMT\", \"Snapper\", \"snapper rollback\", \"Btrfs\", \"YaST\", \"Agama\", \"wicked\", \"supportconfig\", \"LTSS\", \"SLES end of life\". NOT for openSUSE Leap or Tumbleweed as products, NOT for RHEL-family hosts (rhel-family-ops), NOT for Ubuntu or Debian (ubuntu-ops, debian-ops), NOT for generic Linux operation such as systemd units, journalctl, LVM and backups (linux-host-ops), NOT for first-boot commissioning (linux-host-bringup), NOT for choosing a distribution (operating-system-selection)."
+description: "Use when administering SUSE Linux Enterprise Server (SLES 15 SP4 to SP7, SLES 16): zypper patch and exit codes, SUSEConnect, SCC, RMT, Snapper rollback, Btrfs, AppArmor or SELinux, YaST, wicked, Agama, supportconfig, firewalld, LTSS, end of life, upgrade to 16. Not for openSUSE, RHEL family (use `rhel-family-ops`), Ubuntu or Debian (use `ubuntu-ops`, `debian-ops`), generic Linux (use `linux-host-ops`), first boot (use `linux-host-bringup`) or distro choice (use `operating-system-selection`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # SLES operations
@@ -128,3 +128,7 @@ The scripts are POSIX `sh` (`/bin/sh` is bash on SLES), change no configuration,
 ## Bottom line
 
 Know the product version and service pack, keep the host registered and inside a supported phase, use `zypper patch` and Snapper's rollback with their limits understood, and remember that SLES 16 replaces YaST, wicked and AppArmor.
+
+## Scope notes (moved from the description)
+
+Use for administering SUSE Linux Enterprise Server 15 SP4 to SP7 and SLES 16.0: the support lifecycle (general support, LTSS, per-minor dates on 16), registration with SUSEConnect, SCC and RMT, zypper patches and the exit codes scripts can use, Btrfs and Snapper snapshots and rollback, AppArmor on 15 versus SELinux on 16, YaST and wicked on 15 versus Agama, Cockpit and NetworkManager on 16, supportconfig, firewalld, and upgrades to 16. Triggers include "SLES", "SUSE Linux Enterprise", "SLES 16", "SLES 15 SP7", "zypper", "zypper patch", "SUSEConnect", "SCC", "RMT", "Snapper", "snapper rollback", "Btrfs", "YaST", "Agama", "wicked", "supportconfig", "LTSS", "SLES end of life". NOT for openSUSE Leap or Tumbleweed as products, NOT for RHEL-family hosts (rhel-family-ops), NOT for Ubuntu or Debian (ubuntu-ops, debian-ops), NOT for generic Linux operation such as systemd units, journalctl, LVM and backups (linux-host-ops), NOT for first-boot commissioning (linux-host-bringup), NOT for choosing a distribution (operating-system-selection).

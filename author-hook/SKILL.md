@@ -1,8 +1,8 @@
 ---
 name: author-hook
-description: Use when authoring or maintaining a Claude Code hook (event-driven automation that runs on PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact, or Notification events). Triggers include "create a hook", "add a PreToolUse / PostToolUse / Stop hook", "validate tool use", "block dangerous commands", "load context on session start", "automate this on every Y", "set up event-driven automation", "use ${CLAUDE_PLUGIN_ROOT}". Distinguishes prompt-based hooks (LLM-driven; recommended for context-aware decisions) from command hooks (bash-driven; for fast deterministic checks). Covers all 9 event types, the plugin-vs-settings hooks.json format distinction, the input / output JSON contracts (stdin / hookSpecificOutput), exit codes (0 success, 2 blocking error), the matcher field, the $CLAUDE_ENV_FILE persistence trick for SessionStart, and the hookify lightweight rule format. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev/skills/hook-development plus anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules.
+description: "Use when authoring or maintaining a Claude Code hook: PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact or Notification. Triggers: \"create a hook\", \"validate tool use\", \"block dangerous commands\", \"load context on session start\", \"automate this on every Y\", event-driven automation, hooks.json, hookSpecificOutput, exit code 2, matcher, CLAUDE_PLUGIN_ROOT, CLAUDE_ENV_FILE, hookify rules, prompt-based versus command hooks."
 metadata:
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # Author Hook
@@ -429,3 +429,7 @@ Use full hooks.json when:
 ## Bottom line
 
 Prompt-based for context; command for deterministic. Both plugin and settings files wrap events in `{"hooks": {...}}`. Stop / SubagentStop need `reason` when blocking. SessionStart persists via `$CLAUDE_ENV_FILE`. The matcher narrows; the wildcard broadens. Hookify is the lightweight markdown alternative for simple patterns.
+
+## Scope notes (moved from the description)
+
+Use when authoring or maintaining a Claude Code hook (event-driven automation that runs on PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact, or Notification events). Triggers include "create a hook", "add a PreToolUse / PostToolUse / Stop hook", "validate tool use", "block dangerous commands", "load context on session start", "automate this on every Y", "set up event-driven automation", "use ${CLAUDE_PLUGIN_ROOT}". Distinguishes prompt-based hooks (LLM-driven; recommended for context-aware decisions) from command hooks (bash-driven; for fast deterministic checks). Covers all 9 event types, the plugin-vs-settings hooks.json format distinction, the input / output JSON contracts (stdin / hookSpecificOutput), exit codes (0 success, 2 blocking error), the matcher field, the $CLAUDE_ENV_FILE persistence trick for SessionStart, and the hookify lightweight rule format. Localised consolidation of anthropics/claude-plugins-official/plugins/plugin-dev/skills/hook-development plus anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules.

@@ -1,9 +1,9 @@
 ---
 name: network-topology-discovery
-description: "Use for building or validating a network topology map from the devices themselves: iterative discovery from a seed device using CDP and LLDP neighbours, MAC table and ARP correlation, and routing table analysis, on Cisco (IOS-XE / NX-OS), Juniper (JunOS) and Arista (EOS). Triggers include \"map the network\", \"discover topology\", \"CDP LLDP neighbours\", \"what is connected to this switch\", \"undocumented devices\", \"rogue device\", \"network diagram is stale\", \"post-acquisition inventory\", \"blast radius before maintenance\", \"L2 path between two hosts\", \"asymmetric link\", \"unresolved MAC\", \"find the next hop\". Read-only, layer by layer from L2 adjacency to L3 boundaries. NOT for reconciling devices against a NetBox, Nautobot or Infrahub record (network-source-of-truth), NOT for active network or port scanning (nmap-scanning), NOT for routing-protocol diagnosis (bgp-analysis, igp-routing-analysis), NOT for link error and optics diagnosis (interface-health)."
+description: "Use when mapping or validating network topology from the devices (Cisco IOS-XE or NX-OS, JunOS, Arista EOS): CDP and LLDP neighbours, MAC, ARP and routing tables, \"what is connected to this switch\", undocumented or rogue device, stale diagram, blast radius, L2 path, unresolved MAC, next hop. Read-only. Not for NetBox, Nautobot or Infrahub reconciliation (`network-source-of-truth`), port scanning (`nmap-scanning`), routing diagnosis (`bgp-analysis`, `igp-routing-analysis`) or link errors and optics (`interface-health`)."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Network topology discovery
@@ -308,3 +308,7 @@ Start from one seed, stay inside scope, read only. Join L2 neighbours, MAC and A
 ## Provenance
 
 Re-authored from the Apache-2.0 `network-topology-discovery` skill in `vahagn-madatyan/netsec-skills-suite`. Upstream persona, safety-tier and tool-dependency metadata removed; vendor commands, completeness and freshness tables, decision trees and report template kept; scope, credential and source-of-truth guidance added for this vault.
+
+## Scope notes (moved from the description)
+
+Use for building or validating a network topology map from the devices themselves: iterative discovery from a seed device using CDP and LLDP neighbours, MAC table and ARP correlation, and routing table analysis, on Cisco (IOS-XE / NX-OS), Juniper (JunOS) and Arista (EOS). Triggers include "map the network", "discover topology", "CDP LLDP neighbours", "what is connected to this switch", "undocumented devices", "rogue device", "network diagram is stale", "post-acquisition inventory", "blast radius before maintenance", "L2 path between two hosts", "asymmetric link", "unresolved MAC", "find the next hop". Read-only, layer by layer from L2 adjacency to L3 boundaries. NOT for reconciling devices against a NetBox, Nautobot or Infrahub record (network-source-of-truth), NOT for active network or port scanning (nmap-scanning), NOT for routing-protocol diagnosis (bgp-analysis, igp-routing-analysis), NOT for link error and optics diagnosis (interface-health).

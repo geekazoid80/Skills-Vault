@@ -1,8 +1,8 @@
 ---
 name: postgres-egress-optimizer
-description: Use when diagnosing or fixing excessive Postgres egress (network data transfer from database to application). Triggers include "the database bill is high", "unexpected data transfer costs", "network transfer charges", "egress spikes", "why is the bill so high", "database costs jumped", "SELECT * optimisation", "query overfetching", "reduce database costs", "the API is slow because of the database", or any review of query patterns for cost / efficiency. Walks the four-step loop (diagnose with pg_stat_statements; analyse the codebase; fix the five anti-patterns; verify). Vendor-agnostic; the patterns apply to any Postgres deployment regardless of who hosts it (RDS, Supabase, Neon, Crunchy, Aiven, Azure, GCP, bare). Customised vendor-neutral version of neondatabase/agent-skills/neon-postgres-egress-optimizer.
+description: "Use when diagnosing or cutting high Postgres egress (data transfer from database to app): database bill is high or jumped, unexpected data transfer or network charges, egress spikes, SELECT * optimisation, query overfetching, reduce database costs, API slow because of the database, or reviewing query patterns for cost. Uses pg_stat_statements and codebase analysis. Applies to any host (RDS, Supabase, Neon, Crunchy, Aiven, Azure, GCP, bare)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Postgres Egress Optimiser
@@ -264,3 +264,7 @@ Brief callouts where the vendor changes behaviour:
 ## Bottom line
 
 Diagnose with `pg_stat_statements`. Analyse the codebase. Fix one of five anti-patterns. Verify with after-measurement. Vendor-agnostic; the patterns apply regardless of who hosts the database.
+
+## Scope notes (moved from the description)
+
+Use when diagnosing or fixing excessive Postgres egress (network data transfer from database to application). Triggers include "the database bill is high", "unexpected data transfer costs", "network transfer charges", "egress spikes", "why is the bill so high", "database costs jumped", "SELECT * optimisation", "query overfetching", "reduce database costs", "the API is slow because of the database", or any review of query patterns for cost / efficiency. Walks the four-step loop (diagnose with pg_stat_statements; analyse the codebase; fix the five anti-patterns; verify). Vendor-agnostic; the patterns apply to any Postgres deployment regardless of who hosts it (RDS, Supabase, Neon, Crunchy, Aiven, Azure, GCP, bare). Customised vendor-neutral version of neondatabase/agent-skills/neon-postgres-egress-optimizer.

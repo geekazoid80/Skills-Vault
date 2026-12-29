@@ -1,8 +1,8 @@
 ---
 name: bash-defensive
-description: Use when writing or reviewing a non-trivial Bash script (production automation, CI/CD pipeline, sysadmin utility, deploy script, backup runner). Triggers include "write a bash script for X", "this script keeps failing silently", "harden this shell script", "add error handling to Y.sh", "set up shellcheck", "write tests for this script", "TDD this bash utility". Covers strict-mode setup (set -Eeuo pipefail), trap-based cleanup, variable safety (always quote, required-var assertions), array safety, conditional safety ([[ ]] vs [ ]), safe script-directory detection, ShellCheck configuration (.shellcheckrc, CI integration, suppress-with-reason), Bats test patterns (file structure, setup / teardown, assertions, fixtures, mocks). Localised consolidation of wshobson/agents/plugins/shell-scripting (bash-defensive-patterns + shellcheck-configuration + bats-testing-patterns folded into one skill).
+description: "Use when writing, reviewing or hardening a non-trivial Bash script (automation, CI/CD, sysadmin utility, deploy or backup runner). Triggers: \"write a bash script\", \"script keeps failing silently\", \"harden this shell script\", \"add error handling\", set -Eeuo pipefail, trap cleanup, quoting and required variables, arrays, [[ ]] vs [ ], script directory detection, ShellCheck, .shellcheckrc, Bats tests, mocks, \"TDD this bash utility\"."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Bash Defensive
@@ -333,3 +333,7 @@ Per `testing-anti-patterns`: prefer integration tests against real tools when fe
 ## Bottom line
 
 Strict mode, trap-based cleanup, always quote, required-var assertions, ShellCheck on every commit, Bats for non-trivial scripts. The iron rule is the four-flag set at the top; everything else is the rest of the toolkit.
+
+## Scope notes (moved from the description)
+
+Use when writing or reviewing a non-trivial Bash script (production automation, CI/CD pipeline, sysadmin utility, deploy script, backup runner). Triggers include "write a bash script for X", "this script keeps failing silently", "harden this shell script", "add error handling to Y.sh", "set up shellcheck", "write tests for this script", "TDD this bash utility". Covers strict-mode setup (set -Eeuo pipefail), trap-based cleanup, variable safety (always quote, required-var assertions), array safety, conditional safety ([[ ]] vs [ ]), safe script-directory detection, ShellCheck configuration (.shellcheckrc, CI integration, suppress-with-reason), Bats test patterns (file structure, setup / teardown, assertions, fixtures, mocks). Localised consolidation of wshobson/agents/plugins/shell-scripting (bash-defensive-patterns + shellcheck-configuration + bats-testing-patterns folded into one skill).

@@ -1,9 +1,9 @@
 ---
 name: interface-health
-description: "Use for interface and link health assessment on Cisco (IOS-XE / NX-OS), Juniper (JunOS) and Arista (EOS): admin and oper state, CRC, input and output errors, runts and giants, input and output discards, interface flaps and resets, optical power (DOM) and laser bias, and utilisation, graded against severity tiers. Triggers include \"interface down\", \"interface flapping\", \"CRC errors\", \"input errors\", \"output drops\", \"packet loss on a link\", \"duplex mismatch\", \"giants\", \"runts\", \"SFP low Rx power\", \"DOM readings\", \"optic failing\", \"microburst\", \"link saturation\", \"err-disabled\", \"after cable or optic swap\". Physical and data-link layers only. NOT for routing-protocol or adjacency diagnosis (bgp-analysis, igp-routing-analysis, evpn-vxlan-fabric), NOT for wireless RF health (wireless-ops), NOT for choosing a monitoring platform (network-monitoring-selection), NOT for building the topology map (network-topology-discovery)."
+description: "Use when assessing interface or link health on Cisco IOS-XE or NX-OS, Juniper JunOS or Arista EOS, such as interface down or flapping, err-disabled, CRC or input errors, output drops, packet loss, duplex mismatch, giants, runts, SFP low Rx power, DOM, failing optic, microburst, saturation, after a cable or optic swap. Physical and data-link layers only. Not for routing adjacencies (use `bgp-analysis`, `igp-routing-analysis`, `evpn-vxlan-fabric`), wireless RF (`wireless-ops`), monitoring platform choice or topology mapping."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Interface health assessment
@@ -295,3 +295,7 @@ Take deltas, not totals. Work from state to errors to discards to flaps to optic
 ## Provenance
 
 Re-authored from the Apache-2.0 `interface-health` skill in `vahagn-madatyan/netsec-skills-suite`. Upstream persona, safety-tier and tool-dependency metadata removed; vendor commands, severity tiers, optic ranges, decision trees and report template kept; cross-references repointed to this vault.
+
+## Scope notes (moved from the description)
+
+Use for interface and link health assessment on Cisco (IOS-XE / NX-OS), Juniper (JunOS) and Arista (EOS): admin and oper state, CRC, input and output errors, runts and giants, input and output discards, interface flaps and resets, optical power (DOM) and laser bias, and utilisation, graded against severity tiers. Triggers include "interface down", "interface flapping", "CRC errors", "input errors", "output drops", "packet loss on a link", "duplex mismatch", "giants", "runts", "SFP low Rx power", "DOM readings", "optic failing", "microburst", "link saturation", "err-disabled", "after cable or optic swap". Physical and data-link layers only. NOT for routing-protocol or adjacency diagnosis (bgp-analysis, igp-routing-analysis, evpn-vxlan-fabric), NOT for wireless RF health (wireless-ops), NOT for choosing a monitoring platform (network-monitoring-selection), NOT for building the topology map (network-topology-discovery).

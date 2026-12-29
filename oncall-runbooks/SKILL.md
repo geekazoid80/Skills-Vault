@@ -1,8 +1,8 @@
 ---
 name: oncall-runbooks
-description: Use when writing or running incident response. Triggers include "we have an incident", "production is down", "the API is returning 500s", "draft an incident runbook", "write a postmortem for X", "do an incident review", "set up on-call for Y", "incoming on-call handoff", "I'm going on call next week", "what's our SEV1 procedure". Covers severity classification (SEV1-4), runbook structure (overview, detection, triage, mitigation, root cause, resolution, communication, escalation), postmortem structure (executive summary, timeline, root cause with 5 whys, contributing factors, action items, lessons learned), the blameless-culture discipline (system-not-individual focus; what conditions allowed this), and on-call handoff structure (active incidents, ongoing investigations, recent changes, known issues, upcoming events). Localised consolidation of wshobson/agents/plugins/incident-response (postmortem-writing + incident-runbook-templates + on-call-handoff-patterns folded into one skill).
+description: "Use when writing or running incident response, such as we have an incident, production is down, API returning 500s, draft an incident runbook, write a postmortem, incident review, SEV1 procedure, set up on-call, on-call handoff, I'm going on call next week. Covers SEV1 to SEV4 severity, runbook structure, blameless postmortems (timeline, 5 whys, action items) and handoffs."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # On-Call Runbooks
@@ -308,3 +308,7 @@ The "next step" field per investigation is the most valuable. The incoming engin
 ## Bottom line
 
 Pre-structure everything. Runbooks before the alert; postmortems with timeline before opinion; handoffs with next-step per investigation. The 3 AM brain needs structure, not prose.
+
+## Scope notes (moved from the description)
+
+Use when writing or running incident response. Triggers include "we have an incident", "production is down", "the API is returning 500s", "draft an incident runbook", "write a postmortem for X", "do an incident review", "set up on-call for Y", "incoming on-call handoff", "I'm going on call next week", "what's our SEV1 procedure". Covers severity classification (SEV1-4), runbook structure (overview, detection, triage, mitigation, root cause, resolution, communication, escalation), postmortem structure (executive summary, timeline, root cause with 5 whys, contributing factors, action items, lessons learned), the blameless-culture discipline (system-not-individual focus; what conditions allowed this), and on-call handoff structure (active incidents, ongoing investigations, recent changes, known issues, upcoming events). Localised consolidation of wshobson/agents/plugins/incident-response (postmortem-writing + incident-runbook-templates + on-call-handoff-patterns folded into one skill).

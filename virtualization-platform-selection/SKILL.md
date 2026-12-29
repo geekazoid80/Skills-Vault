@@ -1,9 +1,9 @@
 ---
 name: virtualization-platform-selection
-description: "Use when choosing between server virtualisation platforms, comparing hypervisors, planning a move from one to another, or when the platform is unclear. Triggers include \"which hypervisor\", \"vSphere vs Proxmox\", \"VMware alternative\", \"Proxmox vs KVM\", \"Hyper-V vs Proxmox\", \"Nutanix AHV\", \"XCP-ng\", \"XenServer\", \"Type-1 vs Type-2\", \"live migration requirements\", \"V2V migration\", \"convert VMDK to qcow2\", \"migrate off VMware\", \"HA needs shared storage?\", \"NUMA sizing\", \"can I mix Intel and AMD hosts\". Vendor-neutral comparison and migration reasoning; routes to the platform skill once the platform is known. NOT for day-to-day Proxmox or Hyper-V operation (proxmox-ops, hyper-v-ops), NOT for container runtimes (container-runtime-selection), NOT for cloud provider VM operations (aws-cloud-ops, azure-cloud-ops, gcp-cloud-ops), NOT for general cloud-versus-on-premises placement (cloud-platform-selection)."
+description: "Use when choosing, comparing or migrating hypervisors, or the platform is unclear: \"which hypervisor\", vSphere vs Proxmox, VMware alternative or \"migrate off VMware\", Hyper-V, KVM, Nutanix AHV, XCP-ng, XenServer, Type-1 vs Type-2, V2V, VMDK to qcow2, HA shared storage, live migration, NUMA sizing, mixing Intel and AMD. Not for daily operation (`proxmox-ops`, `hyper-v-ops`), containers (`container-runtime-selection`), cloud VMs (`aws-cloud-ops`, `azure-cloud-ops`, `gcp-cloud-ops`) or cloud vs on-premises (`cloud-platform-selection`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Virtualisation platform selection
@@ -166,3 +166,7 @@ Verify application behaviour, not just boot. Keep the source guest powered off a
 ## Bottom line
 
 Collect requirements, then compare. State fencing, storage and licensing explicitly. Verify product facts against the vendor's current documentation and cite the date. Treat a migration as a per-guest risk event with a rollback, and remember that staying put is a legitimate outcome.
+
+## Scope notes (moved from the description)
+
+Use when choosing between server virtualisation platforms, comparing hypervisors, planning a move from one to another, or when the platform is unclear. Triggers include "which hypervisor", "vSphere vs Proxmox", "VMware alternative", "Proxmox vs KVM", "Hyper-V vs Proxmox", "Nutanix AHV", "XCP-ng", "XenServer", "Type-1 vs Type-2", "live migration requirements", "V2V migration", "convert VMDK to qcow2", "migrate off VMware", "HA needs shared storage?", "NUMA sizing", "can I mix Intel and AMD hosts". Vendor-neutral comparison and migration reasoning; routes to the platform skill once the platform is known. NOT for day-to-day Proxmox or Hyper-V operation (proxmox-ops, hyper-v-ops), NOT for container runtimes (container-runtime-selection), NOT for cloud provider VM operations (aws-cloud-ops, azure-cloud-ops, gcp-cloud-ops), NOT for general cloud-versus-on-premises placement (cloud-platform-selection).

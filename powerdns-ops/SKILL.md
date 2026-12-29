@@ -1,9 +1,9 @@
 ---
 name: powerdns-ops
-description: "Use for PowerDNS implementation, configuration, and operations: PowerDNS Authoritative Server (backends gmysql/gpgsql/gsqlite3/gldap/bind/pipe/remote, REST API zone management, DNSSEC with pdnsutil, views for split-horizon, Lua scripting hooks), PowerDNS Recursor (YAML configuration, DNSSEC validation, RPZ threat blocking, serve-stale, conditional forwarding, rec_control), and DNSdist (load balancing, DoH/DoT/DoQ termination, rules engine, DDoS protection, dnsdist Defender). References: architecture.md, diagnostics.md. Triggers include \"PowerDNS\", \"pdns\", \"pdnsutil\", \"pdns_control\", \"PowerDNS Recursor\", \"rec_control\", \"gmysql backend\", \"gpgsql\", \"gsqlite3\", \"PowerDNS API\", \"dnsdist\", \"supermaster\", \"autoprimary\", \"pdns.conf\", \"PowerDNS backend\", \"PowerDNS DNSSEC\", \"pdnsutil secure-zone\", \"PowerDNS Authoritative\", \"PowerDNS views\", \"PowerDNS Lua\", \"DNSdist rules\", \"DNSdist Defender\", \"RPZ PowerDNS\". For DNS architecture, DNSSEC design, zone-transfer concepts, and cross-platform comparison see dns-network-ops."
+description: "Use when implementing, configuring or operating PowerDNS: pdns Authoritative (gmysql, gpgsql, gsqlite3 backends, pdns.conf, REST API, pdnsutil secure-zone, DNSSEC, views, Lua, autoprimary or supermaster), Recursor (rec_control, YAML, RPZ, serve-stale, conditional forwarding) and DNSdist (load balancing, DoH, DoT, DoQ, rules, DDoS protection). Not for DNS architecture, DNSSEC design, zone-transfer concepts or platform comparison (use `dns-network-ops`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # PowerDNS ops
@@ -175,3 +175,7 @@ Route internal-zone queries to Auth and all other queries to Recursor using `Suf
 ## Bottom line
 
 Classify the request by product first (Authoritative, Recursor, or DNSdist), then by concern (backend, DNSSEC, API, Lua, monitoring). Load `references/architecture.md` for configuration depth and deployment patterns; load `references/diagnostics.md` for command references, metrics interpretation, and failure diagnosis. Treat DNSSEC key rollovers, backend schema migrations, and TTL changes as change-controlled operations under the `multi-vendor-network-ops` contract. Keep the API key and all DNSSEC private key material out of source control under `secrets-hygiene`.
+
+## Scope notes (moved from the description)
+
+Use for PowerDNS implementation, configuration, and operations: PowerDNS Authoritative Server (backends gmysql/gpgsql/gsqlite3/gldap/bind/pipe/remote, REST API zone management, DNSSEC with pdnsutil, views for split-horizon, Lua scripting hooks), PowerDNS Recursor (YAML configuration, DNSSEC validation, RPZ threat blocking, serve-stale, conditional forwarding, rec_control), and DNSdist (load balancing, DoH/DoT/DoQ termination, rules engine, DDoS protection, dnsdist Defender). References: architecture.md, diagnostics.md. Triggers include "PowerDNS", "pdns", "pdnsutil", "pdns_control", "PowerDNS Recursor", "rec_control", "gmysql backend", "gpgsql", "gsqlite3", "PowerDNS API", "dnsdist", "supermaster", "autoprimary", "pdns.conf", "PowerDNS backend", "PowerDNS DNSSEC", "pdnsutil secure-zone", "PowerDNS Authoritative", "PowerDNS views", "PowerDNS Lua", "DNSdist rules", "DNSdist Defender", "RPZ PowerDNS". For DNS architecture, DNSSEC design, zone-transfer concepts, and cross-platform comparison see dns-network-ops.
