@@ -193,6 +193,21 @@ Source for the SDN zone, QinQ and MTU statements: https://pve.proxmox.com/pve-do
 
 Named admin accounts rather than shared `root`, TOTP two-factor on the UI, API tokens with limited privileges for automation (never a password in a script), restricted access to port 8006, role-based least privilege, regular `apt update && apt full-upgrade` tested on one node first, and the enterprise repository where a subscription exists. Keep secrets out of scripts and notes; see `secrets-hygiene`.
 
+## Upgrading nodes by hand (learned on a live fleet, 2026-12-29)
+
+A node upgrade is a change to every guest on it. In order:
+
+1. **Before anything:** `onboot` on every running guest. A guest without it stays down after the reboot and nothing reports it:
+   `qm config <id> | grep onboot`, `pct config <id> | grep onboot`. Set it at creation, too.
+2. **Know the guests.** A monitoring or automation server may itself be a VM on the node you are about to reboot.
+3. `apt-get -s full-upgrade`: read the removals. On a ZFS minor upgrade `libzfs6linux` gives way to `libzfs7linux`, which is expected; `proxmox-ve`, `pve-manager` or `qemu-server` in the list means stop and check the repositories.
+4. Run the upgrade detached (`systemd-run`), so a dropped SSH session cannot cut it. Slow links can take far longer than a fast site.
+5. Stop `keepalived` in guests so addresses move first; never reboot both halves of a pair, or a database node while the arbiter is down.
+6. Have a console that works before the reboot (an old BMC may offer only a Java `.jnlp`). A server can take over ten minutes to return.
+7. After: same guests running, no failed units, replication in sync. A service that resolves a name at start can fail at boot; `Restart=on-failure` covers it.
+
+`unattended-upgrades` normally covers Debian origins only, so Proxmox fixes wait for someone. Compare installed versions with advisories, or set a patch window.
+
 ## Common pitfalls
 
 1. Enabling HA before shared storage, three nodes and a tested watchdog exist.
