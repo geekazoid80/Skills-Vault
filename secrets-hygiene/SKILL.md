@@ -3,7 +3,7 @@ name: secrets-hygiene
 description: "Use when handling any secret: API key, password, token, PAT, OAuth/OIDC client secret, device credential, account ID. Gitignored config files, secret stores, expiry and rotation, leaked literal response, GitHub Actions secrets, Entra OIDC and RBAC, identifying a found token or comparing secrets without reading them, secrets in argv, tracebacks, scratchpad files, heredocs or sudo -S stdin, editing a live token config. Never print or persist a secret. Not for Vault (use `hashicorp-vault-ops`) or certificate issuance (`cert-manager`, `lets-encrypt`)."
 license: MIT
 metadata:
-  version: 1.15.0
+  version: 1.16.0
 ---
 
 # Secrets Hygiene
@@ -400,6 +400,10 @@ scripts on 2026-11-27, and fixed in code.
 - **Put the logic in one shared module** and test both modes (passwordless and password), including a fake guest that
   records everything it receives on stdin, so the test fails if a secret reaches it.
 - Rotation after such an exposure is the operator's call; record the decision (rotate or accept) rather than re-raising it.
+
+## A diff prints what you removed
+
+`git diff` and `git log -p` print removed lines in full, so the change that deletes a secret also shows it. Check such a change with `git diff --stat`, or through a filter that withholds credential-shaped lines. The old value stays in history, so change the secret as well.
 
 ## Leak response
 
