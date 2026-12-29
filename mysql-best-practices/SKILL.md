@@ -1,9 +1,9 @@
 ---
 name: mysql-best-practices
-description: Use for any MySQL design, query-tuning, operations, or troubleshooting work. Triggers include "MySQL schema design", "MySQL primary key", "InnoDB", "utf8mb4", "MySQL JSON column", "EXPLAIN", "EXPLAIN ANALYZE", "composite index", "covering index", "MySQL deadlock", "innodb_row_lock", "REPEATABLE READ", "READ COMMITTED", "phantom read", "gap lock", "MySQL replication lag", "MySQL connection pool", "max_connections", "MySQL online DDL", "ALGORITHM=INSTANT", "ALGORITHM=INPLACE", "pt-online-schema-change", "gh-ost", "MySQL partitioning", "OFFSET pagination", "N+1", "implicit type conversion", "MySQL slow query", "performance_schema", "sys schema", "binlog", "MySQL upgrade", "MySQL backup", "mysqldump", "MySQL parameter tuning", "innodb_buffer_pool_size". Covers schema design (PK choice, utf8mb4 default, JSON discipline), indexing (composite ordering equality-then-range, covering indexes, unused-index detection), query optimisation (EXPLAIN red flags, OFFSET pagination anti-pattern, N+1), transactions and locking (isolation levels, deadlock prevention, row-locking gotchas, no-I/O-inside-transaction rule), operations (online DDL with InnoDB ALGORITHM choice, pt-online-schema-change / gh-ost when ALGORITHM is not enough, replication lag monitoring, connection pooling). Customised from gr1m0h/dot/mysql (PlanetScale-authored; MIT via SKILL.md frontmatter).
+description: "Use when designing, tuning, operating or troubleshooting MySQL or InnoDB: schema, primary key, utf8mb4, JSON column, EXPLAIN ANALYZE, composite or covering index, deadlock, gap lock, phantom read, isolation level, slow query, performance_schema, replication lag, max_connections, connection pool, online DDL, ALGORITHM=INSTANT, gh-ost, pt-online-schema-change, partitioning, OFFSET pagination, N+1, implicit type conversion, binlog, upgrade, mysqldump backup, innodb_buffer_pool_size."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # MySQL best practices
@@ -280,3 +280,7 @@ Per `completion-gate`, "I added an index" or "I tuned the query" is not a finish
 ## Bottom line
 
 InnoDB plus utf8mb4 plus monotonic primary keys plus EXPLAIN-driven indexing covers 80% of MySQL well-being. Keep transactions short, never with I/O. Use online DDL tools for any large-table schema change. Watch replication lag and connection counts continuously. Verify with EXPLAIN ANALYZE before and after, and a tested restore behind every backup.
+
+## Scope notes (moved from the description)
+
+Use for any MySQL design, query-tuning, operations, or troubleshooting work. Triggers include "MySQL schema design", "MySQL primary key", "InnoDB", "utf8mb4", "MySQL JSON column", "EXPLAIN", "EXPLAIN ANALYZE", "composite index", "covering index", "MySQL deadlock", "innodb_row_lock", "REPEATABLE READ", "READ COMMITTED", "phantom read", "gap lock", "MySQL replication lag", "MySQL connection pool", "max_connections", "MySQL online DDL", "ALGORITHM=INSTANT", "ALGORITHM=INPLACE", "pt-online-schema-change", "gh-ost", "MySQL partitioning", "OFFSET pagination", "N+1", "implicit type conversion", "MySQL slow query", "performance_schema", "sys schema", "binlog", "MySQL upgrade", "MySQL backup", "mysqldump", "MySQL parameter tuning", "innodb_buffer_pool_size". Covers schema design (PK choice, utf8mb4 default, JSON discipline), indexing (composite ordering equality-then-range, covering indexes, unused-index detection), query optimisation (EXPLAIN red flags, OFFSET pagination anti-pattern, N+1), transactions and locking (isolation levels, deadlock prevention, row-locking gotchas, no-I/O-inside-transaction rule), operations (online DDL with InnoDB ALGORITHM choice, pt-online-schema-change / gh-ost when ALGORITHM is not enough, replication lag monitoring, connection pooling). Customised from gr1m0h/dot/mysql (PlanetScale-authored; MIT via SKILL.md frontmatter).

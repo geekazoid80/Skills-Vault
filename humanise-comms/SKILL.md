@@ -1,8 +1,8 @@
 ---
 name: humanise-comms
-description: "Use for ALL human-bound communications (emails, Slack messages, PR descriptions and comments, GitHub issue text, commit messages, PR titles, customer-facing letters, status updates, prose docs, release notes, anything a human will read). NOT for code, configuration files, or machine-parsed payloads. Writes like a person, not an agent. No em dashes, ever (use a comma, semicolon, parentheses, or full stop instead). British / Pacific English spelling. Structure for an ask: background and project attribution first, then the ask, then a named real escalation contact (sourced from config, never invented), with technical detail tucked behind details blocks. For commit subjects + PR titles, check the project's CLAUDE.md / AGENTS.md for the established prefix convention (Conventional Commits feat:/fix: vs roadmap-feature-id form) before drafting; check git log if the project doc is silent. Tone is professional-direct, not corporate-padded."
+description: "Use for ALL human-bound writing (emails, Slack, PR titles, descriptions and comments, GitHub issues, commit messages, customer letters, status updates, docs, release notes). No em dashes ever; British/Pacific English. Write like a person, professional and direct. For an ask, give background and project first, then the ask, then a real named escalation contact from config (never invented), with technical detail in details blocks. Check CLAUDE.md, AGENTS.md or git log for commit prefix style. Not for code, config or machine-parsed payloads."
 metadata:
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # Humanise Comms
@@ -235,3 +235,7 @@ When you are about to send a comm, scan for:
 ## Bottom Line
 
 Write the way you would speak in a professional setting where everyone is busy. Direct, attributed, no padding. Technical detail behind a fold. No em dashes. British or Pacific English. Real names for follow-ups.
+
+## Scope notes (moved from the description)
+
+Use for ALL human-bound communications (emails, Slack messages, PR descriptions and comments, GitHub issue text, commit messages, PR titles, customer-facing letters, status updates, prose docs, release notes, anything a human will read). NOT for code, configuration files, or machine-parsed payloads. Writes like a person, not an agent. No em dashes, ever (use a comma, semicolon, parentheses, or full stop instead). British / Pacific English spelling. Structure for an ask: background and project attribution first, then the ask, then a named real escalation contact (sourced from config, never invented), with technical detail tucked behind details blocks. For commit subjects + PR titles, check the project's CLAUDE.md / AGENTS.md for the established prefix convention (Conventional Commits feat:/fix: vs roadmap-feature-id form) before drafting; check git log if the project doc is silent. Tone is professional-direct, not corporate-padded.

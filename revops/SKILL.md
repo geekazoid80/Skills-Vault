@@ -1,8 +1,8 @@
 ---
 name: revops
-description: "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline stages,' 'deal desk,' 'CRM automation,' 'marketing-to-sales handoff,' 'data hygiene,' 'leads aren't getting to sales,' 'pipeline management,' 'lead qualification,' or 'when should marketing hand off to sales.' Use this for anything involving the systems and processes that connect marketing to revenue. For cold outreach emails, see cold-email. For email drip campaigns, see email-sequence. For pricing decisions, see pricing-strategy."
+description: "Use when the user wants help with revenue operations (RevOps), lead lifecycle or marketing-to-sales handoff: lead scoring, lead routing, lead qualification, MQL, SQL, pipeline stages and management, deal desk, CRM automation, data hygiene, \"leads aren't getting to sales\", \"when should marketing hand off to sales\", and any system or process connecting marketing to revenue. Not for cold outreach (use `cold-email`), drip campaigns (use `email-sequence`) or pricing (use `pricing-strategy`)."
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # RevOps
@@ -340,3 +340,7 @@ Vendor-neutral discipline: pick the platform that fits the team's revenue stage 
 - `asana-workflows`: when a RevOps automation lands as an Asana task (MQL follow-up task, deal-desk approval task, pipeline-stage stale-deal task). Defer the routing between the two wired Asana MCPs and the GID-resolution discipline to that skill.
 - `calendar-workflows`: round-robin scheduling, meeting routing, and free-slot lookups for the Calendar Scheduling Integration section above. The MCP primitives (`suggest_time`, `create_event`, `update_event`) and the timezone discipline live there.
 - `gmail-workflows`: MQL alert drafts, re-engagement drafts, and SLA-breach escalation drafts that route through the wired Gmail MCP. The MCP only drafts (does not send); copy shape still lives in `cold-email` / `email-sequence` and voice still lives in `humanise-comms`.
+
+## Scope notes (moved from the description)
+
+When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline stages,' 'deal desk,' 'CRM automation,' 'marketing-to-sales handoff,' 'data hygiene,' 'leads aren't getting to sales,' 'pipeline management,' 'lead qualification,' or 'when should marketing hand off to sales.' Use this for anything involving the systems and processes that connect marketing to revenue. For cold outreach emails, see cold-email. For email drip campaigns, see email-sequence. For pricing decisions, see pricing-strategy.

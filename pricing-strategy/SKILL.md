@@ -1,8 +1,8 @@
 ---
 name: pricing-strategy
-description: "When the user wants help with pricing decisions, packaging, or monetisation strategy. Also use when the user mentions 'pricing,' 'pricing tiers,' 'freemium,' 'free trial,' 'packaging,' 'price increase,' 'value metric,' 'Van Westendorp,' 'willingness to pay,' 'monetisation,' 'how much should I charge,' 'my pricing is wrong,' 'pricing page,' 'annual vs monthly,' 'per seat pricing,' or 'should I offer a free plan.' Use this whenever someone is figuring out what to charge or how to structure their plans. For revops deal-desk processes and discount-approval tiers, see revops. For pitch-deck pricing slides, see sales-enablement."
+description: "Use when deciding pricing, packaging or monetisation, or working out what to charge: pricing tiers, pricing page, freemium, free trial, free plan, price increase, value metric, Van Westendorp, willingness to pay, per seat pricing, annual vs monthly, \"my pricing is wrong\". Not for deal-desk or discount-approval tiers (use `revops`) or pitch-deck pricing slides (use `sales-enablement`)."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Pricing Strategy
@@ -230,3 +230,7 @@ For the underlying psychology models, see `marketing-psychology`.
 - `marketing-psychology`: anchoring, decoy effect, charm pricing, social proof on pricing pages all derive from psychology; pricing-strategy uses them, marketing-psychology explains them.
 - `copywriting`: pricing-page copy (tier names, who-it's-for paragraphs, FAQ answers) shapes conversion as much as the price points themselves.
 - `humanise-comms`: voice discipline for price-increase announcement emails, plan-restructure customer letters, and any human-bound pricing communication.
+
+## Scope notes (moved from the description)
+
+When the user wants help with pricing decisions, packaging, or monetisation strategy. Also use when the user mentions 'pricing,' 'pricing tiers,' 'freemium,' 'free trial,' 'packaging,' 'price increase,' 'value metric,' 'Van Westendorp,' 'willingness to pay,' 'monetisation,' 'how much should I charge,' 'my pricing is wrong,' 'pricing page,' 'annual vs monthly,' 'per seat pricing,' or 'should I offer a free plan.' Use this whenever someone is figuring out what to charge or how to structure their plans. For revops deal-desk processes and discount-approval tiers, see revops. For pitch-deck pricing slides, see sales-enablement.

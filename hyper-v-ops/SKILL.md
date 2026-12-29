@@ -1,9 +1,9 @@
 ---
 name: hyper-v-ops
-description: "Use for day-to-day Hyper-V administration and troubleshooting on Windows Server 2016, 2019, 2022 and 2025: VM generations and configuration versions, Dynamic Memory and NUMA, virtual switches and Switch Embedded Teaming, VHDX and checkpoints, live migration, Hyper-V Replica, integration services, nested virtualisation, GPU partitioning and Discrete Device Assignment. Triggers include \"Hyper-V\", \"vmms\", \"vmwp\", \"Get-VM\", \"VHDX\", \"avhdx\", \"checkpoint merge\", \"Update-VMVersion\", \"VM configuration version\", \"live migration failed\", \"Hyper-V Replica\", \"Set-VMProcessor ExposeVirtualizationExtensions\", \"nested virtualization\", \"SET team\", \"New-VMSwitch\", \"GPU-P\", \"DDA\", \"generation 1 or 2\". NOT for choosing a hypervisor (virtualization-platform-selection), NOT for cluster quorum, CSV or Cluster-Aware Updating (windows-failover-clustering-ops), NOT for the Windows Server base (windows-server-ops), NOT for WSL (wsl-ops), NOT for vSphere, Proxmox or KVM (vmware-vsphere-ops, proxmox-ops, kvm-libvirt-ops)."
+description: "Use when administering or troubleshooting Hyper-V on Windows Server 2016 to 2025: Get-VM, vmms, vmwp, VHDX, avhdx checkpoint merge, VM generation and configuration version, Update-VMVersion, Dynamic Memory, NUMA, New-VMSwitch, SET team, live migration failed, Hyper-V Replica, nested virtualization, GPU-P, DDA. Not for hypervisor choice (use `virtualization-platform-selection`), clusters or CSV (use `windows-failover-clustering-ops`), the OS (use `windows-server-ops`), WSL (`wsl-ops`), or vSphere, Proxmox, KVM."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Hyper-V operations
@@ -136,3 +136,7 @@ The scripts only read state, need the Hyper-V PowerShell module on the host, and
 ## Bottom line
 
 Pin host release, generation and configuration version; read before changing; keep checkpoints short and live migration on its own network; treat the configuration version upgrade as one-way; and verify every limit or version claim against Microsoft's current pages.
+
+## Scope notes (moved from the description)
+
+Use for day-to-day Hyper-V administration and troubleshooting on Windows Server 2016, 2019, 2022 and 2025: VM generations and configuration versions, Dynamic Memory and NUMA, virtual switches and Switch Embedded Teaming, VHDX and checkpoints, live migration, Hyper-V Replica, integration services, nested virtualisation, GPU partitioning and Discrete Device Assignment. Triggers include "Hyper-V", "vmms", "vmwp", "Get-VM", "VHDX", "avhdx", "checkpoint merge", "Update-VMVersion", "VM configuration version", "live migration failed", "Hyper-V Replica", "Set-VMProcessor ExposeVirtualizationExtensions", "nested virtualization", "SET team", "New-VMSwitch", "GPU-P", "DDA", "generation 1 or 2". NOT for choosing a hypervisor (virtualization-platform-selection), NOT for cluster quorum, CSV or Cluster-Aware Updating (windows-failover-clustering-ops), NOT for the Windows Server base (windows-server-ops), NOT for WSL (wsl-ops), NOT for vSphere, Proxmox or KVM (vmware-vsphere-ops, proxmox-ops, kvm-libvirt-ops).

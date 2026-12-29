@@ -1,9 +1,9 @@
 ---
 name: cloudflare-dns-ops
-description: "Use for Cloudflare DNS implementation, configuration, and operations: proxied (orange cloud) vs DNS-only (grey cloud) record modes, Anycast authoritative service, one-click DNSSEC with auto-managed keys, CNAME flattening at apex, Foundation DNS (Enterprise dedicated nameservers, three-group anycast, per-account DNSSEC rotation), secondary DNS (incoming/outgoing AXFR/IXFR), 1.1.1.1 public resolver (DoH/DoT/DoQ), DNS Firewall, page rules and redirect interaction with DNS, API v4 REST and Terraform management, Load Balancing health checks, DNS analytics via the Cloudflare DNS Analytics MCP server. References: architecture.md, analytics.md, backup-and-export.md. Triggers include \"Cloudflare DNS\", \"Cloudflare DNS backup\", \"zone export\", \"Cloudflare registrar\", \"proxied record\", \"orange cloud\", \"grey cloud\", \"DNS-only\", \"CNAME flattening\", \"Cloudflare DNSSEC\", \"Foundation DNS\", \"Cloudflare secondary DNS\", \"1.1.1.1\", \"Cloudflare DNS analytics\", \"Cloudflare API token\", \"Cloudflare zone\", \"cloudflare_record\", \"cloudflare provider\", \"DNS Firewall Cloudflare\", \"Cloudflare Load Balancing\", \"Cloudflare proxy mode\", \"Cloudflare zone transfer\", \"TSIG Cloudflare\", \"Cloudflare nameservers\", \"Cloudflare Anycast\", \"Cloudflare resolver\". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops."
+description: "Use when configuring or troubleshooting Cloudflare DNS: proxied (orange cloud) vs DNS-only (grey cloud) records, CNAME flattening at apex, DNSSEC, Foundation DNS, secondary DNS (AXFR, IXFR, TSIG), 1.1.1.1 resolver, DNS Firewall, Load Balancing health checks, zone export or backup, registrar, API token, Terraform cloudflare_record, DNS analytics, nameservers. For DNS architecture, DNSSEC design and cross-platform comparison use `dns-network-ops`."
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Cloudflare DNS ops
@@ -95,3 +95,7 @@ Key implications:
 ## Bottom line
 
 Classify each DNS record as proxied (orange cloud) or DNS-only (grey cloud) before any other configuration decision. Load `references/architecture.md` for detailed zone setup, DNSSEC configuration, Foundation DNS, secondary DNS, and API/Terraform reference. Load `references/analytics.md` for DNS Analytics MCP server operations. Route architecture and design to `dns-network-ops`. Treat every NS delegation cutover, DNSSEC enablement, and proxy-mode change on a live service as a change-controlled production operation under the `multi-vendor-network-ops` contract.
+
+## Scope notes (moved from the description)
+
+Use for Cloudflare DNS implementation, configuration, and operations: proxied (orange cloud) vs DNS-only (grey cloud) record modes, Anycast authoritative service, one-click DNSSEC with auto-managed keys, CNAME flattening at apex, Foundation DNS (Enterprise dedicated nameservers, three-group anycast, per-account DNSSEC rotation), secondary DNS (incoming/outgoing AXFR/IXFR), 1.1.1.1 public resolver (DoH/DoT/DoQ), DNS Firewall, page rules and redirect interaction with DNS, API v4 REST and Terraform management, Load Balancing health checks, DNS analytics via the Cloudflare DNS Analytics MCP server. References: architecture.md, analytics.md, backup-and-export.md. Triggers include "Cloudflare DNS", "Cloudflare DNS backup", "zone export", "Cloudflare registrar", "proxied record", "orange cloud", "grey cloud", "DNS-only", "CNAME flattening", "Cloudflare DNSSEC", "Foundation DNS", "Cloudflare secondary DNS", "1.1.1.1", "Cloudflare DNS analytics", "Cloudflare API token", "Cloudflare zone", "cloudflare_record", "cloudflare provider", "DNS Firewall Cloudflare", "Cloudflare Load Balancing", "Cloudflare proxy mode", "Cloudflare zone transfer", "TSIG Cloudflare", "Cloudflare nameservers", "Cloudflare Anycast", "Cloudflare resolver". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops.

@@ -1,8 +1,8 @@
 ---
 name: session-archive-blockers
-description: "Use when a Claude Code session refuses to archive, hangs on archive, or the archive/close attempt errors out blaming a running agent, a running background agent, or a background task as the reason it cannot end. Also fires on: archive stuck, archive won't complete, can't archive this session, orphaned background task, zombie subagent, nested background process, a TaskOutput 'Running background agent' entry with no matching ListAgents row, or a subagent's own completion notification saying its background work is still running. Covers the ordered checklist of known blockers to rule out (own session parentSessionId/detached state, Remote Control attachment, ListAgents rows still running, orphaned nested background tasks spawned BY a subagent that outlive its completion notification) before ever concluding the session cannot self-archive and must be closed from the GUI, plus the mandatory rule that any newly discovered blocker gets appended to this same checklist before the session finishes. NOT for the park-versus-archive distinction itself (pre-park-externalisation), NOT for worktree recycling between chips (chip-worktree-hygiene)."
+description: "Use when a Claude Code session will not archive: archive refused, stuck or hanging, \"Running background agent\" or a background task blocking close, orphaned or nested background process, zombie subagent, TaskOutput entry with no ListAgents row. Check every known blocker before concluding it must be closed from the GUI, and append any new blocker to the checklist before finishing. Not for park versus archive (`pre-park-externalisation`) or worktree recycling between chips (`chip-worktree-hygiene`)."
 metadata:
-  version: 1.0.1
+  version: 1.1.0
 ---
 
 # session-archive-blockers
@@ -141,3 +141,7 @@ Remote Control, check the agent list, check for an orphaned nested background
 process a subagent spawned, and check for your own earlier command that was auto-backgrounded and never finished. Only ask for a
 manual GUI close once the checklist is exhausted, and grow the checklist every time a new blocker
 turns up.
+
+## Scope notes (moved from the description)
+
+Use when a Claude Code session refuses to archive, hangs on archive, or the archive/close attempt errors out blaming a running agent, a running background agent, or a background task as the reason it cannot end. Also fires on: archive stuck, archive won't complete, can't archive this session, orphaned background task, zombie subagent, nested background process, a TaskOutput 'Running background agent' entry with no matching ListAgents row, or a subagent's own completion notification saying its background work is still running. Covers the ordered checklist of known blockers to rule out (own session parentSessionId/detached state, Remote Control attachment, ListAgents rows still running, orphaned nested background tasks spawned BY a subagent that outlive its completion notification) before ever concluding the session cannot self-archive and must be closed from the GUI, plus the mandatory rule that any newly discovered blocker gets appended to this same checklist before the session finishes. NOT for the park-versus-archive distinction itself (pre-park-externalisation), NOT for worktree recycling between chips (chip-worktree-hygiene).

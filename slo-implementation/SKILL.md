@@ -1,9 +1,9 @@
 ---
 name: slo-implementation
-description: "Use for any SLI / SLO / error-budget design or review work. Vendor-neutral; PromQL-first because Prometheus is the canonical SLO engine, but the discipline applies to any time-series backend (Datadog, New Relic, CloudWatch, VictoriaMetrics). Triggers include 'define an SLO', 'set a reliability target', 'service availability target', 'error budget policy', 'burn-rate alert', 'multi-window alerting', 'SLO compliance dashboard', 'SLI for latency / availability / durability', 'reliability vs feature velocity tradeoff', 'page on error budget burn', 'review this alert rule', 'fast burn vs slow burn'. Includes the SLI/SLO/SLA hierarchy, an availability-percentage to downtime table, PromQL templates for the three common SLI types (availability, latency, durability), Prometheus recording-rule + alerting-rule scaffolds, the multi-window multi-burn-rate (MWMBR) alerting pattern that catches fast burns without firing on benign noise, and an error-budget policy ladder (100 / 50 / 10 / 0 percent remaining). Customised from wshobson/agents/plugins/observability-monitoring/skills/slo-implementation (MIT). Pairs with oncall-runbooks (page-routing + incident classification), systematic-debugging (Phase 1 boundary evidence at burn-rate spikes), and grafana-dashboards (visualisation surface)."
+description: "Use when designing or reviewing SLIs, SLOs, SLAs or error budgets: \"define an SLO\", \"reliability target\", availability, latency or durability SLI, error budget policy, burn-rate alert, fast vs slow burn, multi-window multi-burn-rate (MWMBR), compliance dashboard, reliability vs feature velocity, PromQL recording and alerting rules. PromQL-first, also Datadog, New Relic, CloudWatch or VictoriaMetrics. For incident paging use `oncall-runbooks`, for dashboards `grafana-dashboards`."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # SLO Implementation
@@ -357,3 +357,7 @@ Pair with `oncall-runbooks` so the on-call shift starts each week with the SLO s
 ## Bottom line
 
 SLO is a number; the policy ladder is the leverage. Define SLIs that the user feels, set targets the team can sustain, alert on burn rate not raw thresholds, and let the budget posture drive the feature-vs-reliability conversation. The hardest part is enforcing the policy when sales is pushing for the next ship.
+
+## Scope notes (moved from the description)
+
+Use for any SLI / SLO / error-budget design or review work. Vendor-neutral; PromQL-first because Prometheus is the canonical SLO engine, but the discipline applies to any time-series backend (Datadog, New Relic, CloudWatch, VictoriaMetrics). Triggers include 'define an SLO', 'set a reliability target', 'service availability target', 'error budget policy', 'burn-rate alert', 'multi-window alerting', 'SLO compliance dashboard', 'SLI for latency / availability / durability', 'reliability vs feature velocity tradeoff', 'page on error budget burn', 'review this alert rule', 'fast burn vs slow burn'. Includes the SLI/SLO/SLA hierarchy, an availability-percentage to downtime table, PromQL templates for the three common SLI types (availability, latency, durability), Prometheus recording-rule + alerting-rule scaffolds, the multi-window multi-burn-rate (MWMBR) alerting pattern that catches fast burns without firing on benign noise, and an error-budget policy ladder (100 / 50 / 10 / 0 percent remaining). Customised from wshobson/agents/plugins/observability-monitoring/skills/slo-implementation (MIT). Pairs with oncall-runbooks (page-routing + incident classification), systematic-debugging (Phase 1 boundary evidence at burn-rate spikes), and grafana-dashboards (visualisation surface).

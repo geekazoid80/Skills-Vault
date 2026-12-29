@@ -1,8 +1,8 @@
 ---
 name: verify-before-asserting
-description: "Use before stating a finding about state that someone might act on: that something is missing, orphaned, lost, stranded, at risk, broken, unmerged, dead, stale, absent, duplicated, unowned, unused or misconfigured. Fires on \"X is missing\", \"that was never done\", \"this is orphaned\", \"nobody owns this\", \"it would have been lost\", \"there is no PR\", \"the branch is unmerged\", \"that account is unused\", \"the data is gone\", \"this is at risk\", \"none is filed\", \"there is no ticket for this\", \"nothing is tracking it\", and on any finding about to be written into a tracker, ticket, PR, alert, report or message to another person. NOT for claims about whether your own work is finished (completion-gate owns done, fixed, passing, ready to merge). Covers the falsifying-check-first rule, naming the check before running it, what a tool actually measures (a direction, a subset or a derived signal rather than the state you asked about), the blast-radius ladder that raises the bar as a finding moves from thought to speech to a shared surface, and treating an inherited framing from a summary, brief or handoff as a hypothesis rather than evidence."
+description: "Use before stating a finding someone might act on, that something is missing, orphaned, lost, at risk, broken, unmerged, dead, stale, duplicated, unowned, unused or misconfigured (nobody owns this, there is no PR, none is filed, that was never done, the data is gone). Applies above all to trackers, PRs, alerts and messages. Run a falsifying check first, know what the tool actually measures, and treat inherited summaries as hypotheses. Not for claims your own work is done, fixed or passing (`completion-gate`)."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Verify Before Asserting
@@ -140,3 +140,7 @@ comparison states a direction, not a state. An inherited framing is a hypothesis
 fact. The bar rises the moment the finding leaves your head, and it is highest when it lands somewhere
 other people will read and act on, because that is where retraction costs far more than verification
 would have.
+
+## Scope notes (moved from the description)
+
+Use before stating a finding about state that someone might act on: that something is missing, orphaned, lost, stranded, at risk, broken, unmerged, dead, stale, absent, duplicated, unowned, unused or misconfigured. Fires on "X is missing", "that was never done", "this is orphaned", "nobody owns this", "it would have been lost", "there is no PR", "the branch is unmerged", "that account is unused", "the data is gone", "this is at risk", "none is filed", "there is no ticket for this", "nothing is tracking it", and on any finding about to be written into a tracker, ticket, PR, alert, report or message to another person. NOT for claims about whether your own work is finished (completion-gate owns done, fixed, passing, ready to merge). Covers the falsifying-check-first rule, naming the check before running it, what a tool actually measures (a direction, a subset or a derived signal rather than the state you asked about), the blast-radius ladder that raises the bar as a finding moves from thought to speech to a shared surface, and treating an inherited framing from a summary, brief or handoff as a hypothesis rather than evidence.

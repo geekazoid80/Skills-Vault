@@ -1,9 +1,9 @@
 ---
 name: operating-system-selection
-description: "Use when choosing between operating systems or distributions, planning OS lifecycle and end-of-support work, comparing patching or package-management approaches across platforms, or when the OS is unclear. Triggers include \"which Linux distribution\", \"Windows Server or Linux\", \"RHEL vs Ubuntu vs Debian vs SLES\", \"Rocky vs Alma\", \"OS end of life planning\", \"EOL date\", \"Windows 10 end of support\", \"Group Policy vs MDM\", \"SELinux vs AppArmor\", \"patching cadence\", \"package management strategy\", \"which filesystem\", \"systemd vs launchd vs service control manager\", \"OS hardening approach\". Vendor-neutral comparison and lifecycle method; routes to the platform skill once the OS is known. NOT for day-to-day Windows Server (windows-server-ops) or Windows client (windows-client-ops) work, NOT for generic Linux host operation (linux-host-ops), NOT for choosing a hypervisor (virtualization-platform-selection), NOT for container runtimes (container-runtime-selection)."
+description: "Use when choosing an operating system or distribution, planning OS lifecycle or end of life, comparing patching, or the OS is unclear: Windows Server or Linux, RHEL vs Ubuntu vs Debian vs SLES, Rocky vs Alma, EOL date, Windows 10 end of support, Group Policy vs MDM, SELinux vs AppArmor, which filesystem, OS hardening. Not for running Windows (use `windows-server-ops`, `windows-client-ops`) or Linux hosts (use `linux-host-ops`), hypervisors (use `virtualization-platform-selection`) or runtimes (use `container-runtime-selection`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Operating system selection
@@ -155,3 +155,7 @@ Start from a recognised baseline (CIS benchmark, vendor security baseline or STI
 ## Bottom line
 
 Decide on requirements, fetch lifecycle dates on the day and cite them, test every hardening step in audit mode, keep a rollback, and route to the platform skill once the OS is known.
+
+## Scope notes (moved from the description)
+
+Use when choosing between operating systems or distributions, planning OS lifecycle and end-of-support work, comparing patching or package-management approaches across platforms, or when the OS is unclear. Triggers include "which Linux distribution", "Windows Server or Linux", "RHEL vs Ubuntu vs Debian vs SLES", "Rocky vs Alma", "OS end of life planning", "EOL date", "Windows 10 end of support", "Group Policy vs MDM", "SELinux vs AppArmor", "patching cadence", "package management strategy", "which filesystem", "systemd vs launchd vs service control manager", "OS hardening approach". Vendor-neutral comparison and lifecycle method; routes to the platform skill once the OS is known. NOT for day-to-day Windows Server (windows-server-ops) or Windows client (windows-client-ops) work, NOT for generic Linux host operation (linux-host-ops), NOT for choosing a hypervisor (virtualization-platform-selection), NOT for container runtimes (container-runtime-selection).

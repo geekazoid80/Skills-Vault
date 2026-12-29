@@ -1,9 +1,9 @@
 ---
 name: macos-ops
-description: "Use for day-to-day macOS administration and troubleshooting on macOS 14 Sonoma, 15 Sequoia, 26 Tahoe and 27 Golden Gate, on Apple silicon and Intel: launchd and launchctl, APFS and snapshots, System Integrity Protection, Gatekeeper, code signing and quarantine, FileVault, the application firewall, softwareupdate, Time Machine, networksetup and scutil, unified logging, crash and hang triage, Rosetta, Homebrew and shell environment, and which macOS releases still get security updates. Triggers include \"macOS\", \"Mac\", \"Apple silicon\", \"Rosetta\", \"launchctl\", \"launchd plist\", \"APFS\", \"FileVault\", \"fdesetup\", \"SIP\", \"csrutil\", \"Gatekeeper\", \"spctl\", \"Time Machine\", \"tmutil\", \"networksetup\", \"softwareupdate\", \"log show\", \"sysdiagnose\", \"Homebrew prefix\", \"macOS 27\", \"Golden Gate\", \"macOS end of support\". NOT for MDM, configuration profiles, DDM, ADE or Platform SSO (macos-mdm-ops), NOT for Windows (windows-client-ops), NOT for generic Linux (linux-host-ops), NOT for Office document handling on a Mac (macos-office-docs), NOT for choosing an operating system (operating-system-selection)."
+description: "Use when administering or troubleshooting macOS (14 to 27 Golden Gate, Apple silicon or Intel), such as launchctl or launchd plist, APFS snapshots, SIP (csrutil), Gatekeeper (spctl), quarantine, FileVault, softwareupdate, Time Machine (tmutil), networksetup, log show, sysdiagnose, crashes, Rosetta, Homebrew, macOS end of support. Not for MDM, DDM, ADE or Platform SSO (`macos-mdm-ops`), Windows (`windows-client-ops`), Linux (`linux-host-ops`), Office files (`macos-office-docs`) or OS choice."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # macOS operations
@@ -139,3 +139,7 @@ The scripts are POSIX `sh` that runs under the stock bash 3.2, read state and ch
 ## Bottom line
 
 Pin major version, architecture and management state; use the documented subcommands; leave SIP, Gatekeeper and FileVault on; remember that Apple publishes no end dates, so cite the security releases page with its date; and treat macOS 27 as Apple silicon only.
+
+## Scope notes (moved from the description)
+
+Use for day-to-day macOS administration and troubleshooting on macOS 14 Sonoma, 15 Sequoia, 26 Tahoe and 27 Golden Gate, on Apple silicon and Intel: launchd and launchctl, APFS and snapshots, System Integrity Protection, Gatekeeper, code signing and quarantine, FileVault, the application firewall, softwareupdate, Time Machine, networksetup and scutil, unified logging, crash and hang triage, Rosetta, Homebrew and shell environment, and which macOS releases still get security updates. Triggers include "macOS", "Mac", "Apple silicon", "Rosetta", "launchctl", "launchd plist", "APFS", "FileVault", "fdesetup", "SIP", "csrutil", "Gatekeeper", "spctl", "Time Machine", "tmutil", "networksetup", "softwareupdate", "log show", "sysdiagnose", "Homebrew prefix", "macOS 27", "Golden Gate", "macOS end of support". NOT for MDM, configuration profiles, DDM, ADE or Platform SSO (macos-mdm-ops), NOT for Windows (windows-client-ops), NOT for generic Linux (linux-host-ops), NOT for Office document handling on a Mac (macos-office-docs), NOT for choosing an operating system (operating-system-selection).

@@ -1,9 +1,9 @@
 ---
 name: entra-app-lifecycle
-description: "Use for any Microsoft Entra ID (formerly Azure AD) app-registration lifecycle work, OAuth 2.0 flow choice and integration, MSAL setup, service principal creation, API permission grants, or token validation. Triggers include \"register an Azure AD app\", \"create app registration\", \"Entra ID app\", \"service principal\", \"configure OAuth\", \"MSAL setup\", \"Microsoft Graph permissions\", \"client secret\", \"client certificate\", \"federated identity credential\", \"managed identity vs app registration\", \"redirect URI\", \"consent screen\", \"admin consent\", \"token audience\", \"AADSTS error\", \"Bicep app registration\", \"az ad app create\", \"OBO flow\", \"device code flow\", \"PKCE flow\", \"client credentials flow\". Covers: app type selection (web / SPA / native / daemon / mobile) maps onto an OAuth flow; portal / CLI / Bicep registration paths (Bicep preferred for any non-throwaway tenant); credential discipline (federated identity > certificate > secret > nothing) hooked into `secrets-hygiene`; least-privilege permission grants; sign-in monitoring. Customised from microsoft/azure-skills/entra-app-registration (MIT)."
+description: "Use when working on a Microsoft Entra ID (Azure AD) app registration, OAuth 2.0 flow or MSAL setup, service principal, Graph API permissions or token validation. Triggers include register an Azure AD app, client secret or certificate, federated identity credential, managed identity vs app registration, redirect URI, admin consent, token audience, AADSTS error, az ad app create, Bicep, OBO, device code, PKCE, client credentials. Prefer federated identity over certificate over secret, with least privilege."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Entra ID app lifecycle
@@ -265,3 +265,7 @@ Pick the app type first; the OAuth flow falls out. Register via Bicep wherever a
 - MSAL: https://learn.microsoft.com/entra/msal/
 - Microsoft Graph API: https://learn.microsoft.com/graph/
 - Workload identity federation (FIC) reference: https://learn.microsoft.com/entra/workload-id/workload-identity-federation
+
+## Scope notes (moved from the description)
+
+Use for any Microsoft Entra ID (formerly Azure AD) app-registration lifecycle work, OAuth 2.0 flow choice and integration, MSAL setup, service principal creation, API permission grants, or token validation. Triggers include "register an Azure AD app", "create app registration", "Entra ID app", "service principal", "configure OAuth", "MSAL setup", "Microsoft Graph permissions", "client secret", "client certificate", "federated identity credential", "managed identity vs app registration", "redirect URI", "consent screen", "admin consent", "token audience", "AADSTS error", "Bicep app registration", "az ad app create", "OBO flow", "device code flow", "PKCE flow", "client credentials flow". Covers: app type selection (web / SPA / native / daemon / mobile) maps onto an OAuth flow; portal / CLI / Bicep registration paths (Bicep preferred for any non-throwaway tenant); credential discipline (federated identity > certificate > secret > nothing) hooked into `secrets-hygiene`; least-privilege permission grants; sign-in monitoring. Customised from microsoft/azure-skills/entra-app-registration (MIT).

@@ -1,9 +1,9 @@
 ---
 name: coredns-ops
-description: "Use for CoreDNS implementation, Corefile configuration, plugin chain management, and Kubernetes service discovery operations. Covers Corefile server block structure, plugin execution order (compile-time plugin.cfg), key plugins (kubernetes, forward, cache, hosts, file, auto, etcd, rewrite, loadbalance, health, ready, prometheus, errors, log, loop, reload), Kubernetes DNS (cluster.local, ClusterIP/headless/ExternalName/pod resolution, SRV records, autopath, search domains, ndots), NodeLocal DNSCache for large-cluster performance, ConfigMap hot-reload, conditional forwarding for hybrid DNS, Prometheus metrics, health/readiness probes, and common failure diagnostics. References: architecture.md, diagnostics.md. Triggers include \"CoreDNS\", \"Corefile\", \"CoreDNS plugin\", \"kubernetes plugin\", \"cluster.local\", \"CoreDNS forward\", \"CoreDNS cache\", \"ndots\", \"autopath\", \"CoreDNS kubernetes service discovery\", \"kube-dns\", \"CoreDNS ConfigMap\", \"CoreDNS Prometheus\", \"NodeLocal DNSCache\", \"plugin chain\", \"CoreDNS rewrite\", \"CoreDNS loop\", \"CoreDNS health\", \"CoreDNS ready\", \"CoreDNS forward plugin\", \"CoreDNS headless service\", \"CoreDNS ExternalName\", \"CoreDNS SRV\", \"coredns-ops\". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops."
+description: "Use when configuring or troubleshooting CoreDNS or Kubernetes DNS: Corefile, plugin chain and order, kubernetes, forward, cache, rewrite and loop plugins, cluster.local, kube-dns, ndots, autopath, search domains, headless and ExternalName services, SRV records, NodeLocal DNSCache, ConfigMap reload, hybrid conditional forwarding, health and ready probes, Prometheus metrics. Not for DNS architecture, DNSSEC design or platform comparison (use `dns-network-ops`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # CoreDNS ops
@@ -85,3 +85,7 @@ In Kubernetes, CoreDNS configuration lives in the `coredns` ConfigMap in `kube-s
 ## Bottom line
 
 Classify the deployment context (cluster DNS, standalone, or NodeLocal DNSCache) and cluster scale before writing any Corefile. Load `references/architecture.md` for plugin chain detail, Kubernetes DNS record types, server block patterns, and NodeLocal DNSCache configuration. Load `references/diagnostics.md` for dig patterns, kubectl log analysis, and common failure diagnosis. Route architecture and design decisions to `dns-network-ops`. Treat every production ConfigMap change as a change-controlled operation under the `multi-vendor-network-ops` contract.
+
+## Scope notes (moved from the description)
+
+Use for CoreDNS implementation, Corefile configuration, plugin chain management, and Kubernetes service discovery operations. Covers Corefile server block structure, plugin execution order (compile-time plugin.cfg), key plugins (kubernetes, forward, cache, hosts, file, auto, etcd, rewrite, loadbalance, health, ready, prometheus, errors, log, loop, reload), Kubernetes DNS (cluster.local, ClusterIP/headless/ExternalName/pod resolution, SRV records, autopath, search domains, ndots), NodeLocal DNSCache for large-cluster performance, ConfigMap hot-reload, conditional forwarding for hybrid DNS, Prometheus metrics, health/readiness probes, and common failure diagnostics. References: architecture.md, diagnostics.md. Triggers include "CoreDNS", "Corefile", "CoreDNS plugin", "kubernetes plugin", "cluster.local", "CoreDNS forward", "CoreDNS cache", "ndots", "autopath", "CoreDNS kubernetes service discovery", "kube-dns", "CoreDNS ConfigMap", "CoreDNS Prometheus", "NodeLocal DNSCache", "plugin chain", "CoreDNS rewrite", "CoreDNS loop", "CoreDNS health", "CoreDNS ready", "CoreDNS forward plugin", "CoreDNS headless service", "CoreDNS ExternalName", "CoreDNS SRV", "coredns-ops". For DNS architecture, DNSSEC design, and cross-platform comparison see dns-network-ops.

@@ -1,9 +1,9 @@
 ---
 name: network-source-of-truth
-description: "Use for network source-of-truth (SoT) operations: querying and reconciling NetBox, Nautobot, and OpsMill Infrahub against live network state. Owns SoT platform selection and the intent-vs-reality reconciliation methodology, and routes to per-platform references for tool depth. Triggers include \"source of truth\", \"network SoT\", \"NetBox\", \"Nautobot\", \"Infrahub\", \"OpsMill\", \"IPAM\", \"DCIM\", \"IP address management\", \"prefix lookup\", \"subnet allocation\", \"VRF\", \"tenant\", \"site IP summary\", \"device inventory\", \"config drift\", \"drift detection\", \"reconciliation\", \"reconcile NetBox\", \"reconcile source of truth\", \"intended state vs actual state\", \"undocumented link\", \"cable mismatch\", \"VLAN mismatch\", \"IP drift\", \"missing interface\", \"MTU mismatch\", \"GraphQL infrastructure query\", \"versioned infrastructure branches\", \"schema-driven infrastructure\", \"audit network documentation\", \"IPAM audit\" (for subnet utilisation, duplicate IPs and DNS consistency, see ipam-dns-audit), \"is my documentation accurate\", \"does NetBox match reality\". References: netbox.md, nautobot.md, infrahub.md, reconciliation.md. For multi-vendor live-state collection see pyats-network-automation; for cloud resource inventory see aws-cloud-ops, azure-cloud-ops, gcp-cloud-ops."
+description: "Use when querying or reconciling a network source of truth (NetBox, Nautobot, OpsMill Infrahub) against live state, or choosing one: IPAM, DCIM, prefix lookup, subnet allocation, VRF, site IP summary, device inventory, config drift, cable or VLAN or MTU mismatch, undocumented link, does NetBox match reality. Not for IPAM and DNS utilisation or duplicate audits (use `ipam-dns-audit`), live multi-vendor collection (use `pyats-network-automation`) or cloud inventory (use `aws-cloud-ops`, `azure-cloud-ops`, `gcp-cloud-ops`)."
 license: Apache-2.0
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Network source of truth
@@ -97,3 +97,7 @@ Discrepancy taxonomy (severity order CRITICAL > HIGH > MEDIUM > LOW): IP_DRIFT (
 ## Bottom line
 
 Pick the SoT platform that fits the estate, load its reference for tool depth, and frame every reconciliation around the gap between intended and actual state. Report and ticket discrepancies by severity; never auto-correct without a human in the loop.
+
+## Scope notes (moved from the description)
+
+Use for network source-of-truth (SoT) operations: querying and reconciling NetBox, Nautobot, and OpsMill Infrahub against live network state. Owns SoT platform selection and the intent-vs-reality reconciliation methodology, and routes to per-platform references for tool depth. Triggers include "source of truth", "network SoT", "NetBox", "Nautobot", "Infrahub", "OpsMill", "IPAM", "DCIM", "IP address management", "prefix lookup", "subnet allocation", "VRF", "tenant", "site IP summary", "device inventory", "config drift", "drift detection", "reconciliation", "reconcile NetBox", "reconcile source of truth", "intended state vs actual state", "undocumented link", "cable mismatch", "VLAN mismatch", "IP drift", "missing interface", "MTU mismatch", "GraphQL infrastructure query", "versioned infrastructure branches", "schema-driven infrastructure", "audit network documentation", "IPAM audit" (for subnet utilisation, duplicate IPs and DNS consistency, see ipam-dns-audit), "is my documentation accurate", "does NetBox match reality". References: netbox.md, nautobot.md, infrahub.md, reconciliation.md. For multi-vendor live-state collection see pyats-network-automation; for cloud resource inventory see aws-cloud-ops, azure-cloud-ops, gcp-cloud-ops.

@@ -1,8 +1,8 @@
 ---
 name: cisco-small-business-switch-ops
-description: "Use when resetting, upgrading firmware on, addressing or bundling ports on a Cisco 250 Series small business smart switch (SG250, SF250, CBS250), or when asking what firmware one runs, whether a downgrade is allowed, how to factory reset it, how to set a static management address, or how to form a LACP port channel on it. Trigger phrases: SG250, SF250, CBS250, Cisco 250 Series, factory reset a Cisco small business switch, Reset button hold time, Firmware Operations, swap image, active image after reboot, channel-group mode auto, interface vlan 1 ip address, downgrade prevented, 2.5.9 release notes, old switch config reappears after reset. NOT for Catalyst IOS-XE switches (multi-vendor-network-ops, napalm-netmiko) or the 350X and 550X stackable lines beyond what their shared release notes state."
+description: "Use when resetting, upgrading firmware, addressing or bundling ports on a Cisco 250 Series smart switch (SG250, SF250, CBS250): which firmware it runs, downgrade prevented, factory reset and Reset button hold time, Firmware Operations, swap image, active image after reboot, static management address (interface vlan 1 ip address), LACP port channel (channel-group mode auto), old config reappears after reset, 2.5.9 release notes. Not for Catalyst IOS-XE (use `multi-vendor-network-ops`, `napalm-netmiko`) or 350X and 550X beyond shared release notes."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Cisco 250 Series small business switch operations
@@ -63,3 +63,7 @@ CLI guide names no release.
 
 Reset off the network, read the version, upgrade a clean switch to the newest build the notes allow (it is one-way), then set the
 address and the channel group, and verify the bundle from the other end. Say "not found" for any command the Cisco pages did not give.
+
+## Scope notes (moved from the description)
+
+Use when resetting, upgrading firmware on, addressing or bundling ports on a Cisco 250 Series small business smart switch (SG250, SF250, CBS250), or when asking what firmware one runs, whether a downgrade is allowed, how to factory reset it, how to set a static management address, or how to form a LACP port channel on it. Trigger phrases: SG250, SF250, CBS250, Cisco 250 Series, factory reset a Cisco small business switch, Reset button hold time, Firmware Operations, swap image, active image after reboot, channel-group mode auto, interface vlan 1 ip address, downgrade prevented, 2.5.9 release notes, old switch config reappears after reset. NOT for Catalyst IOS-XE switches (multi-vendor-network-ops, napalm-netmiko) or the 350X and 550X stackable lines beyond what their shared release notes state.

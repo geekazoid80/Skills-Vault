@@ -1,8 +1,8 @@
 ---
 name: claude-account-migration
-description: "Use when moving Claude work from a personal account to a work Team or Enterprise account, or splitting personal and work use across two Claude accounts: claude.ai chats, memory and projects, Claude Code and Cowork sessions, scheduled tasks and cloud routines, or cleaning up the old account afterwards. Triggers include \"migrate my Claude account\", \"move my chats to the work account\", \"personal to team account\", \"export my Claude data\", \"sessions missing after I switched account\", \"sidebar is empty on the new account\", \"scheduled tasks gone after sign in\", \"import memory\", \"claude-code-sessions\", \"local-agent-mode-sessions\", \"clean up the old Claude account\". NOT for the vendor's same-email organisation migration on its own (use the built-in prompt, step 1), NOT for changing one account's plan, NOT for moving repositories or project files."
+description: "Use when moving Claude work from a personal account to a Team or Enterprise account, or splitting work and personal use: claude.ai chats, memory, projects, Claude Code and Cowork sessions, scheduled tasks, cloud routines, old-account clean-up. Triggers: \"export my Claude data\", sidebar empty or sessions missing after switching account, scheduled tasks gone after sign in, import memory, claude-code-sessions, local-agent-mode-sessions. Not for a same-email organisation migration alone, plan changes or moving repositories."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Claude account migration
@@ -72,3 +72,7 @@ The exact paths, file keys and log lines are in `references/local-data-layout.md
 ## Bottom line
 
 Different email means recreate the server side and copy the local files. Export before anything else, bundle with a secrets check, import a work-only memory, split chats across private projects under the size ceiling, copy the session and task files into the target account's folders while the app is signed in to the other account, verify by hash, then move the old copies to a backup with a guard that reads login state correctly. The owner deletes server-side data last.
+
+## Scope notes (moved from the description)
+
+Use when moving Claude work from a personal account to a work Team or Enterprise account, or splitting personal and work use across two Claude accounts: claude.ai chats, memory and projects, Claude Code and Cowork sessions, scheduled tasks and cloud routines, or cleaning up the old account afterwards. Triggers include "migrate my Claude account", "move my chats to the work account", "personal to team account", "export my Claude data", "sessions missing after I switched account", "sidebar is empty on the new account", "scheduled tasks gone after sign in", "import memory", "claude-code-sessions", "local-agent-mode-sessions", "clean up the old Claude account". NOT for the vendor's same-email organisation migration on its own (use the built-in prompt, step 1), NOT for changing one account's plan, NOT for moving repositories or project files.

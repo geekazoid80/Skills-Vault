@@ -1,9 +1,9 @@
 ---
 name: wireless-ops
-description: "Use for wireless LAN OPERATIONS: deploying, configuring, optimising, and troubleshooting enterprise wireless networks across Cisco Catalyst 9800 (IOS-XE-WLC), Aruba (AOS 8 Mobility Controller and AOS 10 / Central), Juniper Mist, and Cisco Meraki. References: cisco-wireless.md, aruba-wireless.md, juniper-mist.md, meraki-wireless.md, rf-design.md. Triggers include \"wireless operations\", \"WLAN config\", \"RF optimisation\", \"RRM tuning\", \"channel planning\", \"AP density\", \"roaming optimisation\", \"band steering\", \"DFS event\", \"client connectivity troubleshooting\", \"wireless deployment\", \"Catalyst 9800 config\", \"C9800\", \"FlexConnect\", \"Aruba Central\", \"AOS 10\", \"AirMatch\", \"ClearPass wireless\", \"Mist AI\", \"Marvis\", \"SLE\", \"Mist Edge\", \"Meraki wireless\", \"Meraki SSID\", \"RF profiles\", \"site survey\", \"Wi-Fi 6\", \"Wi-Fi 6E\", \"Wi-Fi 7\", \"802.11ax\", \"802.11be\", \"MLO\", \"OFDMA\", \"WLC troubleshooting\", \"AP join failure\", \"radioactive trace\", \"RRM DCA\", \"channel utilisation\", \"signal quality\", \"client roaming\", \"SSID management\", \"wireless health assessment\". For wireless SECURITY audit (SSID encryption posture, 802.1X/RADIUS validation, rogue AP triage, WLAN compliance) see wireless-security-audit; for multi-vendor switching/routing context see multi-vendor-network-ops."
+description: "Use when deploying, tuning or troubleshooting enterprise Wi-Fi: Cisco Catalyst 9800 (C9800), Aruba AOS 8 or 10 and Central, Juniper Mist, Meraki. AP join failure, client connectivity, roaming, RRM, DCA, channel planning and utilisation, DFS event, band steering, AP density, site survey, FlexConnect, AirMatch, ClearPass, Marvis, SLE, radioactive trace, SSID, Wi-Fi 6, 6E, 7, MLO, OFDMA. For security audits use `wireless-security-audit`; for switching and routing `multi-vendor-network-ops`."
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Wireless operations
@@ -125,3 +125,7 @@ failure rate, and prove only one setting moved by comparing every setting read b
 ## Bottom line
 
 Load the vendor reference that matches the platform in scope. For cross-platform or architectural questions, use the platform-selection table and `rf-design.md` for the RF fundamentals. All production-impacting changes follow the `multi-vendor-network-ops` nine-element contract. Security posture review is a separate concern owned by `wireless-security-audit`; call it explicitly when security is in scope.
+
+## Scope notes (moved from the description)
+
+Use for wireless LAN OPERATIONS: deploying, configuring, optimising, and troubleshooting enterprise wireless networks across Cisco Catalyst 9800 (IOS-XE-WLC), Aruba (AOS 8 Mobility Controller and AOS 10 / Central), Juniper Mist, and Cisco Meraki. References: cisco-wireless.md, aruba-wireless.md, juniper-mist.md, meraki-wireless.md, rf-design.md. Triggers include "wireless operations", "WLAN config", "RF optimisation", "RRM tuning", "channel planning", "AP density", "roaming optimisation", "band steering", "DFS event", "client connectivity troubleshooting", "wireless deployment", "Catalyst 9800 config", "C9800", "FlexConnect", "Aruba Central", "AOS 10", "AirMatch", "ClearPass wireless", "Mist AI", "Marvis", "SLE", "Mist Edge", "Meraki wireless", "Meraki SSID", "RF profiles", "site survey", "Wi-Fi 6", "Wi-Fi 6E", "Wi-Fi 7", "802.11ax", "802.11be", "MLO", "OFDMA", "WLC troubleshooting", "AP join failure", "radioactive trace", "RRM DCA", "channel utilisation", "signal quality", "client roaming", "SSID management", "wireless health assessment". For wireless SECURITY audit (SSID encryption posture, 802.1X/RADIUS validation, rogue AP triage, WLAN compliance) see wireless-security-audit; for multi-vendor switching/routing context see multi-vendor-network-ops.

@@ -1,8 +1,8 @@
 ---
 name: social-content
-description: Use when creating, scheduling, or analysing short-post social media content for LinkedIn, Twitter/X, Facebook, and similar text-first platforms. Triggers include "LinkedIn post", "Twitter thread", "X post", "Facebook post", "what should I post on [platform]", "social media", "social calendar", "draft a post for", "thread about", "carousel about", "repurpose this content", "social analytics", "engagement metrics". Defers to your project's brand guide as the single source of truth for brand-owned facts (the brand guide owns the sub-brand list, voice, and factual claims; this skill references but does not duplicate). NOT for short-form video (TikTok / Reels / Shorts excluded). NOT for paid ads. NOT for company blog or web pages (see content-strategy). NOT for the prose tone itself (see humanise-comms). Localised version of coreyhaines31/marketingskills/social with platform scope tightened and short-form video removed.
+description: "Use when creating, scheduling or analysing short social posts for LinkedIn, X/Twitter, Facebook or similar text-first platforms: LinkedIn post, Twitter thread, carousel, social calendar, what should I post, repurpose this content, engagement metrics. Brand facts and voice come from the project's brand guide. Not for short-form video (TikTok, Reels, Shorts), paid ads, blog or web pages (`content-strategy`) or prose tone (`humanise-comms`)."
 metadata:
-  version: 2.0.1
+  version: 2.1.0
 ---
 
 # Social Content (text-first, B2B)
@@ -172,3 +172,7 @@ Do not chase a viral spike. Look for what consistently lifts in-segment reach an
 ## Bottom line
 
 Text-first posts on LinkedIn, Twitter/X, Facebook. Brand guide is the pin. Repurpose from existing artefacts; do not invent. Hooks come in four families; rotate. Watch the goal-aligned metrics, ignore vanity. No video, no daily engagement quota, no corporate padding.
+
+## Scope notes (moved from the description)
+
+Use when creating, scheduling, or analysing short-post social media content for LinkedIn, Twitter/X, Facebook, and similar text-first platforms. Triggers include "LinkedIn post", "Twitter thread", "X post", "Facebook post", "what should I post on [platform]", "social media", "social calendar", "draft a post for", "thread about", "carousel about", "repurpose this content", "social analytics", "engagement metrics". Defers to your project's brand guide as the single source of truth for brand-owned facts (the brand guide owns the sub-brand list, voice, and factual claims; this skill references but does not duplicate). NOT for short-form video (TikTok / Reels / Shorts excluded). NOT for paid ads. NOT for company blog or web pages (see content-strategy). NOT for the prose tone itself (see humanise-comms). Localised version of coreyhaines31/marketingskills/social with platform scope tightened and short-form video removed.

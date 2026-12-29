@@ -1,8 +1,8 @@
 ---
 name: cite-sources
-description: "Use when writing factual content that requires source attribution. Triggers include claim-heavy docs, research summaries, brand-truth pages, regulatory pages, compliance summaries, due-diligence reports, market analyses, and product specs that quote vendor docs. Every factual claim carries an inline citation in the form [src: where, accessed-date] for web sources, [src: filename, page-or-slide] for documents, or [src: person, date] for first-party interviews. Accessed dates use ISO-8601 (YYYY-MM-DD). Calls out unsourced claims and offers to add the citation or downgrade the claim to clearly hedged language."
+description: "Use when writing factual content that needs source attribution or citations: claim-heavy docs, research summaries, brand-truth, regulatory and compliance pages, due-diligence reports, market analyses, product specs quoting vendor docs. Every factual claim carries an inline citation, [src: where, accessed-date] for web, [src: filename, page-or-slide] for documents, [src: person, date] for interviews, dates as YYYY-MM-DD. Flag unsourced claims and offer to cite them or hedge them clearly."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Cite Sources
@@ -137,3 +137,7 @@ The cited version is longer, but the reader can verify each claim and you (or an
 ## Bottom Line
 
 Cite as you draft. ISO-8601 accessed dates. Three formats (web, document, interview). TBD is a blocker, not a footnote. Hedge what you cannot cite. Confidence markers decay.
+
+## Scope notes (moved from the description)
+
+Use when writing factual content that requires source attribution. Triggers include claim-heavy docs, research summaries, brand-truth pages, regulatory pages, compliance summaries, due-diligence reports, market analyses, and product specs that quote vendor docs. Every factual claim carries an inline citation in the form [src: where, accessed-date] for web sources, [src: filename, page-or-slide] for documents, or [src: person, date] for first-party interviews. Accessed dates use ISO-8601 (YYYY-MM-DD). Calls out unsourced claims and offers to add the citation or downgrade the claim to clearly hedged language.

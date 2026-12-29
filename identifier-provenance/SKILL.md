@@ -1,8 +1,8 @@
 ---
 name: identifier-provenance
-description: "Use when about to WRITE an identifier into an artefact that someone or something else will act on: a tracking or ticket id, task id, issue or PR number, commit SHA, account or resource id, channel id, config key, or a URL containing one. Fires hardest on artefacts a machine executes with nobody watching: a scheduled prompt, an agent brief, a spawned-task chip, a cron entry, a generated config, a PR body, a commit message, a runbook. Trigger phrases: \"tracking task\", \"see ticket\", \"ref:\", \"update the task\", \"the id is\", \"I will fill the id in later\", \"placeholder\", \"TBD\", and any moment you need a value you have not yet looked up. NOT for asserting a finding about state (verify-before-asserting owns \"X is missing\"), and NOT for whether your own work is done (completion-gate). Covers the resolve-then-write order, the loud-placeholder form for a value you cannot yet confirm, why a well-formed guess is more dangerous than a blank, two-directional resolution, the fail-closed pre-ship scan, and the ways an after-the-fact audit of identifiers quietly lies to you."
+description: "Use when about to write an identifier that someone or a machine will act on: ticket, task, issue or PR number, commit SHA, resource or channel id, config key or URL, in a scheduled prompt, agent brief, chip, cron entry, config, PR body, commit message or runbook. Triggers: \"tracking task\", \"see ticket\", \"ref:\", \"placeholder\", \"TBD\", \"I will fill the id in later\". Resolve before writing; never guess a plausible value. Not for \"X is missing\" claims (`verify-before-asserting`) or done claims (`completion-gate`)."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Identifier Provenance
@@ -157,3 +157,7 @@ first read, a well-formed guess passes every check and becomes a fact. Verify in
 against the system that owns the record, and scan the file before the call that publishes it. The stakes
 scale with how few humans stand between the identifier and its use, which is why an unattended prompt is
 the worst place in the estate to guess.
+
+## Scope notes (moved from the description)
+
+Use when about to WRITE an identifier into an artefact that someone or something else will act on: a tracking or ticket id, task id, issue or PR number, commit SHA, account or resource id, channel id, config key, or a URL containing one. Fires hardest on artefacts a machine executes with nobody watching: a scheduled prompt, an agent brief, a spawned-task chip, a cron entry, a generated config, a PR body, a commit message, a runbook. Trigger phrases: "tracking task", "see ticket", "ref:", "update the task", "the id is", "I will fill the id in later", "placeholder", "TBD", and any moment you need a value you have not yet looked up. NOT for asserting a finding about state (verify-before-asserting owns "X is missing"), and NOT for whether your own work is done (completion-gate). Covers the resolve-then-write order, the loud-placeholder form for a value you cannot yet confirm, why a well-formed guess is more dangerous than a blank, two-directional resolution, the fail-closed pre-ship scan, and the ways an after-the-fact audit of identifiers quietly lies to you.

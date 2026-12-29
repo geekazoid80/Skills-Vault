@@ -1,9 +1,9 @@
 ---
 name: kvm-libvirt-ops
-description: "Use for day-to-day KVM/QEMU operations with libvirt on a Linux host: virsh domain lifecycle, virt-install provisioning, qemu-img disk work, storage pools, NAT, bridged and macvtap networking, snapshots and live migration, CPU, NUMA, hugepages and cache-mode tuning, VFIO and IOMMU passthrough, and offline guest image tools. Triggers include \"KVM\", \"QEMU\", \"libvirt\", \"virsh\", \"virt-install\", \"qemu-img\", \"virt-manager\", \"libvirtd\", \"virtqemud\", \"virtiofs\", \"VFIO\", \"/dev/kvm\", \"VM will not start permission denied\", \"migration failed unsupported CPU\", \"external snapshot chain\", \"bridge drops VM traffic\", \"virt-customize\". NOT for choosing between hypervisors (virtualization-platform-selection), NOT for Proxmox VE (proxmox-ops), NOT for Docker, Podman or Kubernetes (the container skills), NOT for generic Linux host chores such as systemd, packages or LVM basics (linux-host-ops, linux-host-bringup)."
+description: "Use when operating or troubleshooting KVM/QEMU with libvirt on Linux: virsh, virt-install, qemu-img, virt-manager, libvirtd, virtqemud, storage pools, bridged or macvtap networking, snapshots, live migration, hugepages, VFIO/IOMMU passthrough, virtiofs, /dev/kvm, VM will not start permission denied, migration failed unsupported CPU, bridge drops VM traffic, virt-customize. Not for hypervisor choice (use `virtualization-platform-selection`), Proxmox (use `proxmox-ops`), containers, or generic host chores (use `linux-host-ops`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # KVM and libvirt operations
@@ -190,3 +190,7 @@ Both scripts only read state. They pass `shellcheck` and their logic (including 
 ## Bottom line
 
 Know the daemon model and URI, read the XML before editing it, use VirtIO and the guest agent, pick the CPU model before you need to migrate, merge external snapshots, and never treat a snapshot as a backup.
+
+## Scope notes (moved from the description)
+
+Use for day-to-day KVM/QEMU operations with libvirt on a Linux host: virsh domain lifecycle, virt-install provisioning, qemu-img disk work, storage pools, NAT, bridged and macvtap networking, snapshots and live migration, CPU, NUMA, hugepages and cache-mode tuning, VFIO and IOMMU passthrough, and offline guest image tools. Triggers include "KVM", "QEMU", "libvirt", "virsh", "virt-install", "qemu-img", "virt-manager", "libvirtd", "virtqemud", "virtiofs", "VFIO", "/dev/kvm", "VM will not start permission denied", "migration failed unsupported CPU", "external snapshot chain", "bridge drops VM traffic", "virt-customize". NOT for choosing between hypervisors (virtualization-platform-selection), NOT for Proxmox VE (proxmox-ops), NOT for Docker, Podman or Kubernetes (the container skills), NOT for generic Linux host chores such as systemd, packages or LVM basics (linux-host-ops, linux-host-bringup).

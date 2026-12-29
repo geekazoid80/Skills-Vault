@@ -1,9 +1,9 @@
 ---
 name: windows-failover-clustering-ops
-description: "Use for Windows Server Failover Clustering (WSFC) administration and troubleshooting on Windows Server 2016, 2019, 2022 and 2025: quorum and witnesses (disk, file share, cloud), dynamic quorum and vote arithmetic, cluster networks and heartbeat settings, Cluster Shared Volumes and redirected I/O, roles and failover policy, node drain and maintenance, Cluster-Aware Updating, rolling cluster OS upgrade, stretch clusters, cluster sets, Storage Spaces Direct sizing, and cluster event IDs. Triggers include \"failover cluster\", \"WSFC\", \"quorum\", \"cloud witness\", \"file share witness\", \"CSV\", \"redirected I/O\", \"Suspend-ClusterNode\", \"Cluster-Aware Updating\", \"CAU\", \"Test-Cluster\", \"Get-ClusterLog\", \"event ID 1135\", \"event ID 1177\", \"event ID 5120\", \"cluster functional level\", \"cluster sets\", \"split brain\", \"node quarantine\". NOT for Hyper-V VM settings, live migration or Replica (hyper-v-ops), NOT for choosing a hypervisor (virtualization-platform-selection), NOT for the Windows Server base (windows-server-ops), NOT for Linux Pacemaker and Corosync clusters (kvm-libvirt-ops mentions them for KVM), NOT for SQL Server Always On internals."
+description: "Use when administering or troubleshooting Windows Server Failover Clustering (WSFC): quorum, cloud or file share witness, CSV redirected I/O, Cluster-Aware Updating (CAU), Suspend-ClusterNode, Test-Cluster, Get-ClusterLog, event ID 1135, 1177 or 5120, split brain, node quarantine, functional level, S2D sizing. Not for Hyper-V VMs or live migration (use `hyper-v-ops`), the OS (use `windows-server-ops`), hypervisor choice (use `virtualization-platform-selection`), Linux Pacemaker or SQL Always On internals."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Windows Failover Clustering operations
@@ -116,3 +116,7 @@ The scripts only read state, need the Failover Clustering PowerShell module (and
 ## Bottom line
 
 Know the vote arithmetic before touching a node, keep a witness on the cluster, drain before maintenance, treat redirected I/O and quarantine as symptoms to explain, upgrade one OS version at a time, and verify every default or event meaning against Microsoft's current pages.
+
+## Scope notes (moved from the description)
+
+Use for Windows Server Failover Clustering (WSFC) administration and troubleshooting on Windows Server 2016, 2019, 2022 and 2025: quorum and witnesses (disk, file share, cloud), dynamic quorum and vote arithmetic, cluster networks and heartbeat settings, Cluster Shared Volumes and redirected I/O, roles and failover policy, node drain and maintenance, Cluster-Aware Updating, rolling cluster OS upgrade, stretch clusters, cluster sets, Storage Spaces Direct sizing, and cluster event IDs. Triggers include "failover cluster", "WSFC", "quorum", "cloud witness", "file share witness", "CSV", "redirected I/O", "Suspend-ClusterNode", "Cluster-Aware Updating", "CAU", "Test-Cluster", "Get-ClusterLog", "event ID 1135", "event ID 1177", "event ID 5120", "cluster functional level", "cluster sets", "split brain", "node quarantine". NOT for Hyper-V VM settings, live migration or Replica (hyper-v-ops), NOT for choosing a hypervisor (virtualization-platform-selection), NOT for the Windows Server base (windows-server-ops), NOT for Linux Pacemaker and Corosync clusters (kvm-libvirt-ops mentions them for KVM), NOT for SQL Server Always On internals.

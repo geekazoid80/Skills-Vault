@@ -1,6 +1,6 @@
 ---
 name: dependency-install-strategy
-description: "Use when about to install a package, library, runtime, or CLI tool, or set up a project's language environment, on any host (workstation, NUC, CI box, container). Triggers include \"pip install\", \"apt install\", \"brew install\", \"npm/pnpm install\", \"missing dependency\", \"ModuleNotFoundError\", \"externally-managed-environment / PEP 668\", \"set up a venv\", \"should I use uv\", \"requirements.txt / pyproject\", \"which python\", \"install X on the NUC\". Decides HOW to install: prefer the system/local package manager for version-flexible deps it carries at an acceptable version; drop to a project-local venv/uv (pinned, auto-activating) only when a specific version is required or the manager does not carry it. Never --break-system-packages a PEP-668 system interpreter as the default. Composes with the refresh-the-package-index-first rule, the ask-before-install rule (get the go-ahead), secrets-hygiene, and resource-registry (record the resulting env + how to activate it)."
+description: "Use when about to install a package, library, runtime or CLI, or set up a language environment, on any host (workstation, NUC, CI, container). Triggers include pip, apt, brew, npm or pnpm install, ModuleNotFoundError, externally-managed-environment (PEP 668), venv, uv, requirements.txt, pyproject, which python. Prefer the system package manager; use a pinned project venv only when a version demands it. Never use --break-system-packages on a PEP 668 interpreter by default. Ask before installing."
 ---
 
 # Dependency Install Strategy
@@ -152,3 +152,7 @@ Manager-first for version-flexible deps it carries at an acceptable version; pro
 (pinned, auto-activating) when you need a version or the manager lacks it; never
 `--break-system-packages` a system interpreter by default. Refresh the index and get the go-ahead
 first; record the resulting environment where the next session will look.
+
+## Scope notes (moved from the description)
+
+Use when about to install a package, library, runtime, or CLI tool, or set up a project's language environment, on any host (workstation, NUC, CI box, container). Triggers include "pip install", "apt install", "brew install", "npm/pnpm install", "missing dependency", "ModuleNotFoundError", "externally-managed-environment / PEP 668", "set up a venv", "should I use uv", "requirements.txt / pyproject", "which python", "install X on the NUC". Decides HOW to install: prefer the system/local package manager for version-flexible deps it carries at an acceptable version; drop to a project-local venv/uv (pinned, auto-activating) only when a specific version is required or the manager does not carry it. Never --break-system-packages a PEP-668 system interpreter as the default. Composes with the refresh-the-package-index-first rule, the ask-before-install rule (get the go-ahead), secrets-hygiene, and resource-registry (record the resulting env + how to activate it).

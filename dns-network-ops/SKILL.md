@@ -1,9 +1,9 @@
 ---
 name: dns-network-ops
-description: "Use for DNS architecture, design, comparison, and cross-platform operations: authoritative vs recursive roles, zone types, record types, zone transfers (AXFR/IXFR/NOTIFY/TSIG), DNSSEC chain of trust, encrypted DNS (DoH/DoT/DoQ), DNS security (RPZ, sinkholing, DNS firewall, RRL), caching and TTL strategy, split-horizon, and hybrid cloud DNS. References: concepts.md, dnssec.md, dns-security-and-encryption.md, platform-architecture.md. Triggers include \"DNS\", \"name resolution\", \"DNSSEC\", \"zone transfer\", \"AXFR\", \"IXFR\", \"TSIG\", \"authoritative DNS\", \"recursive DNS\", \"DNS resolution flow\", \"record types\", \"SOA\", \"DoH\", \"DoT\", \"DoQ\", \"split-horizon\", \"split-brain DNS\", \"RPZ\", \"DNS firewall\", \"DNS sinkhole\", \"DNS security\", \"TTL strategy\", \"negative caching\", \"hybrid DNS\", \"DNS architecture\", \"DNS migration\". For platform-specific implementation route to the vendor skills in this family: bind-dns-ops, powerdns-ops, windows-dns-ops, coredns-ops, unbound-dns-ops, route53-dns-ops, azure-dns-ops, cloudflare-dns-ops. For broader routing/switching context see multi-vendor-network-ops; for IPAM and DNS source-of-truth see network-source-of-truth."
+description: "Use when doing DNS architecture, design, migration and cross-platform comparison: authoritative vs recursive, record types, SOA, zone transfer (AXFR, IXFR, TSIG), DNSSEC, DoH, DoT, DoQ, RPZ, DNS firewall or sinkhole, TTL and negative caching, split-horizon (split-brain), hybrid DNS. Not for platform implementation: use `bind-dns-ops`, `powerdns-ops`, `windows-dns-ops`, `coredns-ops`, `unbound-dns-ops`, `route53-dns-ops`, `azure-dns-ops` or `cloudflare-dns-ops`. IPAM source of truth is `network-source-of-truth`."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # DNS network ops
@@ -108,3 +108,7 @@ For platform-specific implementation, configuration, and troubleshooting, route 
 ## Bottom line
 
 Classify the request as authoritative or recursive first, then as conceptual or platform-specific. For conceptual and design work, load the matching reference. For implementation, route to the vendor skill. Treat DNSSEC key rollover and TTL changes as change-controlled production operations under the `multi-vendor-network-ops` contract.
+
+## Scope notes (moved from the description)
+
+Use for DNS architecture, design, comparison, and cross-platform operations: authoritative vs recursive roles, zone types, record types, zone transfers (AXFR/IXFR/NOTIFY/TSIG), DNSSEC chain of trust, encrypted DNS (DoH/DoT/DoQ), DNS security (RPZ, sinkholing, DNS firewall, RRL), caching and TTL strategy, split-horizon, and hybrid cloud DNS. References: concepts.md, dnssec.md, dns-security-and-encryption.md, platform-architecture.md. Triggers include "DNS", "name resolution", "DNSSEC", "zone transfer", "AXFR", "IXFR", "TSIG", "authoritative DNS", "recursive DNS", "DNS resolution flow", "record types", "SOA", "DoH", "DoT", "DoQ", "split-horizon", "split-brain DNS", "RPZ", "DNS firewall", "DNS sinkhole", "DNS security", "TTL strategy", "negative caching", "hybrid DNS", "DNS architecture", "DNS migration". For platform-specific implementation route to the vendor skills in this family: bind-dns-ops, powerdns-ops, windows-dns-ops, coredns-ops, unbound-dns-ops, route53-dns-ops, azure-dns-ops, cloudflare-dns-ops. For broader routing/switching context see multi-vendor-network-ops; for IPAM and DNS source-of-truth see network-source-of-truth.

@@ -1,8 +1,8 @@
 ---
 name: copywriting
-description: When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," "CTA copy," "value proposition," "tagline," "subheadline," "hero section copy," "above the fold," "this copy is weak," "make this more compelling," or "help me describe my product." Use this whenever someone is working on website text that needs to persuade or convert. For email body copy, see email-sequence. For editing existing copy, see copy-editing.
+description: "Use when writing, rewriting or improving marketing website copy (homepage, landing, pricing, feature, about or product page): write copy for, improve this copy, rewrite this page, headline help, CTA copy, value proposition, tagline, subheadline, hero section, above the fold, this copy is weak, make this more compelling, help me describe my product, any web text that must persuade or convert. Not for email body copy (use `email-sequence`) or editing existing copy (use `copy-editing`)."
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 ---
 
 # Copywriting
@@ -257,3 +257,7 @@ For headlines and CTAs, provide 2-3 options:
 - `seo-audit`: title tags, meta descriptions, and on-page heading copy are SEO surfaces; copywriting principles apply.
 - `schema-markup`: structured data exposes copy elements (FAQ schema, Product schema) to search; the copy itself still has to convert.
 - `humanise-comms`: voice and tone discipline (British / Pacific English, no em dashes, human-bound register) applies to all copy that a person will read.
+
+## Scope notes (moved from the description)
+
+When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," "CTA copy," "value proposition," "tagline," "subheadline," "hero section copy," "above the fold," "this copy is weak," "make this more compelling," or "help me describe my product." Use this whenever someone is working on website text that needs to persuade or convert. For email body copy, see email-sequence. For editing existing copy, see copy-editing.

@@ -1,9 +1,9 @@
 ---
 name: change-verification
-description: "Use for pre-change and post-change verification of a network change window on Cisco (IOS-XE / NX-OS), Juniper (JunOS) or Arista (EOS) devices: baseline capture, change-scope documentation, safe execution patterns, post-change diff, impact classification and the accept-or-roll-back decision. Triggers include \"change window\", \"maintenance window verification\", \"pre-change baseline\", \"post-change check\", \"before and after comparison\", \"did the change work\", \"should we roll back\", \"rollback criteria\", \"software upgrade verification\", \"SFP or linecard replacement check\", \"circuit turn-up verification\", \"soak period\", \"commit confirmed\", \"configure session\", \"configure replace\". Covers ONE change event from before to after. NOT for ongoing config drift or golden-config compliance (config-management), NOT for protocol diagnosis of a failed adjacency (bgp-analysis, igp-routing-analysis, evpn-vxlan-fabric), NOT for pyATS test code (pyats-network-automation), NOT for the generic done-claim gate (completion-gate)."
+description: "Use when verifying a network change window on Cisco IOS-XE or NX-OS, JunOS or Arista EOS: pre-change baseline, post-change check, before and after diff, \"did the change work\", \"should we roll back\", rollback criteria, software upgrade, SFP or linecard swap, circuit turn-up, soak period, commit confirmed, configure session or replace. Not for config drift (`config-management`), adjacency diagnosis (`bgp-analysis`, `igp-routing-analysis`, `evpn-vxlan-fabric`), pyATS code (`pyats-network-automation`) or done claims (`completion-gate`)."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Change verification
@@ -353,3 +353,7 @@ One change, one lifecycle: baseline, written scope and rollback criteria, safe e
 ## Provenance
 
 Re-authored from the Apache-2.0 `change-verification` skill in `vahagn-madatyan/netsec-skills-suite`. Upstream persona, safety-tier and tool-dependency metadata removed; vendor commands, thresholds, decision trees and report template kept; cross-references repointed to this vault.
+
+## Scope notes (moved from the description)
+
+Use for pre-change and post-change verification of a network change window on Cisco (IOS-XE / NX-OS), Juniper (JunOS) or Arista (EOS) devices: baseline capture, change-scope documentation, safe execution patterns, post-change diff, impact classification and the accept-or-roll-back decision. Triggers include "change window", "maintenance window verification", "pre-change baseline", "post-change check", "before and after comparison", "did the change work", "should we roll back", "rollback criteria", "software upgrade verification", "SFP or linecard replacement check", "circuit turn-up verification", "soak period", "commit confirmed", "configure session", "configure replace". Covers ONE change event from before to after. NOT for ongoing config drift or golden-config compliance (config-management), NOT for protocol diagnosis of a failed adjacency (bgp-analysis, igp-routing-analysis, evpn-vxlan-fabric), NOT for pyATS test code (pyats-network-automation), NOT for the generic done-claim gate (completion-gate).

@@ -1,9 +1,9 @@
 ---
 name: rhel-family-ops
-description: "Use for administering Red Hat Enterprise Linux 8, 9 and 10 and its rebuilds Rocky Linux and AlmaLinux: the support lifecycle (full support, maintenance, Extended Life Cycle Premium), subscriptions and Simple Content Access, dnf security updates, history and dnf-automatic, Application Streams and the end of modules in 10, SELinux workflow, system-wide crypto policies and FIPS, firewalld, NetworkManager keyfiles, the x86-64-v3 baseline and cgroup v1 removal in 10, in-place upgrades with Leapp, ELevate and migrate2rocky, Rocky's security repository, Secure Boot certificate changes, and EPEL and CRB. Triggers include \"RHEL\", \"Red Hat Enterprise Linux\", \"RHEL 10\", \"RHEL 9\", \"Rocky Linux\", \"AlmaLinux\", \"dnf\", \"subscription-manager\", \"Simple Content Access\", \"rhc connect\", \"SELinux\", \"AVC denial\", \"audit2allow\", \"crypto-policies\", \"firewalld\", \"Leapp\", \"ELevate\", \"migrate2rocky\", \"x86-64-v3\", \"CentOS migration\", \"RHEL end of life\". NOT for Ubuntu or Debian (ubuntu-ops, debian-ops), NOT for SUSE (sles-ops), NOT for generic Linux operation such as systemd units, journalctl, LVM and backups (linux-host-ops), NOT for first-boot commissioning (linux-host-bringup), NOT for rootless Podman internals (podman-ops), NOT for choosing a distribution (operating-system-selection)."
+description: "Use when administering RHEL, Rocky Linux or AlmaLinux 8, 9, 10: dnf security updates, subscription-manager, Simple Content Access, rhc, SELinux AVC denial, audit2allow, crypto-policies, FIPS, firewalld, NetworkManager, Leapp, ELevate, migrate2rocky, x86-64-v3, EPEL, Secure Boot, CentOS migration, end of life. Not for Ubuntu, Debian, SUSE (`ubuntu-ops`, `debian-ops`, `sles-ops`), generic Linux (`linux-host-ops`, `linux-host-bringup`), Podman (`podman-ops`) or distro choice (`operating-system-selection`)."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # RHEL family operations
@@ -134,3 +134,7 @@ The scripts are POSIX `sh` (`/bin/sh` is bash on this family), do not change con
 ## Bottom line
 
 Know the major, the minor and the distribution; take dates from the vendor; fix SELinux with contexts and booleans, not by turning it off; check x86-64-v3 and cgroup v1 before RHEL 10; and treat in-place upgrades and migrations as one-way.
+
+## Scope notes (moved from the description)
+
+Use for administering Red Hat Enterprise Linux 8, 9 and 10 and its rebuilds Rocky Linux and AlmaLinux: the support lifecycle (full support, maintenance, Extended Life Cycle Premium), subscriptions and Simple Content Access, dnf security updates, history and dnf-automatic, Application Streams and the end of modules in 10, SELinux workflow, system-wide crypto policies and FIPS, firewalld, NetworkManager keyfiles, the x86-64-v3 baseline and cgroup v1 removal in 10, in-place upgrades with Leapp, ELevate and migrate2rocky, Rocky's security repository, Secure Boot certificate changes, and EPEL and CRB. Triggers include "RHEL", "Red Hat Enterprise Linux", "RHEL 10", "RHEL 9", "Rocky Linux", "AlmaLinux", "dnf", "subscription-manager", "Simple Content Access", "rhc connect", "SELinux", "AVC denial", "audit2allow", "crypto-policies", "firewalld", "Leapp", "ELevate", "migrate2rocky", "x86-64-v3", "CentOS migration", "RHEL end of life". NOT for Ubuntu or Debian (ubuntu-ops, debian-ops), NOT for SUSE (sles-ops), NOT for generic Linux operation such as systemd units, journalctl, LVM and backups (linux-host-ops), NOT for first-boot commissioning (linux-host-bringup), NOT for rootless Podman internals (podman-ops), NOT for choosing a distribution (operating-system-selection).

@@ -1,6 +1,6 @@
 ---
 name: turborepo-build-caching
-description: "Use PROACTIVELY whenever working in a Turborepo monorepo (any repo with a turbo.json), or editing turbo.json / tsconfig.json / CI actions/cache config, or setting up or reviewing a monorepo's build-test-CI pipeline. Audit the build-cache config against the rules on contact; do NOT wait for a symptom. Symptoms that mean a misconfig is ALREADY biting (triple-check every rule if any is seen): cache misses on unrelated edits, a docs/markdown edit busting the build cache, slow or hanging cache save, \"no output files found\" warnings, tsc rebuilding everything, low cache-hit rates. NOT for single-package repos or non-turbo build tools (nx, bazel, plain tsc). Covers source-scoped inputs, outputs matching outDir/declarationDir plus the tsbuildinfo, the build-vs-typecheck tsBuildInfoFile clobber, the **/.turbo CI glob trap, globalDependencies for shared root data/schema, the package-level override for placeholder packages, and the shared worktree cache that hides cache warnings (prove a fix with --force)."
+description: "Use when working, proactively, in any Turborepo monorepo (turbo.json) or editing turbo.json, tsconfig.json, CI actions/cache or a monorepo build pipeline: audit cache config on contact, do not wait for a symptom. Symptoms: cache misses on unrelated or docs edits, slow or hung cache save, \"no output files found\", tsc rebuilding everything, low hit rate. Covers inputs, outputs and tsbuildinfo, the **/.turbo CI glob trap, globalDependencies; prove fixes with --force. Not for single-package repos, nx, bazel or plain tsc."
 ---
 
 # Turborepo build caching
@@ -106,3 +106,7 @@ Cite these rather than duplicating them:
 ## Bottom line
 
 On contact with a turbo monorepo, audit before you trust: tight source-scoped `inputs`, complete `outputs` (outDir + tsbuildinfo where emitted), no deep glob in the CI cache path, shared root deps in `globalDependencies`, build and typecheck on separate buildinfo files. Then prove it with the markdown/src acid test and the CI save time. A cache that reads green can still be doing nothing.
+
+## Scope notes (moved from the description)
+
+Use PROACTIVELY whenever working in a Turborepo monorepo (any repo with a turbo.json), or editing turbo.json / tsconfig.json / CI actions/cache config, or setting up or reviewing a monorepo's build-test-CI pipeline. Audit the build-cache config against the rules on contact; do NOT wait for a symptom. Symptoms that mean a misconfig is ALREADY biting (triple-check every rule if any is seen): cache misses on unrelated edits, a docs/markdown edit busting the build cache, slow or hanging cache save, "no output files found" warnings, tsc rebuilding everything, low cache-hit rates. NOT for single-package repos or non-turbo build tools (nx, bazel, plain tsc). Covers source-scoped inputs, outputs matching outDir/declarationDir plus the tsbuildinfo, the build-vs-typecheck tsBuildInfoFile clobber, the **/.turbo CI glob trap, globalDependencies for shared root data/schema, the package-level override for placeholder packages, and the shared worktree cache that hides cache warnings (prove a fix with --force).

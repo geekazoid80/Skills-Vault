@@ -1,9 +1,9 @@
 ---
 name: vmware-vsphere-ops
-description: "Use for day-to-day VMware vSphere operations and troubleshooting: ESXi hosts, vCenter, virtual machine lifecycle and snapshots, vMotion and EVC, vSphere HA and DRS, vSAN, vSwitch and distributed switch networking, VMFS, NFS and iSCSI storage, VADP backup, ESXi hardening, and automation with PowerCLI, esxcli and govc. Triggers include \"vSphere\", \"ESXi\", \"vCenter\", \"VCSA\", \"PowerCLI\", \"esxcli\", \"esxtop\", \"govc\", \"vMotion fails\", \"CPU ready\", \"datastore latency\", \"snapshot consolidation needed\", \"HA did not restart VMs\", \"vSAN health\", \"purple screen\", \"vm-support\", \"host not responding\". NOT for choosing between hypervisors or migrating off VMware (virtualization-platform-selection), NOT for NSX overlay design (evpn-vxlan-fabric covers overlay concepts), NOT for Proxmox VE (proxmox-ops), NOT for KVM with libvirt (kvm-libvirt-ops), NOT for generic backup product configuration."
+description: "Use when operating or troubleshooting VMware vSphere: ESXi, vCenter, VCSA, VMs, snapshot consolidation, vMotion fails, EVC, HA did not restart VMs, DRS, CPU ready, datastore latency, vSAN health, vSwitch, VMFS, NFS, iSCSI, VADP, hardening, PowerCLI, esxcli, esxtop, govc, purple screen, vm-support, host not responding. Not for hypervisor choice or migration (`virtualization-platform-selection`), NSX overlay (`evpn-vxlan-fabric`), Proxmox (`proxmox-ops`), KVM (`kvm-libvirt-ops`) or backup products."
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # VMware vSphere operations
@@ -165,3 +165,7 @@ The scripts only read state. They parse and lint where tools were available (`sh
 ## Bottom line
 
 Know the version, edition and builds before advising; read before changing; keep snapshots short-lived; make HA, EVC and admission control deliberate settings; hold credentials out of scripts; and check licensing and support dates against Broadcom's current documents rather than any table.
+
+## Scope notes (moved from the description)
+
+Use for day-to-day VMware vSphere operations and troubleshooting: ESXi hosts, vCenter, virtual machine lifecycle and snapshots, vMotion and EVC, vSphere HA and DRS, vSAN, vSwitch and distributed switch networking, VMFS, NFS and iSCSI storage, VADP backup, ESXi hardening, and automation with PowerCLI, esxcli and govc. Triggers include "vSphere", "ESXi", "vCenter", "VCSA", "PowerCLI", "esxcli", "esxtop", "govc", "vMotion fails", "CPU ready", "datastore latency", "snapshot consolidation needed", "HA did not restart VMs", "vSAN health", "purple screen", "vm-support", "host not responding". NOT for choosing between hypervisors or migrating off VMware (virtualization-platform-selection), NOT for NSX overlay design (evpn-vxlan-fabric covers overlay concepts), NOT for Proxmox VE (proxmox-ops), NOT for KVM with libvirt (kvm-libvirt-ops), NOT for generic backup product configuration.

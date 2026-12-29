@@ -1,8 +1,8 @@
 ---
 name: postgres-best-practices
-description: "Use when writing, reviewing, or optimising Postgres queries, schema designs, or database configurations (any project on Postgres regardless of vendor: bare Postgres, RDS, Supabase, Neon, Crunchy, Aiven, Azure Postgres). Triggers include \"this query is slow\", \"review my SQL\", \"design this schema\", \"do I need an index here\", \"set up RLS\", \"tune connection pooling\", \"optimise this Postgres query\", \"the database is hitting its connection limit\". Covers 8 categories of Postgres rules prioritised by impact: query performance (CRITICAL), connection management (CRITICAL), security and Row-Level Security (CRITICAL), schema design (HIGH), concurrency and locking (MEDIUM-HIGH), data access patterns (MEDIUM), monitoring and diagnostics (LOW-MEDIUM), advanced features (LOW). Vendor-agnostic; the rules apply to any Postgres deployment regardless of who hosts it. Localised adaptation of supabase/agent-skills/supabase-postgres-best-practices."
+description: "Use when writing, reviewing or optimising Postgres queries, schemas or configuration on any host (bare, RDS, Supabase, Neon, Azure and others). Triggers include this query is slow, review my SQL, design this schema, do I need an index, set up RLS (Row-Level Security), tune connection pooling, hitting the connection limit. Covers query performance, connections, security, schema design, locking, data access and monitoring."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Postgres Best Practices
@@ -198,3 +198,7 @@ Specialised wins for specific use cases. Not core.
 ## Bottom line
 
 Eight categories ordered by impact. Query performance pays back biggest; connection management prevents outages; security prevents tenant leakage; schema design compounds. Measure first (EXPLAIN, pg_stat_statements), then apply the rule that addresses the actual bottleneck.
+
+## Scope notes (moved from the description)
+
+Use when writing, reviewing, or optimising Postgres queries, schema designs, or database configurations (any project on Postgres regardless of vendor: bare Postgres, RDS, Supabase, Neon, Crunchy, Aiven, Azure Postgres). Triggers include "this query is slow", "review my SQL", "design this schema", "do I need an index here", "set up RLS", "tune connection pooling", "optimise this Postgres query", "the database is hitting its connection limit". Covers 8 categories of Postgres rules prioritised by impact: query performance (CRITICAL), connection management (CRITICAL), security and Row-Level Security (CRITICAL), schema design (HIGH), concurrency and locking (MEDIUM-HIGH), data access patterns (MEDIUM), monitoring and diagnostics (LOW-MEDIUM), advanced features (LOW). Vendor-agnostic; the rules apply to any Postgres deployment regardless of who hosts it. Localised adaptation of supabase/agent-skills/supabase-postgres-best-practices.

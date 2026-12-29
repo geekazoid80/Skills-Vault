@@ -1,8 +1,8 @@
 ---
 name: seo-audit
-description: "When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions \"SEO audit,\" \"technical SEO,\" \"why am I not ranking,\" \"SEO issues,\" \"on-page SEO,\" \"meta tags review,\" \"SEO health check,\" \"my traffic dropped,\" \"lost rankings,\" \"not showing up in Google,\" \"site isn't ranking,\" \"Google update hit me,\" \"page speed,\" \"core web vitals,\" \"crawl errors,\" or \"indexing issues.\" Use this even if the user just says something vague like \"my SEO is bad\" or \"help with SEO\": start with an audit. For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup. For AI search optimisation, see ai-seo."
+description: "Use when the user wants to audit or diagnose SEO on their site: \"SEO audit\", \"technical SEO\", \"why am I not ranking\", \"my traffic dropped\", \"lost rankings\", \"not showing up in Google\", \"Google update hit me\", on-page SEO, meta tags, page speed, core web vitals, crawl errors, indexing issues. Vague \"my SEO is bad\" or \"help with SEO\" starts with an audit. Not for pages at scale (use `programmatic-seo`), structured data (use `schema-markup`) or AI search (use `ai-seo`)."
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # SEO Audit
@@ -487,3 +487,7 @@ Same format as above
 - `marketing-psychology`: when the audit problem is "page ranks but does not convert", psychology applies to the body copy and CTAs once the page is found.
 - `cite-sources`: claims about ranking factors, algorithm updates, or industry benchmarks need attribution to Google documentation, Search Central blog, or named studies; avoid handwaving "experts say" assertions.
 - `humanise-comms`: when the audit is delivered as a written report or email, follow vault voice discipline (British / Pacific English, no em dashes, structured ask).
+
+## Scope notes (moved from the description)
+
+When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," "SEO health check," "my traffic dropped," "lost rankings," "not showing up in Google," "site isn't ranking," "Google update hit me," "page speed," "core web vitals," "crawl errors," or "indexing issues." Use this even if the user just says something vague like "my SEO is bad" or "help with SEO": start with an audit. For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup. For AI search optimisation, see ai-seo.

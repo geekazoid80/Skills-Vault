@@ -1,8 +1,8 @@
 ---
 name: customer-research
-description: When the user wants to conduct, analyse, or synthesise customer research. Use when the user mentions "customer research," "ICP research," "talk to customers," "analyse transcripts," "customer interviews," "survey analysis," "support ticket analysis," "voice of customer," "VOC," "build personas," "customer personas," "jobs to be done," "JTBD," "what do customers say," "what are customers struggling with," "Reddit mining," "G2 reviews," "review mining," "digital watering holes," "community research," "forum research," "competitor reviews," "customer sentiment," or "find out why customers churn / convert / buy." Use for both analysing existing research assets AND gathering new research from online sources. For writing copy informed by research, see copywriting. For competitor profiling from URLs, see competitor-profiling. For competitor comparison pages, see competitor-alternatives.
+description: "Use when finding out what customers think from support tickets, call transcripts, interviews, surveys or reviews: what are they unhappy about, why they churn, convert or buy. Customer research, voice of customer (VOC), ICP, personas, jobs to be done (JTBD), Reddit and G2 review mining, sentiment, analysing what you have or researching online. For copy use `copywriting`; for competitor profiles from URLs `competitor-profiling`; for comparison pages `competitor-alternatives`."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Customer Research
@@ -269,3 +269,7 @@ Don't ask all five at once; lead with #1 and #2, then follow up as needed.
 - `marketing-psychology`: research surfaces what customers believe before they encounter you; psychology applies models to that belief baseline.
 - `sales-enablement`: persona cards, objection-handling docs, and battle cards all derive from customer research.
 - `humanise-comms`: voice discipline for the research synthesis report and any customer-facing deliverable.
+
+## Scope notes (moved from the description)
+
+When the user wants to conduct, analyse, or synthesise customer research. Use when the user mentions "customer research," "ICP research," "talk to customers," "analyse transcripts," "customer interviews," "survey analysis," "support ticket analysis," "voice of customer," "VOC," "build personas," "customer personas," "jobs to be done," "JTBD," "what do customers say," "what are customers struggling with," "Reddit mining," "G2 reviews," "review mining," "digital watering holes," "community research," "forum research," "competitor reviews," "customer sentiment," or "find out why customers churn / convert / buy." Use for both analysing existing research assets AND gathering new research from online sources. For writing copy informed by research, see copywriting. For competitor profiling from URLs, see competitor-profiling. For competitor comparison pages, see competitor-alternatives.

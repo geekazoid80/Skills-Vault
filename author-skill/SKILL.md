@@ -1,8 +1,8 @@
 ---
 name: author-skill
-description: Use when the user wants to write a new self-authored skill from scratch, formalise a recurring instruction into a skill, or convert observed friction (the user repeating themselves across sessions) into a skill. Trigger phrases include "I want a skill for X", "let's turn this into a skill", "this should be a skill", "you keep forgetting Y", "make Z a skill". Scaffolds the interview for trigger surface, rules, examples, and red flags. Drafts the SKILL.md, iterates with the user, writes the file plus the .sources entry, and registers the new skill in the vault. Includes the Claude Search Optimisation discipline (description-must-not-summarise-workflow rule, keyword coverage, descriptive naming, token-efficiency targets), the anti-pattern catalogue (narrative-example, multi-language-dilution, code-in-flowcharts, generic-labels), the progressive-disclosure three-level loading model (metadata in context always, SKILL.md body on trigger, bundled resources as needed), and the bundled-resources structure (scripts / references / examples / assets per skill subdirectory). Folded selectively from obra/superpowers/skills/writing-skills and anthropics/claude-code/plugin-dev/skills/skill-development.
+description: "Use when writing a new skill from scratch, formalising a recurring instruction into a skill, or turning repeated friction (the user repeating themselves across sessions) into one. Triggers include I want a skill for X, let's turn this into a skill, this should be a skill, you keep forgetting Y, make Z a skill. Covers SKILL.md drafting, the description and trigger surface, red flags, bundled scripts and references, and registering it in the vault."
 metadata:
-  version: 1.6.0
+  version: 1.7.0
 ---
 
 # Author Skill
@@ -322,3 +322,7 @@ Write to `<vault>/vendor-email-ref/SKILL.md` plus `.sources/vendor-email-ref` = 
 ## Bottom Line
 
 Interview for trigger, rules, examples, red flags. Draft inline, iterate, then write. House style is non-negotiable. Every new skill gets a `.sources/<name>` pointer file at fold time: `local CLAUDE.md` if self-authored, upstream URL(s) if folded. Folded upstreams also get a `merged-skills-registry` row. SKILL.md + pointer + (for folds) registry row all land in the same PR; verify all three before declaring done.
+
+## Scope notes (moved from the description)
+
+Use when the user wants to write a new self-authored skill from scratch, formalise a recurring instruction into a skill, or convert observed friction (the user repeating themselves across sessions) into a skill. Trigger phrases include "I want a skill for X", "let's turn this into a skill", "this should be a skill", "you keep forgetting Y", "make Z a skill". Scaffolds the interview for trigger surface, rules, examples, and red flags. Drafts the SKILL.md, iterates with the user, writes the file plus the .sources entry, and registers the new skill in the vault. Includes the Claude Search Optimisation discipline (description-must-not-summarise-workflow rule, keyword coverage, descriptive naming, token-efficiency targets), the anti-pattern catalogue (narrative-example, multi-language-dilution, code-in-flowcharts, generic-labels), the progressive-disclosure three-level loading model (metadata in context always, SKILL.md body on trigger, bundled resources as needed), and the bundled-resources structure (scripts / references / examples / assets per skill subdirectory). Folded selectively from obra/superpowers/skills/writing-skills and anthropics/claude-code/plugin-dev/skills/skill-development.

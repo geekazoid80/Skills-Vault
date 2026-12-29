@@ -1,8 +1,8 @@
 ---
 name: bgp-analysis
-description: Use for any BGP-related diagnostic, change review, or peering design work across Cisco (IOS / IOS-XE / NX-OS / IOS-XR), Juniper (JunOS), or Arista (EOS). Triggers include "BGP neighbour not establishing", "BGP stuck in Idle / Connect / Active / OpenSent / OpenConfirm", "BGP route flap", "BGP convergence", "review this peering policy", "RPKI / route-server / IXP peering", "BGP route-reflector design", "iBGP full-mesh / RR migration", "AS-path / community / local-pref / MED policy", "graceful restart / non-stop routing", "BGP add-path / multipath", "BGP unexpected route selection", "JunOS sends no routes / missing export policy", "BGP route leak", "dampened / suppressed routes", "MD5 / TCP-AO mismatch". Six-step diagnostic procedure with peer-state and route-selection decision trees; threshold tables for neighbour state, prefix counts, holdtime / keepalive defaults per vendor. Multi-vendor syntax labels [Cisco] [JunOS] [EOS]. Diagnose-first; read-only `show` / `display` evidence before any state-changing command. Maps onto multi-vendor-network-ops 9-element response contract for production-impacting changes. Customised from vahagn-madatyan/netsec-skills-suite (Apache-2.0); references swapped to local vault skills.
+description: "Use when diagnosing, reviewing or designing BGP on Cisco (IOS, IOS-XE, NX-OS, IOS-XR), Juniper JunOS or Arista EOS: neighbour not establishing, stuck in Idle, Connect, Active, OpenSent or OpenConfirm, route flap, route leak, unexpected path selection, convergence, dampened or suppressed routes, missing JunOS export policy, MD5 or TCP-AO mismatch, peering policy, RPKI, IXP, route reflector, AS-path, local-pref, MED, community, add-path, graceful restart. Diagnose first with read-only show or display evidence."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # BGP Analysis
@@ -425,3 +425,7 @@ session is refreshed outbound (a soft out; confirm the behaviour in the platform
 ## Bottom line
 
 Diagnose-first. FSM state is the failure-domain signal; walk the best-path algorithm before guessing why a path was chosen; respect the JunOS default-export-policy trap; verify with read-only `show` / `display` evidence before any state-changing command. Production-impacting changes always emit the 9-element response contract per `multi-vendor-network-ops`. Sequence IGP work before BGP work in the same window per the `igp-routing-analysis` cross-reference.
+
+## Scope notes (moved from the description)
+
+Use for any BGP-related diagnostic, change review, or peering design work across Cisco (IOS / IOS-XE / NX-OS / IOS-XR), Juniper (JunOS), or Arista (EOS). Triggers include "BGP neighbour not establishing", "BGP stuck in Idle / Connect / Active / OpenSent / OpenConfirm", "BGP route flap", "BGP convergence", "review this peering policy", "RPKI / route-server / IXP peering", "BGP route-reflector design", "iBGP full-mesh / RR migration", "AS-path / community / local-pref / MED policy", "graceful restart / non-stop routing", "BGP add-path / multipath", "BGP unexpected route selection", "JunOS sends no routes / missing export policy", "BGP route leak", "dampened / suppressed routes", "MD5 / TCP-AO mismatch". Six-step diagnostic procedure with peer-state and route-selection decision trees; threshold tables for neighbour state, prefix counts, holdtime / keepalive defaults per vendor. Multi-vendor syntax labels [Cisco] [JunOS] [EOS]. Diagnose-first; read-only `show` / `display` evidence before any state-changing command. Maps onto multi-vendor-network-ops 9-element response contract for production-impacting changes. Customised from vahagn-madatyan/netsec-skills-suite (Apache-2.0); references swapped to local vault skills.

@@ -1,8 +1,8 @@
 ---
 name: testing-anti-patterns
-description: "Use when writing or reviewing tests, adding mocks, refactoring test code, deciding whether a test is worth writing, or about to add a test-only method to a production class. Triggers include \"review this test\", \"mock this\", \"why is my test flaky\", \"test pitfalls\", \"mocking strategy\", \"should I mock\", \"this test feels wrong\", \"integration vs unit\", \"test setup is huge\", \"test breaks when I refactor\", \"is this test worth writing\", \"change detector\", \"the test passes but the bug shipped\", \"does this test actually catch anything\", \"how do I test a script\", \"how do I test a prompt or a skill\", \"mutation testing\". Covers five iron laws against: testing mock behaviour, test-only methods in production, mocking without understanding dependencies, incomplete mocks, and tests-as-afterthought; plus the design-time gate (name the break a test catches, no change detectors, behaviour not source text, your code not the framework) and the mutation check. Cross-references tdd (TDD prevents these anti-patterns; if you find yourself testing mock behaviour, you violated TDD; tdd also owns the tautological-test rule). Localised version of obra/superpowers/test-driven-development/writing-good-tests.md (upstream renamed the source from testing-anti-patterns.md in v6.2.0)."
+description: "Use when writing or reviewing tests, adding mocks or deciding if a test is worth writing: flaky test, should I mock, mocking strategy, integration vs unit, huge test setup, test breaks on refactor, change detector, test passes but the bug shipped, mutation testing, testing a script, prompt or skill, test-only method in a production class. Covers mock misuse, incomplete mocks and tests as afterthought. For test-first workflow and tautological tests use `tdd`."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Testing Anti-Patterns
@@ -441,3 +441,7 @@ Design-side (these are the ones a green suite hides):
 Mocks are tools to isolate, not things to test. If TDD reveals you are testing mock behaviour, you have gone wrong: test real behaviour, or question why you are mocking at all.
 
 And if you cannot say what production change would turn a test red, the test is decoration. A suite full of tests that cannot fail is worse than a smaller one that can, because it reports confidence nobody has earned.
+
+## Scope notes (moved from the description)
+
+Use when writing or reviewing tests, adding mocks, refactoring test code, deciding whether a test is worth writing, or about to add a test-only method to a production class. Triggers include "review this test", "mock this", "why is my test flaky", "test pitfalls", "mocking strategy", "should I mock", "this test feels wrong", "integration vs unit", "test setup is huge", "test breaks when I refactor", "is this test worth writing", "change detector", "the test passes but the bug shipped", "does this test actually catch anything", "how do I test a script", "how do I test a prompt or a skill", "mutation testing". Covers five iron laws against: testing mock behaviour, test-only methods in production, mocking without understanding dependencies, incomplete mocks, and tests-as-afterthought; plus the design-time gate (name the break a test catches, no change detectors, behaviour not source text, your code not the framework) and the mutation check. Cross-references tdd (TDD prevents these anti-patterns; if you find yourself testing mock behaviour, you violated TDD; tdd also owns the tautological-test rule). Localised version of obra/superpowers/test-driven-development/writing-good-tests.md (upstream renamed the source from testing-anti-patterns.md in v6.2.0).

@@ -1,8 +1,8 @@
 ---
 name: task-vs-plan-tracking
-description: Use when the in-flight queue in a plan file would cross 4 items, when the harness emits the "task tools haven't been used recently" reminder while a chunk has 4+ pending items, or when the user says "too many tasks", "switch to TaskCreate", "plan file is getting long", "should this be tasks", "track these as tasks", "the plan is getting unwieldy", "use the task tool", "I can't read this plan anymore", "are you tracking all the work in a task list", "what else is pending / partial / skipped", a long session whose work has outgrown its task list. Routes the queue to harness TaskCreate / TaskList / TaskUpdate and trims the plan file to background + carry-forward principles + a one-line pointer to the task list. Also covers the reverse direction (collapsing a TaskList back into plan-file prose when in-flight items drain to ≤3 AND the chunk has more than one logical session ahead of it). Counts only pending + in_progress items; completed and deleted tasks don't count toward the threshold. Aligns with the always-on rule in ~/.claude/CLAUDE.md "Switch from plan.md prose to TaskCreate at four in-flight items"; this skill is the safety net for moments when only the trigger phrase fires (no plan-mode entry).
+description: "Use when a plan file's in-flight queue would cross 4 items (pending or in_progress), the \"task tools haven't been used recently\" reminder fires with 4+ pending, work has outgrown the task list, or the user says \"too many tasks\", \"switch to TaskCreate\", \"plan file is getting long\", \"should this be tasks\", \"I can't read this plan\", \"what else is pending\". Moves the queue to TaskCreate, TaskList and TaskUpdate and trims the plan to background plus a pointer. Also folds back into prose at 3 or fewer with more than one session ahead."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Task vs Plan Tracking
@@ -101,3 +101,7 @@ Three concrete problems with using harness tasks at low count:
 - The user asking "are you tracking all of this in a task list?": the list fell behind the work; reconcile it now, and add items at acceptance from here on.
 - A found defect or a deferred follow-up held in prose in the reply and nowhere durable.
 - "I'll TaskCreate this when the count hits 4", no; the trigger is the **would-cross** moment, not after-the-fact.
+
+## Scope notes (moved from the description)
+
+Use when the in-flight queue in a plan file would cross 4 items, when the harness emits the "task tools haven't been used recently" reminder while a chunk has 4+ pending items, or when the user says "too many tasks", "switch to TaskCreate", "plan file is getting long", "should this be tasks", "track these as tasks", "the plan is getting unwieldy", "use the task tool", "I can't read this plan anymore", "are you tracking all the work in a task list", "what else is pending / partial / skipped", a long session whose work has outgrown its task list. Routes the queue to harness TaskCreate / TaskList / TaskUpdate and trims the plan file to background + carry-forward principles + a one-line pointer to the task list. Also covers the reverse direction (collapsing a TaskList back into plan-file prose when in-flight items drain to ≤3 AND the chunk has more than one logical session ahead of it). Counts only pending + in_progress items; completed and deleted tasks don't count toward the threshold. Aligns with the always-on rule in ~/.claude/CLAUDE.md "Switch from plan.md prose to TaskCreate at four in-flight items"; this skill is the safety net for moments when only the trigger phrase fires (no plan-mode entry).

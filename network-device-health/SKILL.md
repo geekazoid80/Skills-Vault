@@ -1,9 +1,9 @@
 ---
 name: network-device-health
-description: "Use for a structured device health check and triage on Cisco (IOS-XE routers, switches and Catalyst; NX-OS Nexus), Juniper (JunOS MX, SRX, EX, QFX, PTX) and Arista (EOS 7000, 7500, 720X) platforms: CPU, memory, interfaces, routing neighbour state, environment, crashes and cores, and the platform-specific layers (IOS-XE RP versus QFP, NX-OS VDC and vPC, JunOS RE mastership, alarms and PFE, EOS agents, MLAG and VXLAN/EVPN). Triggers include \"device health check\", \"device is slow or dropping traffic\", \"high CPU on a router or switch\", \"memory leak on a switch\", \"post-upgrade health\", \"RE failover\", \"chassis alarm\", \"EOS agent crashed\", \"MLAG inconsistent\", \"vPC peer-link down\", \"QFP drops\", \"PFE errors\", \"core dump found\", \"scheduled device health audit\". Read-only, one device at a time. NOT for link errors and optics on a specific interface (interface-health), NOT for before-and-after proof of a change (change-verification), NOT for protocol diagnosis of a down BGP, OSPF or EVPN session (bgp-analysis, igp-routing-analysis, evpn-vxlan-fabric), NOT for firewall platform audits (fortigate-firewall-audit, palo-alto-firewall-audit, cisco-firewall-audit), NOT for choosing monitoring tooling (network-monitoring-selection)."
+description: "Use for a read-only health check of a Cisco (IOS-XE, NX-OS), Juniper JunOS or Arista EOS device, such as high CPU, memory leak, slow or dropping traffic, crash or core dump, chassis alarm, RE failover, vPC peer-link down, MLAG inconsistent, QFP or PFE drops, EOS agent crashed, post-upgrade health. One device at a time. Not for link errors or optics (`interface-health`), change proof (`change-verification`), down BGP, OSPF or EVPN sessions (`bgp-analysis` and siblings), firewall audits or monitoring tool choice."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Network device health
@@ -173,3 +173,7 @@ Confirm you are looking at the right instance, work from identity to control pla
 ## Provenance
 
 Re-authored from the Apache-2.0 `cisco-device-health`, `juniper-device-health` and `arista-device-health` skills in `vahagn-madatyan/netsec-skills-suite`, consolidated into one cross-vendor skill with a reference per platform. Upstream persona, safety-tier and tool-dependency metadata removed; platform procedures, thresholds, decision trees and report templates kept; cross-references added for this vault.
+
+## Scope notes (moved from the description)
+
+Use for a structured device health check and triage on Cisco (IOS-XE routers, switches and Catalyst; NX-OS Nexus), Juniper (JunOS MX, SRX, EX, QFX, PTX) and Arista (EOS 7000, 7500, 720X) platforms: CPU, memory, interfaces, routing neighbour state, environment, crashes and cores, and the platform-specific layers (IOS-XE RP versus QFP, NX-OS VDC and vPC, JunOS RE mastership, alarms and PFE, EOS agents, MLAG and VXLAN/EVPN). Triggers include "device health check", "device is slow or dropping traffic", "high CPU on a router or switch", "memory leak on a switch", "post-upgrade health", "RE failover", "chassis alarm", "EOS agent crashed", "MLAG inconsistent", "vPC peer-link down", "QFP drops", "PFE errors", "core dump found", "scheduled device health audit". Read-only, one device at a time. NOT for link errors and optics on a specific interface (interface-health), NOT for before-and-after proof of a change (change-verification), NOT for protocol diagnosis of a down BGP, OSPF or EVPN session (bgp-analysis, igp-routing-analysis, evpn-vxlan-fabric), NOT for firewall platform audits (fortigate-firewall-audit, palo-alto-firewall-audit, cisco-firewall-audit), NOT for choosing monitoring tooling (network-monitoring-selection).
