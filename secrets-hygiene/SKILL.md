@@ -3,7 +3,7 @@ name: secrets-hygiene
 description: "Use when handling any secret: API key, password, token, PAT, OAuth/OIDC client secret, device credential, account ID. Gitignored config files, secret stores, expiry and rotation, leaked literal response, GitHub Actions secrets, Entra OIDC and RBAC, identifying a found token or comparing secrets without reading them, secrets in argv, tracebacks, scratchpad files, heredocs or sudo -S stdin, editing a live token config. Never print or persist a secret. Not for Vault (use `hashicorp-vault-ops`) or certificate issuance (`cert-manager`, `lets-encrypt`)."
 license: MIT
 metadata:
-  version: 1.16.0
+  version: 1.17.0
 ---
 
 # Secrets Hygiene
@@ -404,6 +404,15 @@ scripts on 2026-11-27, and fixed in code.
 ## A diff prints what you removed
 
 `git diff` and `git log -p` print removed lines in full, so the change that deletes a secret also shows it. Check such a change with `git diff --stat`, or through a filter that withholds credential-shaped lines. The old value stays in history, so change the secret as well.
+
+## Searching for a leaked value
+
+A clean result is evidence only if the search could have found the secret.
+
+- **Search every form it can take.** A committed login is often base64 (HTTP Basic, `localStorage.authorization`, a Kubernetes manifest) or URL-encoded. Search the decoded and the encoded strings.
+- **Run a positive control first:** the same search, over the old history where the value is known to be, must hit. A search that cannot recover the value there reports "not found" for the wrong reason.
+- **Keep the value in-process.** Print file names and counts, never the line that matched.
+- **State what was skipped** (large files, dependency folders, cloud-only files that were not downloaded).
 
 ## Leak response
 
