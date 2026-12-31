@@ -206,6 +206,12 @@ A node upgrade is a change to every guest on it. In order:
 6. Have a console that works before the reboot (an old BMC may offer only a Java `.jnlp`). A server can take over ten minutes to return.
 7. After: same guests running, no failed units, replication in sync. A service that resolves a name at start can fail at boot; `Restart=on-failure` covers it.
 
+Also learned:
+
+- **Check for an owed reboot as well as pending packages** (running kernel against the newest `/boot/vmlinuz-*-pve`, and `/var/run/reboot-required`), after `apt-get update`; cached lists can say "nothing to upgrade" when there is.
+- **A database check that returns nothing is not a pass.** A server that refuses the login looks the same as no database unless the check says "not checked".
+- A stopped guest you meant to stop should be recorded wherever a watcher will otherwise report it.
+
 `unattended-upgrades` normally covers Debian origins only, so Proxmox fixes wait for someone. Compare installed versions with advisories, or set a patch window.
 
 ## Common pitfalls
