@@ -1,8 +1,8 @@
 ---
 name: gh-actions-ci
-description: "Use when GitHub Actions is failing, or when writing workflow YAML, debugging CI, designing a release pipeline or triaging a post-merge red build: actionlint, yamllint, action version pinning, changelog from release tags says none detected, continue-on-error, fail-fast, mkdocs --strict, pandoc or marp builds, printf invalid octal number, grep -P on macOS, a CI poll reporting green while jobs still run (false green), or using gh run view --log-failed with a fine-grained PAT."
+description: "Use when GitHub Actions is failing, or when writing workflow YAML, debugging CI, designing a release pipeline or triaging a post-merge red build, runs that fail in seconds with no log: actionlint, yamllint, action version pinning, changelog from release tags says none detected, continue-on-error, fail-fast, mkdocs --strict, pandoc or marp builds, printf invalid octal number, grep -P on macOS, a CI poll reporting green while jobs still run (false green), or using gh run view --log-failed with a fine-grained PAT."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # GitHub Actions CI
@@ -154,6 +154,15 @@ A check that compares something against a remote value (latest tag, policy versi
 - **See it go red before trusting it.** Open a throwaway draft PR with the input broken (no secret, stale value), confirm the job fails, then close it. Green on the happy path proves nothing about the gate.
 - **A copied template drifts.** Before fixing one copy, find the others, and check the template itself: the copy's fault may not be the template's.
 
+## Runs fail in seconds with no log: read why the job did not start
+
+Read the reason before editing anything: `gh run view <run-id>` (without `--log-failed`) normally prints the annotations, and the run's web page always shows them. A fine-grained PAT may be refused the annotations, so use the web page then.
+
+One common cause is not in the repo at all. A private repository's jobs on GitHub-hosted runners may not start when the included usage is spent and no payment method covers more, when a budget set to stop usage is reached, or when a payment has failed. Runs on unrelated commits then fail together. Other causes, such as an invalid workflow file or an action blocked by policy, can also fail fast, so do not assume billing.
+
+- **After the block is lifted, re-run one CI run that does not deploy or publish**, preferably the latest on the default branch. A re-run uses that run's original commit.
+- **A red cross from a blocked job says nothing about the code.** Those commits were not checked.
+
 ## `gh pr merge --auto` is not "merge when green"
 
 `--auto` waits only for checks that branch protection **requires**. With none required it merges at once, with CI still running. Where that is possible, do not use it: read the runs for the exact head SHA, require `completed/success`, then merge with `--match-head-commit <sha>`.
@@ -184,6 +193,7 @@ A check that compares something against a remote value (latest tag, policy versi
 
 ## Red flags
 
+- About to edit workflow YAML before reading why a job did not start.
 - About to commit a workflow with a step wrapped in `continue-on-error: true` and no plan to remove it.
 - About to write `git diff HEAD~1 HEAD` in a changelog generator (almost always wrong).
 - About to use `grep -P` in a script that will also be run from macOS.
