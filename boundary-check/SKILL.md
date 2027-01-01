@@ -241,7 +241,7 @@ Fewer than four is not a delegated read, it is a partial read with a subcontract
    against `wc -l`, each row passing if it lands within `{0, +1}` of that count rather than matching it
    exactly (the band, and why it has to be one, is set out below). **Recording a method is not checking
    one.** A verdict without a method is not evidence, and an unchecked method ledger is a verdict wearing
-   the shape of one.
+   the shape of one. Where the harness keeps sub-agent transcripts on disk, check those too (below).
 3. **The caller reads directly, itself, the files it is about to ACT under**: every index in scope, the
    workstream's own source of truth, and any file carrying a convention this run will write into (a naming
    standard, a notes standard, a house voice, an access posture). Delegation covers breadth. It never
@@ -251,10 +251,20 @@ Fewer than four is not a delegated read, it is a partial read with a subcontract
    allowance exists to prevent.
 
 **What this does not repeal.** Delegation moves the read; it does not discharge the denominator. A
-sub-agent's tool use does not reach the caller's transcript, so the caller genuinely cannot see what was
-opened. That limitation is permanent, and the four conditions do not remove it. They make the residual
-worth accepting in exchange for a corpus that can actually be covered; without them it is an unread corpus
-with a citation.
+sub-agent's tool use does not reach the caller's transcript, so nothing the caller sees in its own context
+shows what was opened. The four conditions make the residual worth accepting in exchange for a corpus that
+can actually be covered; without them it is an unread corpus with a citation.
+
+**Where sub-agent transcripts are written to disk, part of that residual can be checked.** Claude Code
+writes one JSONL file per sub-agent, under
+`~/.claude/projects/<encoded project>/<session id>/subagents/agent-*.jsonl`. Parse each for `tool_use`
+blocks named `Read`, keep only those with a `tool_result` that is not an error, and compare the set of
+`file_path` values with the lists you handed out. This tests what was opened rather than what the agent
+says it opened. Normalise the paths before comparing, print counts and differences only (a transcript can
+hold sensitive content), and distrust a first run that finds nothing at all or everything missing until the
+parser has matched one file you know was read: the format is the harness's own and can change. It proves a
+file was opened, **not** that every page of a long file was read, or that anything in it was understood, so
+it strengthens the count half of condition 2 and replaces none of the four conditions.
 
 **Condition 3 is easy to honour for the workstream you START in and easy to miss on a surface you ACQUIRE
 mid-run.** The second write surface tends to arrive several steps later as a consequence of the first, by
