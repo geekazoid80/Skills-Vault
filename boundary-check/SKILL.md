@@ -257,14 +257,21 @@ can actually be covered; without them it is an unread corpus with a citation.
 
 **Where sub-agent transcripts are written to disk, part of that residual can be checked.** Claude Code
 writes one JSONL file per sub-agent, under
-`~/.claude/projects/<encoded project>/<session id>/subagents/agent-*.jsonl`. Parse each for `tool_use`
-blocks named `Read`, keep only those with a `tool_result` that is not an error, and compare the set of
-`file_path` values with the lists you handed out. This tests what was opened rather than what the agent
-says it opened. Normalise the paths before comparing, print counts and differences only (a transcript can
-hold sensitive content), and distrust a first run that finds nothing at all or everything missing until the
-parser has matched one file you know was read: the format is the harness's own and can change. It proves a
-file was opened, **not** that every page of a long file was read, or that anything in it was understood, so
-it strengthens the count half of condition 2 and replaces none of the four conditions.
+`~/.claude/projects/<encoded project>/<session id>/subagents/`, as `agent-*.jsonl` (agents started by a
+workflow sit deeper, under `workflows/`, so search the folder recursively). For each agent in the walk,
+parse **its own** file for `tool_use` blocks named `Read`, keep only those with a `tool_result` that is not
+an error, and compare the unique `file_path` values with **the list you handed that agent**. Do not pool
+the folder: it holds every sub-agent of the session, so a read by another or an earlier agent would hide a
+file this one skipped. This tests what was opened rather than what the agent says it opened.
+
+Say in the brief that every listed file must be opened with `Read`. A file read through a shell command
+leaves no `Read` block, so a miss means **check that file**, not that it was proven unread.
+
+Normalise the paths before comparing, print counts and differences only (a transcript can hold sensitive
+content), and distrust a first run that finds nothing at all or everything missing until the parser has
+matched one file you know was read: the format is the harness's own and can change. It proves a file was
+opened, **not** that every page of a long file was read, or that anything in it was understood, so it
+strengthens the count half of condition 2 and replaces none of the four conditions.
 
 **Condition 3 is easy to honour for the workstream you START in and easy to miss on a surface you ACQUIRE
 mid-run.** The second write surface tends to arrive several steps later as a consequence of the first, by
