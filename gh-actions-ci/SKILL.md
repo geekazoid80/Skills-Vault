@@ -1,8 +1,8 @@
 ---
 name: gh-actions-ci
-description: "Use when GitHub Actions is failing, or when writing workflow YAML, debugging CI, designing a release pipeline or triaging a post-merge red build: actionlint, yamllint, action version pinning, changelog from release tags says none detected, continue-on-error, fail-fast, mkdocs --strict, pandoc or marp builds, printf invalid octal number, grep -P on macOS, a CI poll reporting green while jobs still run (false green), or using gh run view --log-failed with a fine-grained PAT."
+description: "Use when GitHub Actions is failing, or when writing workflow YAML, debugging CI, designing a release pipeline or triaging a post-merge red build, runs that fail in seconds with no log: actionlint, yamllint, action version pinning, changelog from release tags says none detected, continue-on-error, fail-fast, mkdocs --strict, pandoc or marp builds, printf invalid octal number, grep -P on macOS, a CI poll reporting green while jobs still run (false green), or using gh run view --log-failed with a fine-grained PAT."
 metadata:
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # GitHub Actions CI
@@ -154,6 +154,14 @@ A check that compares something against a remote value (latest tag, policy versi
 - **See it go red before trusting it.** Open a throwaway draft PR with the input broken (no secret, stale value), confirm the job fails, then close it. Green on the happy path proves nothing about the gate.
 - **A copied template drifts.** Before fixing one copy, find the others, and check the template itself: the copy's fault may not be the template's.
 
+## Every run fails in seconds with no log: check the Actions allowance
+
+A private repository's jobs do not start once the account has used its included Actions minutes or reached its spending limit. What it looks like: runs on unrelated commits all fail within a few seconds, and `gh run view <run-id> --log-failed` finds no log. A fine-grained PAT may not be able to read the reason; the run's web page shows it.
+
+- **Check before editing the workflow.** Open the run page, or the account's billing and usage page.
+- **After the allowance resets, re-run one failed run** (`gh run rerun <run-id>`) and read the result before calling the workflow healthy.
+- **A red cross from this cause says nothing about the code.** Checks in that window did not run, so treat those commits as unchecked.
+
 ## `gh pr merge --auto` is not "merge when green"
 
 `--auto` waits only for checks that branch protection **requires**. With none required it merges at once, with CI still running. Where that is possible, do not use it: read the runs for the exact head SHA, require `completed/success`, then merge with `--match-head-commit <sha>`.
@@ -184,6 +192,7 @@ A check that compares something against a remote value (latest tag, policy versi
 
 ## Red flags
 
+- About to debug workflow YAML when every run fails in seconds with no log (check the Actions allowance first).
 - About to commit a workflow with a step wrapped in `continue-on-error: true` and no plan to remove it.
 - About to write `git diff HEAD~1 HEAD` in a changelog generator (almost always wrong).
 - About to use `grep -P` in a script that will also be run from macOS.
