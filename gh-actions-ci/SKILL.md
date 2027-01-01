@@ -154,13 +154,14 @@ A check that compares something against a remote value (latest tag, policy versi
 - **See it go red before trusting it.** Open a throwaway draft PR with the input broken (no secret, stale value), confirm the job fails, then close it. Green on the happy path proves nothing about the gate.
 - **A copied template drifts.** Before fixing one copy, find the others, and check the template itself: the copy's fault may not be the template's.
 
-## Every run fails in seconds with no log: check the Actions allowance
+## Runs fail in seconds with no log: read why the job did not start
 
-A private repository's jobs do not start once the account has used its included Actions minutes or reached its spending limit. What it looks like: runs on unrelated commits all fail within a few seconds, and `gh run view <run-id> --log-failed` finds no log. A fine-grained PAT may not be able to read the reason; the run's web page shows it.
+Read the reason before editing anything: `gh run view <run-id>` (without `--log-failed`) normally prints the annotations, and the run's web page always shows them. A fine-grained PAT may be refused the annotations, so use the web page then.
 
-- **Check before editing the workflow.** Open the run page, or the account's billing and usage page.
-- **After the allowance resets, re-run one failed run** (`gh run rerun <run-id>`) and read the result before calling the workflow healthy.
-- **A red cross from this cause says nothing about the code.** Checks in that window did not run, so treat those commits as unchecked.
+One common cause is not in the repo at all. A private repository's jobs on GitHub-hosted runners may not start when the included usage is spent and no payment method covers more, when a budget set to stop usage is reached, or when a payment has failed. Runs on unrelated commits then fail together. Other causes, such as an invalid workflow file or an action blocked by policy, can also fail fast, so do not assume billing.
+
+- **After the block is lifted, re-run one CI run that does not deploy or publish**, preferably the latest on the default branch. A re-run uses that run's original commit.
+- **A red cross from a blocked job says nothing about the code.** Those commits were not checked.
 
 ## `gh pr merge --auto` is not "merge when green"
 
@@ -192,7 +193,7 @@ A private repository's jobs do not start once the account has used its included 
 
 ## Red flags
 
-- About to debug workflow YAML when every run fails in seconds with no log (check the Actions allowance first).
+- About to edit workflow YAML before reading why a job did not start.
 - About to commit a workflow with a step wrapped in `continue-on-error: true` and no plan to remove it.
 - About to write `git diff HEAD~1 HEAD` in a changelog generator (almost always wrong).
 - About to use `grep -P` in a script that will also be run from macOS.
