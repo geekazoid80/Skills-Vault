@@ -365,6 +365,10 @@ Why TDD helps:
 
 If you are testing mock behaviour, you violated TDD. You added mocks without watching the test fail against real code first.
 
+## Soft checks that pytest cannot see
+
+A `check()` helper that prints `FAIL` and appends to a list, read only by the file's own `main()`, passes under pytest however many checks fail. A green pytest run then proves nothing. Either assert in the helper, fail from a fixture that reads the list, or run each such file as a script as well. Prove it: break one check and watch the run go red (a plain broken `assert` does not prove this).
+
 ## The mutation check
 
 Run this before you call a test file finished. Mentally mutate the production code; at least one test should fail for each realistic mutation:

@@ -131,6 +131,8 @@ Key choices:
 - `OnCalendar=` over `OnUnitActiveSec=` for human-readable schedules.
 - `Persistent=true` on timers so a missed run during downtime fires on next boot.
 - `RandomizedDelaySec=` for fleet-wide tasks (avoid thundering herd).
+- A drop-in that changes `OnCalendar=` keeps the unit's other timer settings. Debian's `logrotate.timer` has `RandomizedDelaySec=1h`, so an hourly override alone can leave almost two hours between runs; set `RandomizedDelaySec=0` too and check `systemctl list-timers` (Debian 13, 2027-01-01).
+- `maxsize` in logrotate is checked only when logrotate runs, so it is not a hard cap: a fast flood can far exceed it between runs.
 - A unit systemd generates from a sysv init script (`/etc/init.d`) has `Restart=no`, `RemainAfterExit=yes` and no `PIDFile`, so systemd cannot see the daemon die and an OOM kill leaves it dead with nothing to restart it. Check with `systemctl cat <svc>`. Fix with a native unit that wraps the init script (`Type=forking`, `PIDFile=`, `Restart=always` with a start limit, `KillMode=control-group` so orphaned children die with it), and prove it by `kill -9` of the master and watching it return.
 
 ## journalctl triage
